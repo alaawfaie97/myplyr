@@ -12,7 +12,7 @@ import app
 app.PORT=18919
 fixture_sub={'name':'اشتراك تجريبي','user':'fixture','pass':'fixture','host':'fixture.invalid','hosts':['fixture.invalid']}
 app._default_subs=lambda state:[fixture_sub]
-app.save_state({'iptv_subs':[fixture_sub],'iptv_active':0,'iptv_seed_v2':True,'iptv_host':'fixture.invalid','iptv_user':'fixture','iptv_pass':'fixture','iptv_deleted_presets':['evestv','world 8k'],'scoped_v1_done':True})
+app.save_state({'iptv_subs':[fixture_sub],'iptv_active':0,'iptv_seed_v2':True,'iptv_host':'fixture.invalid','iptv_user':'fixture','iptv_pass':'fixture','iptv_deleted_presets':['provider-a','world 8k'],'scoped_v1_done':True})
 now=int(time.time())
 def fixture(action,extra=None,timeout=20):
     if action.endswith('_categories'):

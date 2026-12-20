@@ -11,7 +11,7 @@ root=Path(__file__).resolve().parents[1]
 exe=(root/'dist_releases/7.19.0/MyPlyr/MyPlyr.exe').resolve()
 state=Path(tempfile.mkdtemp(prefix='myplyr-719-native-'))
 sub={'name':'اختبار محلي','user':'fixture','pass':'fixture','host':'fixture.invalid','hosts':['fixture.invalid']}
-(state/'state.json').write_text(json.dumps({'iptv_subs':[sub],'iptv_active':0,'iptv_seed_v2':True,'iptv_host':'fixture.invalid','iptv_deleted_presets':['evestv','world 8k'],'scoped_v1_done':True}),encoding='utf-8')
+(state/'state.json').write_text(json.dumps({'iptv_subs':[sub],'iptv_active':0,'iptv_seed_v2':True,'iptv_host':'fixture.invalid','iptv_deleted_presets':['provider-a','world 8k'],'scoped_v1_done':True}),encoding='utf-8')
 sys.path.insert(0,str(root))
 from myplyr_downloads import _protect_url
 download_dir=state/'Downloads';download_dir.mkdir()

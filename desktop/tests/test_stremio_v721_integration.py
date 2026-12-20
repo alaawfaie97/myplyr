@@ -566,7 +566,7 @@ class StremioV721IntegrationTests(unittest.TestCase):
         ), patch.object(
             self.app.TRAKT_CLIENT,
             "poll_device_token",
-            return_value={"ok": True, "pending": False, "connected": True, "username": "alaa"},
+            return_value={"ok": True, "pending": False, "connected": True, "username": "demo"},
         ), patch.object(
             self.app.TRAKT_CLIENT,
             "sync_watched",
@@ -577,7 +577,7 @@ class StremioV721IntegrationTests(unittest.TestCase):
             s3, d3 = self.post_json("/api/trakt/sync", {})
         self.assertEqual((s1, s2, s3), (200, 200, 200))
         self.assertEqual(d1["user_code"], "ABCD-1234")
-        self.assertTrue(d2["connected"] and d2["username"] == "alaa")
+        self.assertTrue(d2["connected"] and d2["username"] == "demo")
         self.assertEqual(d3["watchedCount"], 1)
 
         # Mark watched directly updates local store without network
