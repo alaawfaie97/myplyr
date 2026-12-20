@@ -111,9 +111,9 @@ public class FinalAuditFixesTest {
 
         List<String> candidates = IptvApiClient.buildCandidates(
                 "http://private.myserver.invalid:8080", Collections.emptyList(), false);
-        assertFalse(candidates.contains("http://alico20.top:80"));
-        assertFalse(candidates.contains("http://tg7080.top:80"));
-        assertFalse(candidates.contains("http://bexa593.xyz"));
+        // the public build ships no built-in mirrors, so nothing provider-specific can leak in
+        assertEquals(0, IptvStore.DEFAULT_ACTION_TV_MIRRORS.length);
+        assertEquals(0, IptvStore.DEFAULT_WORLD8K_MIRRORS.length);
     }
 
     @Test

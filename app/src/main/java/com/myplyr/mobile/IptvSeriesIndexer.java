@@ -216,7 +216,7 @@ public class IptvSeriesIndexer {
                 }
             }
             if ((mirrors == null || mirrors.isEmpty()) && server != null
-                    && (server.contains("alico20") || server.contains("tg7080"))) {
+                    && IptvStore.isActionTvMirrorHost(server)) {
                 mirrors = new ArrayList<>();
                 mirrors.addAll(IptvStore.defaultMirrors());
             }

@@ -579,7 +579,7 @@
     <string name="series_not_in_iptv">Couldn\'t find this series in your subscription. Try another name or add it manually with episode links.</string>
     <string name="series_seed_imported">Imported %1$d series/anime from your watchlist</string>
     <string name="settings_section_tools">Tools &amp; maintenance</string>
-    <string name="settings_action_mirrors">Built-in ACTION TV mirrors</string>
+    <string name="settings_action_mirrors">Built-in mirror hosts</string>
     <string name="settings_action_mirrors_summary">When enabled, your username and password are sent to 20 external servers if your subscription\'s mirrors are empty. Turn it off to prevent sharing your subscription data.</string>
     <string name="settings_diag_title">Self-diagnostics</string>
     <string name="settings_diag_summary">Subscription · Storage · Downloads · Recent crashes</string>

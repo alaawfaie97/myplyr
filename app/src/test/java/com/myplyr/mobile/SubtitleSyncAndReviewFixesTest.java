@@ -465,12 +465,12 @@ public class SubtitleSyncAndReviewFixesTest {
                 .thenAnswer(inv -> inv.getArgument(1));
 
         SettingsStore settings = new SettingsStore(mockCtx);
-        assertFalse("ACTION TV external mirrors must be disabled by default to protect user credentials",
+        assertFalse("external mirrors must be disabled by default to protect user credentials",
                 settings.isActionMirrorsAllowed());
 
-        assertTrue(IptvStore.isActionTvMirrorHost("http://tg7080.top:80"));
-        assertTrue(IptvStore.isActionTvMirrorHost("https://hq-iptv.net/"));
-        assertFalse(IptvStore.isActionTvMirrorHost("http://private-provider.example.com:8080"));
+        assertEquals("public build ships no built-in mirror hosts",
+                0, IptvStore.DEFAULT_ACTION_TV_MIRRORS.length);
+        assertFalse(IptvStore.isActionTvMirrorHost("http://some-provider.example.com:8080"));
         assertFalse(IptvStore.isActionTvMirrorHost(null));
 
         assertEquals(1.0, SubtitleOffsetRenderersFactory.SubtitleOffsetState.clampScaleFactor(Double.NaN), 1e-9);

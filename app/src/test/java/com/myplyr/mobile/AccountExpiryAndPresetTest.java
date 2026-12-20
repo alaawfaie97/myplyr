@@ -77,29 +77,29 @@ public class AccountExpiryAndPresetTest {
     }
 
     @Test
-    public void presetFindMatchingSubscriptionIdsFindsRemovedEvestvAndKeepsWorld8k() throws Exception {
-        JSONObject evestv = new JSONObject()
+    public void presetFindMatchingSubscriptionIdsKeepsOnlyRemovedAccounts() throws Exception {
+        JSONObject providerA = new JSONObject()
                 .put("id", 10L)
-                .put("name", "evestv")
-                .put("server", "http://evestv.wuitf.com/")
-                .put("username", "82JVEL2H");
-        JSONObject world8k = new JSONObject()
+                .put("name", "provider-a")
+                .put("server", "http://provider-a.example.com/")
+                .put("username", "USERA1234");
+        JSONObject providerB = new JSONObject()
                 .put("id", 20L)
-                .put("name", "World 8K")
-                .put("server", "http://cf.bexa593.xyz")
-                .put("username", "e7afb8b94382");
+                .put("name", "provider-b")
+                .put("server", "http://provider-b.example.com")
+                .put("username", "USERB5678");
 
         JSONArray removed = new JSONArray().put(
                 new JSONObject()
-                        .put("server", "http://evestv.wuitf.com")
-                        .put("username", "82JVEL2H"));
+                        .put("server", "http://provider-a.example.com")
+                        .put("username", "USERA1234"));
 
         List<Long> matched = IptvPreset.findMatchingSubscriptionIds(
-                Arrays.asList(evestv, world8k), removed);
+                Arrays.asList(providerA, providerB), removed);
         assertEquals(1, matched.size());
         assertEquals(Long.valueOf(10L), matched.get(0));
 
-        assertTrue(IptvPreset.matchesPresetAccount(evestv, "http://evestv.wuitf.com", "82jvel2h"));
-        assertFalse(IptvPreset.matchesPresetAccount(world8k, "http://evestv.wuitf.com", "82JVEL2H"));
+        assertTrue(IptvPreset.matchesPresetAccount(providerA, "http://provider-a.example.com", "usera1234"));
+        assertFalse(IptvPreset.matchesPresetAccount(providerB, "http://provider-a.example.com", "USERA1234"));
     }
 }

@@ -1,5 +1,5 @@
 {
-  "name": "myplyr-videoshare",
+  "name": "myplyr",
   "version": "1.0.0",
   "description": "MyPlyr Watch Party Realtime Sync & Stream Proxy",
   "main": "server.js",

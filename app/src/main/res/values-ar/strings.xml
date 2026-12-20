@@ -640,7 +640,7 @@
 
     <!-- v7.9: قسم الأدوات والصيانة -->
     <string name="settings_section_tools">الأدوات والصيانة</string>
-    <string name="settings_action_mirrors">مرايا ACTION TV المدمجة</string>
+    <string name="settings_action_mirrors">مضيفات المرايا المدمجة</string>
     <string name="settings_action_mirrors_summary">عند تفعيلها يُرسل اسم المستخدم وكلمة المرور إلى 20 سيرفراً خارجياً إذا كانت مرايا اشتراكك فارغة. أوقفها لمنع مشاركة بيانات اشتراكك.</string>
     <string name="settings_diag_title">التشخيص الذاتي</string>
     <string name="settings_diag_summary">الاشتراك · التخزين · التنزيل · الأعطال الأخيرة</string>

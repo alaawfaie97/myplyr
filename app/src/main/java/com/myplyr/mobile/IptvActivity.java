@@ -179,7 +179,7 @@ public class IptvActivity extends AppCompatActivity {
             public void onAddXtream(@NonNull String name, @NonNull String server, @NonNull String username, @NonNull String password, boolean isPreset) {
                 if (ArabicContent.enabled()) return;
                 List<String> mirrors = new ArrayList<>();
-                if (isPreset || server.toLowerCase().contains("alico20") || server.toLowerCase().contains("tg7080")) {
+                if (isPreset) {
                     mirrors.addAll(IptvStore.defaultMirrors());
                 }
                 verifyAndAddXtream(name, server, username, password, mirrors);

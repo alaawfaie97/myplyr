@@ -165,33 +165,13 @@ public class IptvStore {
     public static final String TYPE_XTREAM = "xtream";
     public static final String TYPE_M3U = "m3u";
 
-    public static final String[] DEFAULT_ACTION_TV_MIRRORS = new String[]{
-            "tg7080.top:80",
-            "top1tv.is:2095",
-            "vux8.top:80",
-            "hq-iptv.net",
-            "ebtiger.site:80",
-            "bellhtop.com:8080",
-            "at566.net",
-            "s1.u-on.to:2095",
-            "ali5g30.top:80",
-            "toytcl.xyz:8080",
-            "riding12660.cdn-24.me",
-            "sawa2026.vip:80",
-            "istar1.pro:80",
-            "fal2.xyz:80",
-            "yshoots.com:80",
-            "alico20.top:80",
-            "belltv.org:80",
-            "b1718o.top:80",
-            "saromatv.org:80",
-            "teratv.online:80"
-    };
+    public static final String[] DEFAULT_ACTION_TV_MIRRORS = new String[]{};
 
     /**
-     * مرايا ACTION TV المدمجة معطّلة افتراضياً لحماية خصوصية الاشتراكات الخاصة
-     * ومنع إرسال بيانات الدخول لخوادم خارجية ما لم يفعّلها المستخدم صراحة من الإعدادات.
+     * Built-in mirror list. Empty in the public build: add your own hosts here (or ship them via your private fork) to protect subscription privacy
+     * so credentials are never sent to external hosts unless the user opts in from Settings..
      */
+    /** Configured mirrors (empty by default in the public build). */
     public static java.util.List<String> defaultMirrors() {
         try {
             Context app = App.getAppContext();
@@ -217,33 +197,33 @@ public class IptvStore {
         return false;
     }
 
-    public static final String[] DEFAULT_WORLD8K_MIRRORS = new String[]{
-            "https://cf.bexa593.xyz",
-            "http://cf.bexa593.xyz",
-            "http://bexa593.xyz"
-    };
+    public static final String[] DEFAULT_WORLD8K_MIRRORS = new String[]{};
 
-    /** Returns true if {@code serverOrHost} belongs to the built-in World 8K mirror cluster. */
+    /** Returns true if {@code serverOrHost} is one of the hosts listed in {@link #DEFAULT_WORLD8K_MIRRORS}. */
     public static boolean isWorld8kMirrorHost(String serverOrHost) {
         if (serverOrHost == null || serverOrHost.trim().isEmpty()) return false;
-        String key = IptvApiClient.getHostKey(normalizeServerUrl(serverOrHost.trim()));
-        int colon = key.indexOf(':');
-        if (colon >= 0) {
-            key = key.substring(0, colon);
+        String key = hostKeyNoPort(serverOrHost);
+        if (key.isEmpty()) return false;
+        for (String mirror : DEFAULT_WORLD8K_MIRRORS) {
+            if (key.equalsIgnoreCase(hostKeyNoPort(mirror))) return true;
         }
-        return "bexa593.xyz".equalsIgnoreCase(key)
-                || "cf.bexa593.xyz".equalsIgnoreCase(key)
-                || "sena845.xyz".equalsIgnoreCase(key);
+        return false;
+    }
+
+    private static String hostKeyNoPort(String value) {
+        String key = IptvApiClient.getHostKey(normalizeServerUrl(value.trim()));
+        int colon = key.indexOf(':');
+        return colon >= 0 ? key.substring(0, colon) : key;
     }
 
     /**
      * Resolves provider-safe mirrors for an IPTV subscription without leaking credentials across
      * unrelated providers:
      * <ul>
-     *   <li>For World 8K ({@code bexa593.xyz} / {@code cf.bexa593.xyz}), guarantees Cloudflare HTTP+HTTPS
-     *       and origin mirrors are available even when {@code existingMirrors} is missing or partial.</li>
-     *   <li>For ACTION TV hosts ({@code alico20} / {@code tg7080}), attaches {@link #defaultMirrors()}
-     *       only when {@code existingMirrors} is empty and user preference allows it.</li>
+     *   <li>For hosts listed in {@link #DEFAULT_WORLD8K_MIRRORS}, every configured mirror is attached,
+     *       even when {@code existingMirrors} is missing or partial. The list ships empty.</li>
+     *   <li>For hosts listed in {@link #DEFAULT_ACTION_TV_MIRRORS}, {@link #defaultMirrors()} is
+     *       attached only when {@code existingMirrors} is empty and the user allowed it. Ships empty.</li>
      * </ul>
      */
     public static java.util.List<String> resolveSubscriptionMirrors(String server, java.util.List<String> existingMirrors) {
@@ -269,7 +249,7 @@ public class IptvStore {
         }
         if (out.isEmpty() && server != null) {
             String lower = server.toLowerCase(java.util.Locale.ROOT);
-            if (isActionTvMirrorHost(server) || lower.contains("alico20") || lower.contains("tg7080")) {
+            if (isActionTvMirrorHost(server)) {
                 out.addAll(defaultMirrors());
             }
         }

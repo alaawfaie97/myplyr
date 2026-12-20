@@ -48,7 +48,7 @@ public class PlayerAndHistoryFixesTest {
         assertEquals("Bloody Mary", d.episodeName);
         assertEquals("S01E05", d.shortCode());
         assertEquals("Supernatural", d.playerTitle());
-        assertEquals("الموسم 1 · الحلقة 5 · Bloody Mary", d.playerSubtitle("cf.bexa593.xyz"));
+        assertEquals("الموسم 1 · الحلقة 5 · Bloody Mary", d.playerSubtitle("cdn.example.com"));
         assertEquals("Supernatural — S01E05 · Bloody Mary", d.canonicalTitle());
     }
 
@@ -65,7 +65,7 @@ public class PlayerAndHistoryFixesTest {
         assertEquals(2, d.seasonNum);
         assertEquals(14, d.episodeNum);
         assertEquals("", d.episodeName);
-        assertEquals("الموسم 2 · الحلقة 14 (S02E14)", d.playerSubtitle("cf.bexa593.xyz"));
+        assertEquals("الموسم 2 · الحلقة 14 (S02E14)", d.playerSubtitle("cdn.example.com"));
     }
 
     @Test
@@ -111,7 +111,7 @@ public class PlayerAndHistoryFixesTest {
                 null
         );
         assertFalse(movie.isEpisode);
-        assertEquals("cf.bexa593.xyz", movie.playerSubtitle("cf.bexa593.xyz"));
+        assertEquals("cdn.example.com", movie.playerSubtitle("cdn.example.com"));
         assertFalse(movie.playerTitle().contains("AR-SUBS"));
 
         // Never strip down to empty

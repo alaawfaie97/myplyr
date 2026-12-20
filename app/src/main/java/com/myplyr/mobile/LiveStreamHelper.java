@@ -65,7 +65,7 @@ public final class LiveStreamHelper {
 
     /**
      * Returns true when {@code resolveDirectUrlSync} should fall back from {@code HEAD} to {@code GET}.
-     * Many IPTV edge proxies (including {@code bexa593.xyz} and {@code cf.bexa593.xyz}) return HTTP 502
+     * Many IPTV edge proxies (including CDN-fronted hosts) return HTTP 502
      * on {@code HEAD} while responding normally to {@code GET}.
      */
     public static boolean shouldRetryGetAfterHead(int headResponseCode) {
@@ -241,7 +241,7 @@ public final class LiveStreamHelper {
      * <p>The returned list excludes {@code currentUrl} itself and prioritizes:
      * <ol>
      *   <li>If {@code prioritizeHostSwitch} is true (HTTP/TCP failure), other healthy mirrors first
-     *       (e.g., {@code cf.bexa593.xyz} HTTP &amp; HTTPS) before same-host format switches.</li>
+     *       (e.g., a Cloudflare-proxied HTTP &amp; HTTPS mirror) before same-host format switches.</li>
      *   <li>Otherwise, alternate format on the current host ({@code .ts &lt;-&gt; .m3u8}) first,
      *       followed by mirrors in both original and alternate formats.</li>
      * </ol>
@@ -322,9 +322,16 @@ public final class LiveStreamHelper {
         return out;
     }
 
+    /** Hosts tried last. Empty in the public build: add your own hosts here. */
+    private static final String[] DEPRIORITIZED_HOSTS = new String[]{};
+
     private static boolean isDeprioritizedMirror(@Nullable String baseUrl) {
         if (baseUrl == null) return false;
-        return "sena845.xyz".equalsIgnoreCase(IptvApiClient.getHostKey(baseUrl));
+        String hk = IptvApiClient.getHostKey(baseUrl);
+        for (String h : DEPRIORITIZED_HOSTS) {
+            if (hk.equalsIgnoreCase(h)) return true;
+        }
+        return false;
     }
 
     @NonNull
@@ -377,7 +384,7 @@ public final class LiveStreamHelper {
                 // Keep currentBase only as a same-host target if no mirror exists (handled via altFormatUrl)
                 continue;
             }
-            if (hk.equalsIgnoreCase("sena845.xyz")) {
+            if (isDeprioritizedMirror(norm)) {
                 deprioritized.add(norm);
             } else if (hk.startsWith("cf.")) {
                 cloudflarePreferred.add(norm);

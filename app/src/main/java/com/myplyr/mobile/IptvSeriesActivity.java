@@ -100,7 +100,7 @@ public class IptvSeriesActivity extends AppCompatActivity {
         if ((mirrors == null || mirrors.isEmpty()) && subId > 0) {
             mirrors = store.getMirrors(subId);
         }
-        if ((mirrors == null || mirrors.isEmpty()) && server != null && (server.contains("alico20") || server.contains("tg7080"))) {
+        if ((mirrors == null || mirrors.isEmpty()) && server != null && IptvStore.isActionTvMirrorHost(server)) {
             mirrors = IptvStore.defaultMirrors();
         }
 

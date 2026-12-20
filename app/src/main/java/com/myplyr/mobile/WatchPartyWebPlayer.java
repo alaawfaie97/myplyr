@@ -21,7 +21,11 @@ import java.nio.charset.StandardCharsets;
  */
 public class WatchPartyWebPlayer {
 
-    private static final String HOSTED_WEB_PLAYER_URL = "https://videoshare-one.vercel.app/";
+    /**
+     * URL of your own hosted watch-party web player (the page in {@code web/MyPlyr-WatchParty.html},
+     * deployed anywhere). Empty in the public build: set it to your deployment to enable web sharing.
+     */
+    private static final String HOSTED_WEB_PLAYER_URL = "";
 
     public static String getShareableWebUrl(String roomId, String videoUrl, String videoTitle) {
         if (roomId == null) roomId = "WP-1001";
@@ -38,6 +42,9 @@ public class WatchPartyWebPlayer {
             if (videoTitle != null) encodedTitle = videoTitle;
         }
 
+        if (HOSTED_WEB_PLAYER_URL.isEmpty()) {
+            return "";
+        }
         return HOSTED_WEB_PLAYER_URL + "?room=" + roomId + "&src=" + encodedUrl + "&title=" + encodedTitle;
     }
 
@@ -259,7 +266,7 @@ public class WatchPartyWebPlayer {
                 "        function wrapUrl(u) {\n" +
                 "            if (!u || typeof u !== 'string') return u;\n" +
                 "            if (u.indexOf('http://') === 0) {\n" +
-                "                return 'https://videoshare-one.vercel.app/api/proxy?url=' + encodeURIComponent(u) + '&referer=' + encodeURIComponent(u);\n" +
+                "                return '/api/proxy?url=' + encodeURIComponent(u) + '&referer=' + encodeURIComponent(u);\n" +
                 "            }\n" +
                 "            return u;\n" +
                 "        }\n" +
