@@ -1,0 +1,3300 @@
+/* ==========================================================================
+   MyPlyr Desktop — Stremio Cinema UI & In-Player Overlay Styles (RTL Arabic)
+   Scoped to #stremioRoot, .stremio-* modals, .stremio-sub-*, .stremio-torrent-*
+   Matches app.py CSS variables (--bg, --card, --card2, --accent, --text, --dim, --border, --ok, --err)
+   ========================================================================== */
+
+:root {
+  --stremio-brand: #7B5BF5;
+  --stremio-brand-soft: rgba(123, 91, 245, 0.18);
+  --stremio-brand-border: rgba(123, 91, 245, 0.45);
+  --stremio-gold: #F5C518;
+  --stremio-glass: rgba(12, 16, 28, 0.88);
+  --stremio-glass-heavy: rgba(10, 14, 24, 0.94);
+  --stremio-shadow: 0 18px 56px rgba(0, 0, 0, 0.68);
+  --stremio-radius: 14px;
+}
+
+/* Ensure global toast stays visible above Stremio modals */
+.toast.show {
+  z-index: 26000;
+}
+
+/* ---------- Root Container ---------- */
+#tab-stremio {
+  padding: 0;
+  overflow-y: auto;
+  background: radial-gradient(circle at top center, rgba(123, 91, 245, 0.08), transparent 46%),
+              radial-gradient(circle at top right, rgba(255, 109, 46, 0.06), transparent 36%),
+              var(--bg, #090D16);
+}
+
+#stremioRoot {
+  direction: rtl;
+  color: var(--text, #E6EDF3);
+  min-height: 100%;
+  padding: 16px 20px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+#stremioRoot [hidden],
+.stremio-modal-backdrop[hidden],
+.stremio-sub-panel[hidden],
+.stremio-sub-backdrop[hidden],
+.stremio-streams-drawer[hidden],
+.stremio-streams-backdrop[hidden],
+.stremio-torrent-hud[hidden],
+#stremioNextEpBanner[hidden],
+.stremio-next-ep-banner[hidden] {
+  display: none !important;
+}
+
+#stremioRoot input,
+#stremioRoot textarea,
+.stremio-modal-backdrop input,
+.stremio-modal-backdrop textarea,
+.stremio-selectable {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+#stremioRoot button:focus-visible,
+#stremioRoot input:focus-visible,
+#stremioRoot select:focus-visible,
+.stremio-modal-backdrop button:focus-visible,
+.stremio-modal-backdrop input:focus-visible,
+.stremio-modal-backdrop select:focus-visible,
+.stremio-sub-panel button:focus-visible,
+.stremio-sub-panel input:focus-visible {
+  outline: 2px solid var(--accent, #FF6D2E);
+  outline-offset: 2px;
+}
+
+/* ---------- Top Bar & Navigation ---------- */
+.stremio-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(15, 21, 36, 0.86);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+
+.stremio-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.2px;
+  color: var(--text, #E6EDF3);
+  padding-inline-end: 4px;
+}
+
+.stremio-brand-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--stremio-brand), var(--accent, #FF6D2E));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(123, 91, 245, 0.35);
+}
+
+.stremio-search-wrap {
+  flex: 1 1 260px;
+  min-width: 200px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--card2, #0F1524);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  border-radius: 12px;
+  padding: 4px 10px 4px 6px;
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+
+.stremio-search-wrap:focus-within {
+  border-color: var(--accent, #FF6D2E);
+  box-shadow: 0 0 0 3px rgba(255, 109, 46, 0.14);
+}
+
+.stremio-search-icon {
+  font-size: 14px;
+  color: var(--dim, #8B949E);
+  flex-shrink: 0;
+}
+
+.stremio-search-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent !important;
+  border: none !important;
+  color: var(--text, #E6EDF3);
+  font-size: 13px;
+  padding: 6px 4px !important;
+  outline: none;
+}
+
+.stremio-search-input::placeholder {
+  color: var(--dim, #8B949E);
+}
+
+.stremio-search-clear {
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  color: var(--dim, #8B949E);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.stremio-search-clear:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+.stremio-search-submit {
+  background: var(--accent, #FF6D2E);
+  border: none;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+
+.stremio-search-submit:hover {
+  filter: brightness(1.12);
+}
+
+/* Mode Pills */
+.stremio-mode-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--card2, #0F1524);
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+}
+
+.stremio-mode-btn {
+  background: transparent;
+  border: none;
+  color: var(--dim, #8B949E);
+  padding: 7px 14px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.stremio-mode-btn:hover {
+  color: var(--text, #E6EDF3);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.stremio-mode-btn.active {
+  background: rgba(255, 109, 46, 0.18);
+  color: var(--accent, #FF6D2E);
+  box-shadow: inset 0 0 0 1px rgba(255, 109, 46, 0.35);
+}
+
+/* Top Action Buttons */
+.stremio-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stremio-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #1B2338;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+  color: var(--text, #E6EDF3);
+  padding: 8px 13px;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.16s, background 0.16s, transform 0.15s;
+  white-space: nowrap;
+}
+
+.stremio-action-btn:hover {
+  border-color: var(--accent, #FF6D2E);
+  background: #222C47;
+  transform: translateY(-1px);
+}
+
+.stremio-action-btn.primary {
+  background: linear-gradient(135deg, var(--stremio-brand), #6545E0);
+  border-color: rgba(167, 145, 255, 0.35);
+  color: #fff;
+}
+
+.stremio-action-btn.primary:hover {
+  filter: brightness(1.1);
+}
+
+.stremio-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* ---------- Status Banner / Hints ---------- */
+.stremio-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 11px 15px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(123, 91, 245, 0.12), rgba(20, 27, 45, 0.85));
+  border: 1px solid var(--stremio-brand-border);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.stremio-notice-text {
+  color: var(--text, #E6EDF3);
+}
+
+.stremio-notice-text small {
+  color: var(--dim, #8B949E);
+  display: block;
+}
+
+/* ---------- Discover Shelves ---------- */
+.stremio-shelves {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.stremio-shelf {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stremio-shelf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.stremio-shelf-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.stremio-shelf-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text, #E6EDF3);
+  margin: 0;
+}
+
+.stremio-shelf-addon {
+  font-size: 11px;
+  color: var(--dim, #8B949E);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.stremio-shelf-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stremio-shelf-arrow {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+  background: var(--card, #141B2D);
+  color: var(--text, #E6EDF3);
+  font-size: 15px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.stremio-shelf-arrow:hover {
+  border-color: var(--accent, #FF6D2E);
+  background: #1D2640;
+}
+
+.stremio-see-all {
+  background: rgba(255, 109, 46, 0.12);
+  border: 1px solid rgba(255, 109, 46, 0.35);
+  color: var(--accent, #FF6D2E);
+  padding: 5px 12px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.stremio-see-all:hover {
+  background: rgba(255, 109, 46, 0.22);
+}
+
+.stremio-shelf-track {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 4px 2px 12px;
+  scrollbar-width: thin;
+}
+
+.stremio-shelf-track .stremio-card {
+  flex: 0 0 158px;
+  width: 158px;
+}
+
+/* ---------- Browse / Filter Chips & Responsive Grid ---------- */
+.stremio-browse-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stremio-browse-title {
+  font-size: 17px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stremio-chip-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stremio-chip-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.stremio-chip-bar.scrollable {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.stremio-chip {
+  background: var(--card, #141B2D);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  color: var(--dim, #8B949E);
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+.stremio-chip:hover {
+  color: var(--text, #E6EDF3);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.stremio-chip.active {
+  background: var(--accent, #FF6D2E);
+  border-color: var(--accent, #FF6D2E);
+  color: #fff;
+  font-weight: 700;
+}
+
+.stremio-chip.genre.active {
+  background: var(--stremio-brand);
+  border-color: var(--stremio-brand);
+  color: #fff;
+}
+
+.stremio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+  gap: 14px;
+}
+
+/* ---------- Poster Cards ---------- */
+.stremio-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--card, #141B2D);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.09));
+  border-radius: var(--stremio-radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.2s, box-shadow 0.2s;
+  text-align: right;
+}
+
+.stremio-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 109, 46, 0.55);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 109, 46, 0.2);
+}
+
+.stremio-poster-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  background: linear-gradient(155deg, #171F36 0%, #0D1322 100%);
+  overflow: hidden;
+}
+
+.stremio-poster-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.28s ease;
+}
+
+.stremio-card:hover .stremio-poster-img {
+  transform: scale(1.05);
+}
+
+.stremio-poster-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  text-align: center;
+  background: radial-gradient(circle at top, rgba(123, 91, 245, 0.22), transparent 65%),
+              linear-gradient(160deg, #161F35, #0B101D);
+  color: var(--dim, #8B949E);
+}
+
+.stremio-poster-fallback-icon {
+  font-size: 32px;
+  opacity: 0.75;
+}
+
+.stremio-poster-fallback-txt {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text, #E6EDF3);
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.stremio-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(9, 13, 22, 0.92) 0%, rgba(9, 13, 22, 0.18) 45%, transparent 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.stremio-card:hover .stremio-card-overlay {
+  opacity: 1;
+}
+
+.stremio-play-glow {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 109, 46, 0.94);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  box-shadow: 0 0 24px rgba(255, 109, 46, 0.75);
+  transform: scale(0.86);
+  transition: transform 0.2s ease;
+}
+
+.stremio-card:hover .stremio-play-glow {
+  transform: scale(1);
+}
+
+.stremio-rating-badge {
+  position: absolute;
+  top: 7px;
+  inset-inline-start: 7px;
+  z-index: 2;
+  background: rgba(9, 13, 22, 0.82);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(245, 197, 24, 0.4);
+  color: var(--stremio-gold);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 8px;
+  direction: ltr;
+}
+
+.stremio-lib-btn {
+  position: absolute;
+  top: 7px;
+  inset-inline-end: 7px;
+  z-index: 3;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(9, 13, 22, 0.72);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s, background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.stremio-lib-btn:hover {
+  transform: scale(1.1);
+  border-color: var(--accent, #FF6D2E);
+}
+
+.stremio-lib-btn.saved {
+  background: rgba(255, 109, 46, 0.92);
+  border-color: var(--accent, #FF6D2E);
+  color: #fff;
+}
+
+.stremio-card-info {
+  padding: 9px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stremio-card-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text, #E6EDF3);
+  line-height: 1.4;
+  min-height: 35px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.stremio-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--dim, #8B949E);
+}
+
+.stremio-year-pill {
+  background: rgba(255, 255, 255, 0.06);
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 10.5px;
+  direction: ltr;
+}
+
+/* ---------- Skeletons & Empty States ---------- */
+@keyframes stremioShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.stremio-skeleton {
+  background: linear-gradient(90deg, #131A2C 25%, #1D2742 50%, #131A2C 75%);
+  background-size: 200% 100%;
+  animation: stremioShimmer 1.35s infinite linear;
+  border-radius: 10px;
+}
+
+.stremio-skeleton-card {
+  border-radius: var(--stremio-radius);
+  overflow: hidden;
+  background: var(--card, #141B2D);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+}
+
+.stremio-skeleton-poster {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+}
+
+.stremio-skeleton-line {
+  height: 12px;
+  margin: 10px;
+  border-radius: 6px;
+}
+
+.stremio-empty {
+  text-align: center;
+  padding: 46px 20px;
+  background: rgba(20, 27, 45, 0.55);
+  border: 1px dashed var(--border, rgba(255, 255, 255, 0.14));
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--dim, #8B949E);
+}
+
+.stremio-empty-icon {
+  font-size: 40px;
+}
+
+.stremio-empty-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text, #E6EDF3);
+}
+
+.stremio-empty-desc {
+  font-size: 12.5px;
+  max-width: 460px;
+  line-height: 1.75;
+}
+
+.stremio-load-more-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 0 8px;
+}
+
+/* ---------- Modal Base (Details / Addons / Settings) ---------- */
+.stremio-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10020;
+  background: rgba(4, 7, 14, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  direction: rtl;
+  color: var(--text, #E6EDF3);
+}
+
+.stremio-modal-backdrop.stremio-addons-modal {
+  z-index: 10030;
+}
+
+.stremio-modal-backdrop.stremio-settings-modal {
+  z-index: 10035;
+}
+
+.stremio-modal-box {
+  background: var(--card, #141B2D);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 20px;
+  box-shadow: var(--stremio-shadow);
+  width: min(820px, 95vw);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+.stremio-details-modal .stremio-modal-box {
+  width: min(1060px, 96vw);
+  max-height: 92vh;
+}
+
+.stremio-settings-modal .stremio-modal-box {
+  width: min(580px, 95vw);
+}
+
+.stremio-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  background: rgba(15, 21, 36, 0.9);
+  border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  flex-shrink: 0;
+}
+
+.stremio-modal-head h2 {
+  font-size: 16.5px;
+  font-weight: 800;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stremio-modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text, #E6EDF3);
+  font-size: 17px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.stremio-modal-close:hover {
+  background: rgba(248, 81, 73, 0.22);
+  border-color: rgba(248, 81, 73, 0.5);
+  color: #fff;
+}
+
+.stremio-modal-body {
+  overflow-y: auto;
+  padding: 18px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ---------- Details Hero & Stream Picker ---------- */
+.stremio-details-scroll {
+  overflow-y: auto;
+  flex: 1;
+}
+
+.stremio-hero {
+  position: relative;
+  min-height: 250px;
+  padding: 24px 24px 20px;
+  display: flex;
+  gap: 20px;
+  align-items: flex-end;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+}
+
+.stremio-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.34;
+  filter: blur(3px) saturate(1.15);
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
+.stremio-hero-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--card, #141B2D) 4%, rgba(20, 27, 45, 0.72) 55%, rgba(9, 13, 22, 0.65) 100%);
+  pointer-events: none;
+}
+
+.stremio-hero-close {
+  position: absolute;
+  top: 14px;
+  inset-inline-end: 14px;
+  z-index: 4;
+}
+
+.stremio-hero-poster {
+  position: relative;
+  z-index: 2;
+  width: 148px;
+  flex-shrink: 0;
+  aspect-ratio: 2 / 3;
+  border-radius: 13px;
+  overflow: hidden;
+  background: var(--card2, #0F1524);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+}
+
+.stremio-hero-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.stremio-hero-info {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stremio-hero-title {
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+  padding-inline-end: 40px;
+}
+
+.stremio-hero-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.stremio-meta-pill {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: var(--text, #E6EDF3);
+  font-weight: 600;
+}
+
+.stremio-meta-pill.imdb {
+  background: rgba(245, 197, 24, 0.16);
+  border-color: rgba(245, 197, 24, 0.45);
+  color: var(--stremio-gold);
+  direction: ltr;
+}
+
+.stremio-hero-desc {
+  font-size: 13px;
+  line-height: 1.75;
+  color: #D2DAE6;
+  max-width: 72ch;
+}
+
+.stremio-hero-credits {
+  font-size: 12px;
+  color: var(--dim, #8B949E);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+
+.stremio-hero-credits strong {
+  color: var(--text, #E6EDF3);
+}
+
+.stremio-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.stremio-details-content {
+  padding: 18px 22px 24px;
+}
+
+.stremio-series-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.95fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.stremio-panel-box {
+  background: var(--card2, #0F1524);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.09));
+  border-radius: 15px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stremio-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.stremio-panel-head h3 {
+  font-size: 14.5px;
+  font-weight: 800;
+  margin: 0;
+  color: var(--text, #E6EDF3);
+}
+
+.stremio-season-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.stremio-season-btn {
+  background: var(--card, #141B2D);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  color: var(--dim, #8B949E);
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.stremio-season-btn:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.stremio-season-btn.active {
+  background: var(--accent, #FF6D2E);
+  border-color: var(--accent, #FF6D2E);
+  color: #fff;
+}
+
+.stremio-episodes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 480px;
+  overflow-y: auto;
+  padding-inline-end: 4px;
+}
+
+.stremio-episode-card {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--card, #141B2D);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  text-align: right;
+  color: inherit;
+  width: 100%;
+}
+
+.stremio-episode-card:hover {
+  border-color: rgba(255, 109, 46, 0.45);
+  background: #18223A;
+}
+
+.stremio-episode-card.active {
+  border-color: var(--accent, #FF6D2E);
+  background: rgba(255, 109, 46, 0.12);
+}
+
+.stremio-ep-thumb {
+  width: 112px;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #0A0F1B;
+  flex-shrink: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--dim, #8B949E);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.stremio-ep-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.stremio-ep-code {
+  position: absolute;
+  bottom: 4px;
+  inset-inline-start: 4px;
+  background: rgba(0, 0, 0, 0.78);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 5px;
+  direction: ltr;
+}
+
+.stremio-ep-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stremio-ep-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text, #E6EDF3);
+}
+
+.stremio-ep-date {
+  font-size: 11px;
+  color: var(--dim, #8B949E);
+  direction: ltr;
+  text-align: right;
+}
+
+.stremio-ep-overview {
+  font-size: 11.5px;
+  color: var(--dim, #8B949E);
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---------- Streams List ---------- */
+.stremio-streams-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  max-height: 520px;
+  overflow-y: auto;
+  padding-inline-end: 2px;
+}
+
+.stremio-stream-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  background: var(--card, #141B2D);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  cursor: pointer;
+  transition: border-color 0.16s, background 0.16s, transform 0.15s;
+  text-align: right;
+  color: var(--text, #E6EDF3);
+  width: 100%;
+}
+
+.stremio-stream-card:hover {
+  border-color: var(--accent, #FF6D2E);
+  background: #1A243E;
+  transform: translateY(-1px);
+}
+
+.stremio-stream-play {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(255, 109, 46, 0.16);
+  border: 1px solid rgba(255, 109, 46, 0.35);
+  color: var(--accent, #FF6D2E);
+  font-size: 16px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stremio-stream-card:hover .stremio-stream-play {
+  background: var(--accent, #FF6D2E);
+  color: #fff;
+}
+
+.stremio-stream-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.stremio-stream-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.stremio-sbadge {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text, #E6EDF3);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  white-space: nowrap;
+}
+
+.stremio-sbadge.q4k {
+  background: rgba(245, 197, 24, 0.16);
+  border-color: rgba(245, 197, 24, 0.48);
+  color: var(--stremio-gold);
+}
+
+.stremio-sbadge.q1080 {
+  background: rgba(255, 109, 46, 0.16);
+  border-color: rgba(255, 109, 46, 0.45);
+  color: #FF9466;
+}
+
+.stremio-sbadge.qhdr {
+  background: rgba(255, 193, 7, 0.14);
+  border-color: rgba(255, 193, 7, 0.4);
+  color: #FFD166;
+}
+
+.stremio-sbadge.direct {
+  background: rgba(63, 185, 80, 0.16);
+  border-color: rgba(63, 185, 80, 0.45);
+  color: var(--ok, #3FB950);
+}
+
+.stremio-sbadge.torrent {
+  background: var(--stremio-brand-soft);
+  border-color: var(--stremio-brand-border);
+  color: #BBA9FF;
+}
+
+.stremio-sbadge.yt {
+  background: rgba(248, 81, 73, 0.16);
+  border-color: rgba(248, 81, 73, 0.45);
+  color: #FF8A84;
+}
+
+.stremio-sbadge.addon {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--dim, #8B949E);
+  font-weight: 600;
+}
+
+.stremio-stream-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text, #E6EDF3);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.stremio-stream-desc {
+  font-size: 11.5px;
+  color: var(--dim, #8B949E);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.stremio-stream-file {
+  font-size: 11px;
+  color: #9EB0C9;
+  direction: ltr;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Addons Manager Modal ---------- */
+.stremio-section-card {
+  background: var(--card2, #0F1524);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  border-radius: 14px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.stremio-section-title {
+  font-size: 14px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stremio-input-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.stremio-input {
+  flex: 1 1 240px;
+  min-width: 0;
+  background: var(--card, #141B2D);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+  color: var(--text, #E6EDF3);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 13px;
+  outline: none;
+  font-family: inherit;
+}
+
+.stremio-input:focus {
+  border-color: var(--accent, #FF6D2E);
+}
+
+.stremio-select {
+  background: var(--card, #141B2D);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+  color: var(--text, #E6EDF3);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+}
+
+.stremio-feedback {
+  padding: 10px 13px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  border: 1px solid transparent;
+}
+
+.stremio-feedback.ok {
+  background: rgba(63, 185, 80, 0.14);
+  border-color: rgba(63, 185, 80, 0.4);
+  color: #8DE89C;
+}
+
+.stremio-feedback.err {
+  background: rgba(248, 81, 73, 0.14);
+  border-color: rgba(248, 81, 73, 0.42);
+  color: #FF9C96;
+}
+
+.stremio-feedback.info {
+  background: rgba(123, 91, 245, 0.14);
+  border-color: rgba(123, 91, 245, 0.4);
+  color: #D2C6FF;
+}
+
+/* Preview Box */
+.stremio-preview-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(123, 91, 245, 0.1);
+  border: 1px solid var(--stremio-brand-border);
+}
+
+/* Account Sync Collapsible */
+.stremio-sync-details summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.stremio-sync-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.stremio-sync-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+}
+
+.stremio-field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stremio-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.stremio-field label {
+  font-size: 11.5px;
+  color: var(--dim, #8B949E);
+}
+
+/* Installed Addons List */
+.stremio-addon-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.stremio-addon-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 13px;
+  background: var(--card, #141B2D);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  transition: opacity 0.15s, border-color 0.15s;
+}
+
+.stremio-addon-item.disabled {
+  opacity: 0.58;
+}
+
+.stremio-addon-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  background: var(--card2, #0F1524);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-size: 20px;
+}
+
+.stremio-addon-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.stremio-addon-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stremio-addon-name-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.stremio-addon-name {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--text, #E6EDF3);
+}
+
+.stremio-addon-ver {
+  font-size: 10.5px;
+  color: var(--dim, #8B949E);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 1px 6px;
+  border-radius: 6px;
+  direction: ltr;
+}
+
+.stremio-addon-desc {
+  font-size: 12px;
+  color: var(--dim, #8B949E);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.stremio-addon-url {
+  font-size: 10.5px;
+  color: #6E7E98;
+  direction: ltr;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stremio-cap-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.stremio-cap-pill {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #C7D2E5;
+}
+
+.stremio-cap-pill.stream {
+  background: rgba(255, 109, 46, 0.15);
+  color: #FF9A6E;
+}
+
+.stremio-cap-pill.subtitles {
+  background: rgba(63, 185, 80, 0.15);
+  color: #7AE28B;
+}
+
+.stremio-cap-pill.catalog {
+  background: var(--stremio-brand-soft);
+  color: #C6B8FF;
+}
+
+.stremio-addon-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.stremio-mini-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+  background: var(--card2, #0F1524);
+  color: var(--text, #E6EDF3);
+  font-size: 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.stremio-mini-btn:hover:not(:disabled) {
+  border-color: var(--accent, #FF6D2E);
+  background: #1C2642;
+}
+
+.stremio-mini-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.stremio-mini-btn.danger:hover:not(:disabled) {
+  border-color: var(--err, #F85149);
+  background: rgba(248, 81, 73, 0.2);
+  color: #FF9C96;
+}
+
+/* Toggle Switch */
+.stremio-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 42px;
+  height: 24px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.stremio-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.stremio-switch-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #28334E;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: background 0.18s;
+}
+
+.stremio-switch-track::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.18s;
+}
+
+.stremio-switch input:checked + .stremio-switch-track {
+  background: var(--accent, #FF6D2E);
+  border-color: var(--accent, #FF6D2E);
+}
+
+.stremio-switch input:checked + .stremio-switch-track::after {
+  transform: translateX(17px);
+}
+
+/* Curated Presets Grid */
+.stremio-presets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+.stremio-preset-card {
+  background: var(--card, #141B2D);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  border-radius: 13px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.stremio-preset-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stremio-preset-name {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.stremio-preset-desc {
+  font-size: 11.5px;
+  color: var(--dim, #8B949E);
+  line-height: 1.55;
+}
+
+.stremio-installed-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ok, #3FB950);
+  background: rgba(63, 185, 80, 0.14);
+  border: 1px solid rgba(63, 185, 80, 0.35);
+  padding: 5px 11px;
+  border-radius: 9px;
+}
+
+/* ---------- Settings Modal ---------- */
+.stremio-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--card2, #0F1524);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.09));
+}
+
+.stremio-setting-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.stremio-setting-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text, #E6EDF3);
+}
+
+.stremio-setting-hint {
+  font-size: 11.5px;
+  color: var(--dim, #8B949E);
+  line-height: 1.55;
+}
+
+.stremio-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-top: 4px;
+  width: fit-content;
+}
+
+.stremio-status-pill.ok {
+  background: rgba(63, 185, 80, 0.15);
+  border: 1px solid rgba(63, 185, 80, 0.38);
+  color: var(--ok, #3FB950);
+}
+
+.stremio-status-pill.muted {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  color: var(--dim, #8B949E);
+}
+
+/* ==========================================================================
+   IN-PLAYER STREMIO SUBTITLE SIDE PANEL (.stremio-sub-*)
+   Coordinated with assets/stremio_subtitles.js (works in normal & Fullscreen!)
+   ========================================================================== */
+.stremio-cc-badge,
+#ccBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 5px;
+  margin-inline-start: 5px;
+  border-radius: 999px;
+  background: var(--accent, #FF6D2E);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.stremio-cc-badge:empty,
+.stremio-cc-badge[hidden],
+#ccBadge:empty,
+#ccBadge[hidden] {
+  display: none !important;
+}
+
+.stremio-sub-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 64;
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.stremio-sub-panel {
+  position: absolute;
+  top: 56px;
+  bottom: 64px;
+  inset-inline-end: 14px;
+  width: min(385px, calc(100% - 28px));
+  z-index: 65;
+  display: flex;
+  flex-direction: column;
+  background: var(--stremio-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  box-shadow: var(--stremio-shadow);
+  color: var(--text, #E6EDF3);
+  direction: rtl;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateX(-14px);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.stremio-sub-panel.open {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.stremio-sub-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 13px 15px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(15, 21, 36, 0.65);
+  flex-shrink: 0;
+}
+
+.stremio-sub-title {
+  font-size: 15px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+}
+
+.stremio-sub-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stremio-sub-icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text, #E6EDF3);
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.stremio-sub-icon-btn:hover {
+  background: rgba(255, 109, 46, 0.2);
+  border-color: var(--accent, #FF6D2E);
+  color: #fff;
+}
+
+.stremio-sub-match {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 14px;
+  background: rgba(255, 255, 255, 0.035);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.stremio-sub-match-pill {
+  font-size: 11.5px;
+  color: #D2DCF0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stremio-sub-match-btn {
+  background: rgba(123, 91, 245, 0.18);
+  border: 1px solid var(--stremio-brand-border);
+  color: #D6CCFF;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.stremio-sub-match-btn:hover {
+  background: rgba(123, 91, 245, 0.32);
+  color: #fff;
+}
+
+.stremio-sub-search-box,
+.stremio-sub-search {
+  padding: 10px 14px;
+  background: rgba(9, 13, 22, 0.72);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.stremio-sub-search-input {
+  width: 100%;
+  background: var(--card, #141B2D);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 9px;
+  padding: 8px 11px;
+  color: var(--text, #E6EDF3);
+  font-size: 12.5px;
+  outline: none;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.stremio-sub-search-input:focus {
+  border-color: var(--accent, #FF6D2E);
+}
+
+.stremio-sub-search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 170px;
+  overflow-y: auto;
+}
+
+.stremio-sub-candidate {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  background: rgba(20, 27, 45, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text, #E6EDF3);
+  font-size: 12px;
+  cursor: pointer;
+  text-align: right;
+  width: 100%;
+}
+
+.stremio-sub-candidate:hover {
+  border-color: var(--accent, #FF6D2E);
+  background: rgba(255, 109, 46, 0.14);
+}
+
+.stremio-sub-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px 8px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.stremio-sub-chip {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--dim, #8B949E);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.15s;
+}
+
+.stremio-sub-chip:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.stremio-sub-chip.active {
+  background: var(--accent, #FF6D2E);
+  border-color: var(--accent, #FF6D2E);
+  color: #fff;
+}
+
+.stremio-sub-chip-count {
+  font-size: 10.5px;
+  opacity: 0.9;
+}
+
+.stremio-sub-list,
+.stremio-sub-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stremio-sub-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stremio-sub-section-title {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--dim, #8B949E);
+  padding: 8px 4px 3px;
+  letter-spacing: 0.2px;
+}
+
+.stremio-sub-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: rgba(20, 27, 45, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text, #E6EDF3);
+  font-size: 12.5px;
+  cursor: pointer;
+  text-align: right;
+  width: 100%;
+  transition: border-color 0.14s, background 0.14s;
+}
+
+.stremio-sub-row:hover {
+  border-color: rgba(255, 109, 46, 0.55);
+  background: rgba(28, 38, 64, 0.9);
+}
+
+.stremio-sub-row.active {
+  background: rgba(255, 109, 46, 0.2);
+  border-color: var(--accent, #FF6D2E);
+  color: #fff;
+}
+
+.stremio-sub-row.loading {
+  opacity: 0.78;
+  cursor: wait;
+}
+
+.stremio-sub-rank {
+  min-width: 28px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--accent, #FF6D2E);
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  direction: ltr;
+}
+
+.stremio-sub-row.active .stremio-sub-rank {
+  background: var(--accent, #FF6D2E);
+  color: #fff;
+}
+
+.stremio-sub-row-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.stremio-sub-lang {
+  font-size: 12.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.stremio-sub-source,
+.stremio-sub-addon {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #C7BAFF;
+  background: rgba(123, 91, 245, 0.18);
+  border: 1px solid rgba(123, 91, 245, 0.34);
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+
+.stremio-sub-label {
+  font-size: 11px;
+  color: var(--dim, #8B949E);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stremio-sub-check {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ok, #3FB950);
+  flex-shrink: 0;
+}
+
+@keyframes stremioSpin {
+  to { transform: rotate(360deg); }
+}
+
+.stremio-sub-spinner {
+  width: 15px;
+  height: 15px;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  border-top-color: var(--accent, #FF6D2E);
+  border-radius: 50%;
+  animation: stremioSpin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+.stremio-sub-empty {
+  text-align: center;
+  padding: 20px 12px;
+  color: var(--dim, #8B949E);
+  font-size: 12px;
+  line-height: 1.7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.stremio-sub-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(9, 13, 22, 0.78);
+  flex-shrink: 0;
+}
+
+.stremio-sub-tool-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  color: #D2DAE6;
+  padding: 5px 9px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: border-color 0.14s, background 0.14s, color 0.14s;
+}
+
+.stremio-sub-tool-btn:hover {
+  border-color: var(--accent, #FF6D2E);
+  background: rgba(255, 109, 46, 0.16);
+  color: #fff;
+}
+
+/* ==========================================================================
+   IN-PLAYER TORRENT BUFFERING HUD (.stremio-torrent-hud)
+   Coordinated with app.py MyPlyrStremioHost.playStream()
+   ========================================================================== */
+.stremio-torrent-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 62;
+  background: rgba(6, 9, 16, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  direction: rtl;
+  color: var(--text, #E6EDF3);
+}
+
+.stremio-torrent-card,
+.stremio-torrent-hud-card {
+  width: min(460px, 94vw);
+  background: rgba(20, 27, 45, 0.94);
+  border: 1px solid rgba(123, 91, 245, 0.42);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: var(--stremio-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+}
+
+.stremio-torrent-title {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+
+.stremio-torrent-status {
+  font-size: 12.5px;
+  color: var(--dim, #8B949E);
+  line-height: 1.6;
+}
+
+.stremio-torrent-bar,
+.stremio-torrent-hud-bar {
+  width: 100%;
+  height: 9px;
+  background: #1B2438;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.stremio-torrent-bar-fill,
+.stremio-torrent-hud-bar > div,
+.stremio-torrent-hud-bar > span {
+  height: 100%;
+  width: 0%;
+  display: block;
+  background: linear-gradient(90deg, var(--stremio-brand), var(--accent, #FF6D2E));
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.stremio-torrent-metrics,
+.stremio-torrent-hud-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  font-size: 12px;
+}
+
+.stremio-torrent-metric {
+  background: var(--card2, #0F1524);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  border-radius: 10px;
+  padding: 9px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.stremio-torrent-metric strong {
+  font-size: 13.5px;
+  color: var(--accent, #FF6D2E);
+  direction: ltr;
+}
+
+.stremio-torrent-metric span {
+  font-size: 10.5px;
+  color: var(--dim, #8B949E);
+}
+
+.stremio-torrent-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.stremio-torrent-cancel,
+.stremio-torrent-hud-cancel {
+  background: rgba(248, 81, 73, 0.16);
+  border: 1px solid rgba(248, 81, 73, 0.45);
+  color: #FF9C96;
+  padding: 8px 20px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.stremio-torrent-cancel:hover,
+.stremio-torrent-hud-cancel:hover {
+  background: var(--err, #F85149);
+  color: #fff;
+}
+
+/* ==========================================================================
+   v7.21.0 ADDITIONS — Progressive Streams, Filters, Health, Continue Watching,
+   Trakt, LAN/QR Sync, Torrent Cache, Player Bar Badges, Binge-Next & Switcher
+   ========================================================================== */
+
+/* Top Bar Compact Buttons & Trakt Status Dot */
+.stremio-action-btn.compact {
+  padding: 7px 11px;
+  font-size: 12px;
+}
+
+.stremio-trakt-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok, #3FB950);
+  box-shadow: 0 0 8px rgba(63, 185, 80, 0.85);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Continue Watching Shelf & Cards */
+.stremio-cw-shelf {
+  background: linear-gradient(135deg, rgba(255, 109, 46, 0.08), rgba(123, 91, 245, 0.07) 60%, rgba(15, 21, 36, 0.55));
+  border: 1px solid rgba(255, 109, 46, 0.24);
+  border-radius: 16px;
+  padding: 14px 16px 8px;
+}
+
+.stremio-cw-ep-pill {
+  position: absolute;
+  top: 7px;
+  inset-inline-start: 7px;
+  z-index: 2;
+  background: rgba(123, 91, 245, 0.9);
+  border: 1px solid rgba(196, 181, 255, 0.45);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 7px;
+  direction: ltr;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.stremio-cw-remove {
+  position: absolute;
+  top: 7px;
+  inset-inline-end: 7px;
+  z-index: 4;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(9, 13, 22, 0.82);
+  color: #E6EDF3;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.16s ease, transform 0.16s ease, background 0.15s, border-color 0.15s;
+}
+
+.stremio-cw-card:hover .stremio-cw-remove,
+.stremio-cw-card:focus-within .stremio-cw-remove,
+.stremio-cw-remove:focus-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.stremio-cw-remove:hover {
+  background: rgba(248, 81, 73, 0.92);
+  border-color: #FF8A84;
+  color: #fff;
+}
+
+.stremio-cw-progress-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 18px 8px 7px;
+  background: linear-gradient(to top, rgba(6, 9, 16, 0.92), transparent);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.stremio-cw-progress {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+
+.stremio-cw-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent, #FF6D2E), #FFA347);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+/* Trakt Watched Badges */
+.stremio-watched-badge {
+  position: absolute;
+  bottom: 7px;
+  inset-inline-start: 7px;
+  z-index: 3;
+  background: rgba(22, 54, 34, 0.88);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(63, 185, 80, 0.62);
+  color: #7EE787;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 7px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.stremio-watched-badge.stremio-watched-cw {
+  bottom: 18px;
+}
+
+.stremio-meta-pill.watched {
+  background: rgba(63, 185, 80, 0.18);
+  border-color: rgba(63, 185, 80, 0.55);
+  color: #7EE787;
+}
+
+.stremio-ep-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.stremio-ep-watched {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(63, 185, 80, 0.16);
+  border: 1px solid rgba(63, 185, 80, 0.48);
+  color: #7EE787;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Progressive Scan Chip & Stream Filter Pills */
+.stremio-panel-title-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+@keyframes stremioPulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.75); }
+}
+
+.stremio-scan-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.stremio-scan-chip.scanning {
+  background: rgba(123, 91, 245, 0.16);
+  border: 1px solid rgba(123, 91, 245, 0.48);
+  color: #D6CCFF;
+}
+
+.stremio-scan-chip.done {
+  background: rgba(63, 185, 80, 0.14);
+  border: 1px solid rgba(63, 185, 80, 0.42);
+  color: #7EE787;
+}
+
+.stremio-scan-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent, #FF6D2E);
+  animation: stremioPulseDot 1.1s ease-in-out infinite;
+}
+
+.stremio-stream-filters {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.stremio-sfilter-chip {
+  padding: 5px 10px;
+  font-size: 11.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.stremio-sfilter-cnt {
+  font-size: 10px;
+  font-weight: 800;
+  opacity: 0.85;
+  background: rgba(255, 255, 255, 0.14);
+  padding: 0 5px;
+  border-radius: 999px;
+  direction: ltr;
+}
+
+/* Stream Badges: Seeders & Playing + Stream Card Active / Download Button */
+.stremio-sbadge.seeders {
+  background: rgba(46, 160, 67, 0.16);
+  border-color: rgba(63, 185, 80, 0.45);
+  color: #8DE89C;
+  direction: ltr;
+}
+
+.stremio-sbadge.playing {
+  background: rgba(255, 109, 46, 0.24);
+  border-color: var(--accent, #FF6D2E);
+  color: #FFB08A;
+}
+
+.stremio-stream-card.active {
+  border-color: var(--accent, #FF6D2E);
+  background: rgba(255, 109, 46, 0.13);
+  box-shadow: inset 0 0 0 1px rgba(255, 109, 46, 0.35);
+}
+
+.stremio-stream-card.switching {
+  opacity: 0.78;
+  cursor: wait;
+}
+
+.stremio-stream-dl-btn {
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--text, #E6EDF3);
+  padding: 6px 10px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.14s;
+}
+
+.stremio-stream-dl-btn:hover {
+  background: rgba(63, 185, 80, 0.2);
+  border-color: rgba(63, 185, 80, 0.58);
+  color: #9BF2A8;
+  transform: translateY(-1px);
+}
+
+/* Addons Manager Header Action & Health Badges */
+.stremio-modal-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stremio-head-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(123, 91, 245, 0.18);
+  border: 1px solid var(--stremio-brand-border);
+  color: #DDD4FF;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.stremio-head-action-btn:hover:not(:disabled) {
+  background: rgba(123, 91, 245, 0.32);
+  color: #fff;
+}
+
+.stremio-head-action-btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.stremio-health-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.stremio-health-pill.ok {
+  background: rgba(63, 185, 80, 0.16);
+  border: 1px solid rgba(63, 185, 80, 0.45);
+  color: #7EE787;
+}
+
+.stremio-health-pill.slow {
+  background: rgba(245, 197, 24, 0.16);
+  border: 1px solid rgba(245, 197, 24, 0.48);
+  color: #FFD95A;
+}
+
+.stremio-health-pill.dead {
+  background: rgba(248, 81, 73, 0.18);
+  border: 1px solid rgba(248, 81, 73, 0.5);
+  color: #FF9C96;
+}
+
+.stremio-health-pill.deprecated {
+  background: rgba(255, 145, 56, 0.18);
+  border: 1px solid rgba(255, 145, 56, 0.5);
+  color: #FFB677;
+}
+
+.stremio-dead-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: rgba(248, 81, 73, 0.12);
+  border: 1px solid rgba(248, 81, 73, 0.44);
+}
+
+.stremio-dead-banner-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  color: #FFD0CD;
+}
+
+.stremio-dead-banner-txt span {
+  font-size: 11px;
+  color: #E3A7A3;
+}
+
+.stremio-disable-dead-btn {
+  background: linear-gradient(135deg, #D93E36, #F85149);
+  border: 1px solid rgba(255, 160, 154, 0.4);
+  color: #fff;
+  padding: 7px 14px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: filter 0.15s;
+}
+
+.stremio-disable-dead-btn:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.stremio-disable-dead-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Torrent Cache Settings */
+.stremio-cache-bar {
+  width: 100%;
+  height: 7px;
+  background: #1B2438;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.stremio-cache-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--stremio-brand), var(--accent, #FF6D2E));
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.stremio-cache-controls-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.stremio-clear-cache-btn {
+  padding: 9px 14px;
+  font-size: 12px;
+  color: #FFB08A;
+  border-color: rgba(255, 109, 46, 0.42);
+  white-space: nowrap;
+}
+
+/* Modal Stack Ordering for New v7.21 Modals */
+.stremio-modal-backdrop.stremio-lansync-modal {
+  z-index: 10040;
+}
+
+.stremio-modal-backdrop.stremio-trakt-modal {
+  z-index: 10045;
+}
+
+.stremio-modal-backdrop.stremio-download-modal {
+  z-index: 10060;
+}
+
+.stremio-lansync-modal .stremio-modal-box {
+  width: min(680px, 95vw);
+}
+
+.stremio-trakt-modal .stremio-modal-box,
+.stremio-download-modal .stremio-modal-box {
+  width: min(520px, 94vw);
+}
+
+.stremio-dl-check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: rgba(63, 185, 80, 0.08);
+  border: 1px solid rgba(63, 185, 80, 0.28);
+  cursor: pointer;
+}
+
+.stremio-dl-check-row input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  accent-color: var(--accent, #FF6D2E);
+  flex-shrink: 0;
+}
+
+/* LAN / QR Sync Modal */
+.stremio-sync-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  background: var(--card2, #0F1524);
+  padding: 5px;
+  border-radius: 13px;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+}
+
+.stremio-sync-tab {
+  background: transparent;
+  border: none;
+  color: var(--dim, #8B949E);
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.stremio-sync-tab:hover {
+  color: var(--text, #E6EDF3);
+}
+
+.stremio-sync-tab.active {
+  background: rgba(255, 109, 46, 0.18);
+  color: var(--accent, #FF6D2E);
+  box-shadow: inset 0 0 0 1px rgba(255, 109, 46, 0.38);
+}
+
+.stremio-lan-host-grid {
+  display: grid;
+  grid-template-columns: 204px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+}
+
+.stremio-qr-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.stremio-qr-frame {
+  width: 196px;
+  height: 196px;
+  padding: 12px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
+  color: #111;
+  font-size: 11px;
+  text-align: center;
+}
+
+.stremio-qr-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.stremio-lan-countdown {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--dim, #8B949E);
+}
+
+.stremio-lan-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.stremio-pin-display {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  color: #fff;
+  background: linear-gradient(135deg, rgba(123, 91, 245, 0.22), rgba(255, 109, 46, 0.2));
+  border: 1px solid rgba(255, 109, 46, 0.45);
+  border-radius: 12px;
+  padding: 10px 16px;
+  text-align: center;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.stremio-lan-url-box {
+  background: var(--card, #141B2D);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+  border-radius: 9px;
+  padding: 8px 11px;
+  font-size: 12.5px;
+  color: #9CC7FF;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+.stremio-lan-btn-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 6px;
+}
+
+.stremio-counts-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.stremio-count-pill {
+  font-size: 11.5px;
+  color: #C7D2E5;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.stremio-pin-input {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 6px;
+  text-align: center;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  max-width: 220px;
+}
+
+.stremio-sync-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 4px;
+}
+
+.stremio-sync-mode-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 10px;
+  border-radius: 13px;
+  background: var(--card, #141B2D);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+  color: var(--text, #E6EDF3);
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.15s, background 0.15s, transform 0.14s;
+}
+
+.stremio-sync-mode-btn:hover:not(:disabled) {
+  border-color: var(--accent, #FF6D2E);
+  background: #1C2642;
+  transform: translateY(-2px);
+}
+
+.stremio-sync-mode-btn.primary {
+  background: linear-gradient(135deg, rgba(123, 91, 245, 0.28), rgba(255, 109, 46, 0.24));
+  border-color: rgba(255, 109, 46, 0.52);
+}
+
+.stremio-sync-mode-btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.stremio-sync-mode-ico {
+  font-size: 20px;
+}
+
+.stremio-sync-mode-btn strong {
+  font-size: 12.5px;
+}
+
+.stremio-sync-mode-btn small {
+  font-size: 10.5px;
+  color: var(--dim, #8B949E);
+}
+
+/* Trakt Modal */
+.stremio-trakt-connected-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stremio-trakt-user {
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+  margin-top: 6px;
+}
+
+.stremio-trakt-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.stremio-trakt-stat {
+  background: var(--card, #141B2D);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.09));
+  border-radius: 12px;
+  padding: 11px 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.stremio-trakt-stat strong {
+  font-size: 18px;
+  color: var(--accent, #FF6D2E);
+  direction: ltr;
+}
+
+.stremio-trakt-stat span {
+  font-size: 11px;
+  color: var(--dim, #8B949E);
+}
+
+.stremio-trakt-code {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  color: #fff;
+  background: linear-gradient(135deg, rgba(237, 28, 36, 0.24), rgba(255, 109, 46, 0.24));
+  border: 1px solid rgba(255, 109, 46, 0.55);
+  border-radius: 14px;
+  padding: 12px 24px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+/* ==========================================================================
+   PLAYER TOP BAR BADGES & OVERLAYS (Coordinated with app.py v7.21.0)
+   #pMediaBadge, #pTorrentPill, #stremioStreamsBtn, #stremioNextEpBanner,
+   .stremio-streams-drawer
+   ========================================================================== */
+
+#pMediaBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #E8F0FA;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  direction: ltr;
+  white-space: nowrap;
+  flex-shrink: 0;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+#pMediaBadge:empty,
+#pMediaBadge[hidden] {
+  display: none !important;
+}
+
+#pTorrentPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(123, 91, 245, 0.24), rgba(255, 109, 46, 0.18));
+  border: 1px solid rgba(167, 145, 255, 0.45);
+  color: #EDE7FF;
+  font-size: 11px;
+  font-weight: 700;
+  direction: ltr;
+  white-space: nowrap;
+  flex-shrink: 0;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+#pTorrentPill:empty,
+#pTorrentPill[hidden] {
+  display: none !important;
+}
+
+#stremioStreamsBtn {
+  background: linear-gradient(135deg, rgba(123, 91, 245, 0.26), rgba(255, 109, 46, 0.24));
+  border: 1px solid rgba(255, 109, 46, 0.48);
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 5px 11px;
+  border-radius: 9px;
+  white-space: nowrap;
+  transition: filter 0.15s, transform 0.14s;
+}
+
+#stremioStreamsBtn:hover {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+}
+
+#stremioStreamsBtn[hidden] {
+  display: none !important;
+}
+
+/* Binge Auto-Next Floating Card (#stremioNextEpBanner inside #playerWrap) */
+#stremioNextEpBanner,
+.stremio-next-ep-banner {
+  position: absolute;
+  bottom: 72px;
+  left: 18px;
+  z-index: 63;
+  width: min(360px, calc(100% - 36px));
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(11, 16, 28, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 109, 46, 0.48);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(123, 91, 245, 0.22);
+  color: var(--text, #E6EDF3);
+  direction: rtl;
+  text-align: right;
+  animation: stremioNextEpSlide 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes stremioNextEpSlide {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.stremio-next-ep-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stremio-next-ep-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--accent, #FF6D2E);
+  letter-spacing: 0.2px;
+}
+
+.stremio-next-ep-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.35;
+}
+
+.stremio-next-ep-sub {
+  font-size: 11.5px;
+  color: var(--dim, #8B949E);
+  line-height: 1.5;
+}
+
+.stremio-next-ep-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#stremioNextEpBanner .stremio-btn-primary,
+.stremio-next-ep-banner .stremio-btn-primary {
+  flex: 1;
+  background: linear-gradient(135deg, var(--accent, #FF6D2E), #E6551C);
+  border: 1px solid rgba(255, 175, 138, 0.4);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+
+#stremioNextEpBanner .stremio-btn-primary:hover,
+.stremio-next-ep-banner .stremio-btn-primary:hover {
+  filter: brightness(1.12);
+}
+
+#stremioNextEpBanner .stremio-btn-ghost,
+.stremio-next-ep-banner .stremio-btn-ghost {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--text, #E6EDF3);
+  padding: 8px 13px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+#stremioNextEpBanner .stremio-btn-ghost:hover,
+.stremio-next-ep-banner .stremio-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+/* In-Player Stream Switcher Drawer (.stremio-streams-drawer) */
+.stremio-streams-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 64;
+  background: rgba(0, 0, 0, 0.34);
+}
+
+.stremio-streams-drawer {
+  position: absolute;
+  top: 56px;
+  bottom: 64px;
+  inset-inline-end: 14px;
+  width: min(440px, calc(100% - 28px));
+  z-index: 66;
+  display: flex;
+  flex-direction: column;
+  background: var(--stremio-glass);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  box-shadow: var(--stremio-shadow);
+  color: var(--text, #E6EDF3);
+  direction: rtl;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateX(-16px);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.stremio-streams-drawer.open {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.stremio-streams-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 13px 15px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(15, 21, 36, 0.72);
+  flex-shrink: 0;
+}
+
+.stremio-streams-drawer-titles {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stremio-streams-drawer-title {
+  font-size: 15px;
+  font-weight: 800;
+  margin: 0;
+  color: #fff;
+}
+
+.stremio-streams-drawer-sub {
+  font-size: 11.5px;
+  color: var(--dim, #8B949E);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stremio-streams-drawer-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.stremio-streams-drawer-meta {
+  padding: 8px 14px 4px;
+  flex-shrink: 0;
+}
+
+.stremio-streams-drawer-filters {
+  padding: 6px 14px 2px;
+  flex-shrink: 0;
+}
+
+.stremio-streams-drawer-filters .stremio-stream-filters {
+  margin-bottom: 4px;
+}
+
+.stremio-streams-drawer-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stremio-streams-drawer .stremio-stream-card {
+  background: rgba(20, 27, 45, 0.78);
+  padding: 10px 12px;
+}
+
+.stremio-streams-drawer .stremio-stream-card:hover {
+  background: rgba(28, 38, 64, 0.94);
+}
+
+/* ---------- Responsive Tweaks ---------- */
+@media (max-width: 860px) {
+  .stremio-series-split {
+    grid-template-columns: 1fr;
+  }
+  .stremio-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .stremio-hero-poster {
+    width: 118px;
+  }
+  .stremio-field-grid {
+    grid-template-columns: 1fr;
+  }
+  .stremio-lan-host-grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .stremio-sync-actions-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  #stremioRoot {
+    padding: 12px 12px 28px;
+  }
+  .stremio-grid {
+    grid-template-columns: repeat(auto-fill, minmax(134px, 1fr));
+    gap: 10px;
+  }
+  .stremio-shelf-track .stremio-card {
+    flex-basis: 136px;
+    width: 136px;
+  }
+  .stremio-addon-item {
+    flex-wrap: wrap;
+  }
+  .stremio-sub-panel,
+  .stremio-streams-drawer {
+    inset-inline-end: 8px;
+    width: calc(100% - 16px);
+    top: 48px;
+    bottom: 54px;
+  }
+  #stremioNextEpBanner,
+  .stremio-next-ep-banner {
+    left: 10px;
+    bottom: 62px;
+    width: calc(100% - 20px);
+  }
+}

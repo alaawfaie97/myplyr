@@ -1,0 +1,18 @@
+.library-tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:0 0 12px;direction:rtl}
+.library-count,.library-position{color:var(--dim,#a5acc4);font-size:12px}
+.library-tools label{font-size:12px;color:var(--dim,#a5acc4);display:flex;align-items:center;gap:8px}
+.library-tools select{background:var(--card,#182036);color:var(--text,#f5f5fb);border:1px solid var(--border,#303b54);border-radius:8px;padding:7px 10px;font:inherit}
+.library-footer{display:flex;flex-direction:column;align-items:center;gap:8px;margin:18px 0 8px}
+.library-more{min-width:180px}
+.library-more[hidden],.library-empty[hidden],.library-cleanup-dialog button[hidden]{display:none!important}
+.library-cleanup-overlay{position:fixed;inset:0;z-index:25000;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:20px;direction:rtl}
+.library-cleanup-dialog{background:var(--card,#182036);color:var(--text,#f5f5fb);border:1px solid var(--border,#303b54);box-shadow:0 20px 70px #0009;border-radius:16px;width:620px;max-width:100%;max-height:88vh;overflow:auto;padding:22px}
+.library-cleanup-dialog h3{margin:0 0 14px;font-size:18px}
+.library-cleanup-hint,.library-quarantine-note{font-size:12px;line-height:1.8;color:var(--dim,#a5acc4)}
+.library-cleanup-files{padding:0;margin:14px 0;list-style:none;max-height:36vh;overflow:auto;border:1px solid var(--border,#303b54);border-radius:10px}
+.library-cleanup-files li{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-bottom:1px solid var(--border,#303b54);overflow-wrap:anywhere;font-size:13px}
+.library-cleanup-files li:last-child{border-bottom:0}
+.library-cleanup-files small{color:var(--dim,#a5acc4);font-size:11px}
+.library-cleanup-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;position:sticky;bottom:-22px;background:var(--card,#182036);padding:12px 0}
+.library-quarantine-note{background:var(--card,#182036);padding:12px;border-radius:10px;overflow-wrap:anywhere}
+@media(max-width:600px){.library-cleanup-overlay{padding:10px}.library-cleanup-dialog{padding:16px}.library-tools{align-items:stretch}.library-cleanup-actions{bottom:-16px}}

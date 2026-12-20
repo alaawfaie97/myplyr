@@ -1,5 +1,7 @@
 # MyPlyr — Video Player, IPTV & Media Hub for Android
 
+> The Windows companion lives in [`desktop/`](desktop/README.md) — the same player as a Python app with a local web UI.
+
 **MyPlyr Mobile** is a native Android media player and IPTV hub built with **Media3 ExoPlayer + FFmpeg
 decoders**, **SQLite FTS5 search with Arabic normalisation**, **Xtream Codes / M3U IPTV** (EPG, catch-up),
 **WebDAV browsing**, **Stremio add-on support**, **subtitle search & styling**, **downloads**, **Chromecast**,

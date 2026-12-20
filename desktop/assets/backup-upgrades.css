@@ -1,0 +1,43 @@
+.backup-card {
+  direction: rtl;
+  background: var(--card, #111b2c);
+  border: 1px solid var(--border, #29354b);
+  border-radius: 14px;
+  padding: 18px;
+  color: var(--text, #e9eef7);
+}
+.backup-card h3 { margin: 0 0 10px; font-size: 16px; }
+.backup-card h4 { margin: 0 0 10px; font-size: 14px; }
+.backup-hint { color: var(--dim, #a5b3c7); font-size: 12px; line-height: 1.8; margin: 6px 0 12px; }
+.backup-form { display: grid; gap: 8px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border, #29354b); }
+.backup-form label { font-size: 12px; }
+.backup-form input {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  background: #141b2d;
+  border: 1px solid var(--border, #29354b);
+  border-radius: 10px;
+  color: var(--text, #e9eef7);
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 13px;
+}
+.backup-form input[type=password] { direction: ltr; text-align: start; }
+.backup-card input:focus-visible, .backup-card button:focus-visible { outline: 2px solid var(--accent, #f37045); outline-offset: 3px; }
+.backup-form button { justify-self: start; margin-top: 4px; }
+.backup-card [disabled] { opacity: .6; cursor: wait; }
+.backup-preview { border: 1px solid #3c526b; border-radius: 12px; background: #111d30; margin-top: 18px; padding: 14px; }
+.backup-preview[hidden] { display: none; }
+.backup-counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-block: 12px; }
+.backup-counts > div { display: flex; flex-direction: column; gap: 4px; padding: 10px; border: 1px solid var(--border, #29354b); border-radius: 8px; background: #141b2d; }
+.backup-counts strong { font-size: 21px; color: var(--accent, #f37045); }
+.backup-counts span { font-size: 11px; color: var(--dim, #a5b3c7); }
+.backup-modes { border: 1px solid var(--border, #29354b); border-radius: 9px; padding: 12px; margin: 14px 0; }
+.backup-modes legend { font-size: 12px; padding-inline: 6px; }
+.backup-modes label, .backup-consent { display: flex; align-items: flex-start; gap: 8px; margin-block: 10px; font-size: 12px; line-height: 1.8; cursor: pointer; }
+.backup-modes input, .backup-consent input { margin-top: 5px; flex-shrink: 0; accent-color: var(--accent, #f37045); }
+.backup-status { margin: 14px 0 0; font-size: 12px; line-height: 1.9; overflow-wrap: anywhere; color: #a5d9b8; }
+.backup-status:empty { display: none; }
+.backup-status.backup-error { color: #ff9e9e; }
+@media (max-width: 500px) { .backup-card { padding: 13px; } .backup-preview { padding: 10px; } }

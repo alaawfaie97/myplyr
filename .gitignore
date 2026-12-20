@@ -27,3 +27,14 @@ local.properties
 
 # Reports / scratch
 /_i18n
+
+# Desktop (Python) build artifacts
+__pycache__/
+*.pyc
+.venv*/
+build/
+dist_*/
+installer*/
+*.log
+*.spec.bak
+desktop/myplyr_state.json

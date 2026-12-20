@@ -1,0 +1,19 @@
+# MyPlyr Desktop v7 — build/runtime requirements (Python 3.11 x64)
+# التشغيل (runtime)
+pywebview==6.2.1
+pythonnet==3.2.1
+PySocks==1.7.1
+
+# البناء فقط (build)
+pyinstaller==6.21.0
+pyinstaller-hooks-contrib==2026.9
+
+# النسخ الاحتياطي والتحديثات الموقّعة والتنظيف القابل للاسترجاع
+cryptography==46.0.7
+Send2Trash==1.8.3
+
+# بث التورنت المدمج لـ Stremio (P2P)
+libtorrent==2.1.3
+
+# ملاحظة: yt-dlp يُدار ذاتياً من داخل التطبيق (تحديث ذاتي) وليس حزمة مثبّتة هنا.
+# ffmpeg غير مرفق بهذه الحزمة المصدرية — يوضع ffmpeg.exe جنب MyPlyr.exe أو ينزّله التطبيق أول تشغيل.
