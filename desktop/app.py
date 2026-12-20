@@ -42,6 +42,19 @@ import myplyr_sync
 import myplyr_trakt
 from myplyr_downloads import create_downloader
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import i18n as _i18n
+
+_PAGE_EN_CACHE = None
+
+
+def _page_html():
+    """صفحة الواجهة؛ على الأجهزة غير العربية تُستبدل نصوصها العربية بالإنجليزية مرة واحدة."""
+    global _PAGE_EN_CACHE
+    if not _i18n.wants_english():
+        return PAGE
+    if _PAGE_EN_CACHE is None:
+        _PAGE_EN_CACHE = _i18n.localize(PAGE)
+    return _PAGE_EN_CACHE
 
 # ---------------------------------------------------------------- paths & version
 APP_NAME = "MyPlyr Desktop"
@@ -10094,6 +10107,19 @@ class Handler(BaseHTTPRequestHandler):
             if not os.path.isfile(file_path) or os.path.islink(file_path):
                 return self.send_error(404)
             content_type = "application/javascript; charset=utf-8" if name.endswith(".js") else "text/css; charset=utf-8"
+            if _i18n.wants_english():
+                # على الأجهزة غير العربية تُخدَم الأصول بعد استبدال نصوص الواجهة بالإنجليزية
+                try:
+                    with open(file_path, encoding="utf-8", errors="ignore") as _fh:
+                        _body = _i18n.localize(_fh.read()).encode("utf-8")
+                    self.send_response(200)
+                    self.send_header("Content-Type", content_type)
+                    self.send_header("Content-Length", str(len(_body)))
+                    self.end_headers()
+                    self.wfile.write(_body)
+                    return
+                except (ConnectionError, OSError):
+                    return
             return self._serve_path_ranged(file_path, content_type)
         if parsed.path.startswith("/epg-media/"):
             source = _resolve_epg_media(parsed.path[len("/epg-media/"):])
@@ -10101,7 +10127,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_error(404)
             return self.serve_remux(source, known_ts=True)
         if parsed.path == "/":
-            data = PAGE.encode("utf-8")
+            data = _page_html().encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Set-Cookie", "myplyr_t=" + API_TOKEN + "; Path=/; SameSite=Strict")

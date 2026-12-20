@@ -47,8 +47,13 @@ This repository contains **no accounts and no provider lists**:
 
 ## Localisation
 
-The desktop UI is currently Arabic-only; resource-based English strings exist in the Android app.
-Extracting the desktop UI strings is tracked as follow-up work.
+The interface is Arabic by origin and English on every non-Arabic Windows install: `i18n.py`
+detects the system UI language and the server rewrites the Arabic interface phrases in the page and in
+`assets/*.js|css` on the way out (dictionary: `translations.json`, ~2,100 phrases). Force a language
+with `MYPLYR_LANG=ar` or `MYPLYR_LANG=en`.
+
+Only interface text passes through the translator — provider data and your own library are never
+rewritten.
 
 ## License
 

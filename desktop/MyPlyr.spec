@@ -6,8 +6,9 @@ a = Analysis(
     ['app.py'],
     pathex=[],
     binaries=[],
-    datas=[('assets', 'assets')],
+    datas=[('assets', 'assets'), ('i18n.py', '.'), ('translations.json', '.')],
     hiddenimports=[
+        'i18n',
         'webview.platforms.edgechromium',
         'socks',
         'myplyr_stremio',
