@@ -11,6 +11,14 @@ and **local watch-party sync**.
 > playlists *you* add and are authorised to use. Bundled preset subscriptions are empty in this
 > public build — see [Configuration](#configuration).
 
+## Download
+
+Prebuilt APK (Android 7.0+, arm64-v8a) — [latest release](https://github.com/alaawfaie97/myplyr/releases/latest):
+
+- `MyPlyr-<version>-arm64-v8a.apk` — signed release build; no playlist, subscription or channel inside.
+- Windows: run the desktop app from source — see [`desktop/`](desktop/README.md).
+- Prefer building it yourself? See [Build](#build).
+
 ---
 
 ## Features
