@@ -250,20 +250,20 @@ def get_downloads_dir():
     return d
 
 
-EVESTV_USER = ""
-EVESTV_PASS = ""
-EVESTV_HOSTS = []
+PROVIDER_A_USER = ""
+PROVIDER_A_PASS = ""
+PROVIDER_A_HOSTS = []
 
 
-WORLD8K_USER = ""
-WORLD8K_PASS = ""
-WORLD8K_HOSTS = []
+PROVIDER_B_USER = ""
+PROVIDER_B_PASS = ""
+PROVIDER_B_HOSTS = []
 
 
 # اشتراك a provider (يُضاف 2026-12): المضيف الأول يعمل بلا VPN، والثالث مخصّص لـVPN فقط.
-RAXEN_USER = ""
-RAXEN_PASS = ""
-RAXEN_HOSTS = []
+PROVIDER_C_USER = ""
+PROVIDER_C_PASS = ""
+PROVIDER_C_HOSTS = []
 
 
 def _default_subs(st):

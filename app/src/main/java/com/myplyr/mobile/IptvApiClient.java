@@ -389,7 +389,7 @@ public class IptvApiClient {
                     port = clean.substring(colon + 1);
                 }
                 String lowerDomain = domain.toLowerCase(Locale.ROOT);
-                if (lowerDomain.startsWith("cf.") || IptvStore.isWorld8kMirrorHost(lowerDomain)) {
+                if (lowerDomain.startsWith("cf.") || IptvStore.isCdnMirrorHost(lowerDomain)) {
                     // Cloudflare & vhost origin IPs reject direct IP requests (403/502) without Host SNI/header.
                     continue;
                 }

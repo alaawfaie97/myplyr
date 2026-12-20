@@ -469,9 +469,9 @@ public class SubtitleSyncAndReviewFixesTest {
                 settings.isActionMirrorsAllowed());
 
         assertEquals("public build ships no built-in mirror hosts",
-                0, IptvStore.DEFAULT_ACTION_TV_MIRRORS.length);
-        assertFalse(IptvStore.isActionTvMirrorHost("http://some-provider.example.com:8080"));
-        assertFalse(IptvStore.isActionTvMirrorHost(null));
+                0, IptvStore.DEFAULT_MIRROR_HOSTS.length);
+        assertFalse(IptvStore.isMirrorHost("http://some-provider.example.com:8080"));
+        assertFalse(IptvStore.isMirrorHost(null));
 
         assertEquals(1.0, SubtitleOffsetRenderersFactory.SubtitleOffsetState.clampScaleFactor(Double.NaN), 1e-9);
         assertEquals(1.0, SubtitleOffsetRenderersFactory.SubtitleOffsetState.clampScaleFactor(Double.POSITIVE_INFINITY), 1e-9);

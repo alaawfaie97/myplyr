@@ -100,7 +100,7 @@ public class IptvSeriesActivity extends AppCompatActivity {
         if ((mirrors == null || mirrors.isEmpty()) && subId > 0) {
             mirrors = store.getMirrors(subId);
         }
-        if ((mirrors == null || mirrors.isEmpty()) && server != null && IptvStore.isActionTvMirrorHost(server)) {
+        if ((mirrors == null || mirrors.isEmpty()) && server != null && IptvStore.isMirrorHost(server)) {
             mirrors = IptvStore.defaultMirrors();
         }
 

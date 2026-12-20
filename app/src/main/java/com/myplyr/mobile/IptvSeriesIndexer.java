@@ -216,7 +216,7 @@ public class IptvSeriesIndexer {
                 }
             }
             if ((mirrors == null || mirrors.isEmpty()) && server != null
-                    && IptvStore.isActionTvMirrorHost(server)) {
+                    && IptvStore.isMirrorHost(server)) {
                 mirrors = new ArrayList<>();
                 mirrors.addAll(IptvStore.defaultMirrors());
             }

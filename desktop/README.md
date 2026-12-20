@@ -38,8 +38,8 @@ the spec files `MyPlyr.spec` and `MyPlyr-portable.spec` are included.
 
 This repository contains **no accounts and no provider lists**:
 
-- `IPTV_USER/IPTV_PASS`, `EVESTV_*`, `WORLD8K_*`, `RAXEN_*` are empty strings and the host lists
-  (`DEFAULT_HOSTS`, `EVESTV_HOSTS`, `WORLD8K_HOSTS`, `RAXEN_HOSTS`) are empty arrays.
+- `IPTV_USER/IPTV_PASS`, `PROVIDER_A_*`, `PROVIDER_B_*`, `PROVIDER_C_*` are empty strings and the host lists
+  (`DEFAULT_HOSTS`, `PROVIDER_A_HOSTS`, `PROVIDER_B_HOSTS`, `PROVIDER_C_HOSTS`) are empty arrays.
 - `_default_subs()` returns `[]` — nothing is seeded on a fresh device. Add your own Xtream
   subscription from the app's subscription screen, or fill the constants above in your own fork.
 - `PARTY_WEB` (the hosted watch-party page) is empty; point it at your own deployment to use it.

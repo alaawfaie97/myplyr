@@ -166,7 +166,7 @@ public class IptvStore {
     public static final String TYPE_XTREAM = "xtream";
     public static final String TYPE_M3U = "m3u";
 
-    public static final String[] DEFAULT_ACTION_TV_MIRRORS = new String[]{};
+    public static final String[] DEFAULT_MIRROR_HOSTS = new String[]{};
 
     /**
      * Built-in mirror list. Empty in the public build: add your own hosts here (or ship them via your private fork) to protect subscription privacy
@@ -182,14 +182,14 @@ public class IptvStore {
         } catch (Throwable ignored) {
             return java.util.Collections.emptyList();
         }
-        return java.util.Arrays.asList(DEFAULT_ACTION_TV_MIRRORS);
+        return java.util.Arrays.asList(DEFAULT_MIRROR_HOSTS);
     }
 
-    public static boolean isActionTvMirrorHost(String serverOrHost) {
+    public static boolean isMirrorHost(String serverOrHost) {
         if (serverOrHost == null || serverOrHost.trim().isEmpty()) return false;
         String key = IptvApiClient.getHostKey(normalizeServerUrl(serverOrHost.trim()));
         if (key.isEmpty()) return false;
-        for (String mirror : DEFAULT_ACTION_TV_MIRRORS) {
+        for (String mirror : DEFAULT_MIRROR_HOSTS) {
             String mKey = IptvApiClient.getHostKey(normalizeServerUrl(mirror));
             if (key.equalsIgnoreCase(mKey)) {
                 return true;
@@ -198,14 +198,14 @@ public class IptvStore {
         return false;
     }
 
-    public static final String[] DEFAULT_WORLD8K_MIRRORS = new String[]{};
+    public static final String[] DEFAULT_CDN_MIRRORS = new String[]{};
 
-    /** Returns true if {@code serverOrHost} is one of the hosts listed in {@link #DEFAULT_WORLD8K_MIRRORS}. */
-    public static boolean isWorld8kMirrorHost(String serverOrHost) {
+    /** Returns true if {@code serverOrHost} is one of the hosts listed in {@link #DEFAULT_CDN_MIRRORS}. */
+    public static boolean isCdnMirrorHost(String serverOrHost) {
         if (serverOrHost == null || serverOrHost.trim().isEmpty()) return false;
         String key = hostKeyNoPort(serverOrHost);
         if (key.isEmpty()) return false;
-        for (String mirror : DEFAULT_WORLD8K_MIRRORS) {
+        for (String mirror : DEFAULT_CDN_MIRRORS) {
             if (key.equalsIgnoreCase(hostKeyNoPort(mirror))) return true;
         }
         return false;
@@ -221,36 +221,36 @@ public class IptvStore {
      * Resolves provider-safe mirrors for an IPTV subscription without leaking credentials across
      * unrelated providers:
      * <ul>
-     *   <li>For hosts listed in {@link #DEFAULT_WORLD8K_MIRRORS}, every configured mirror is attached,
+     *   <li>For hosts listed in {@link #DEFAULT_CDN_MIRRORS}, every configured mirror is attached,
      *       even when {@code existingMirrors} is missing or partial. The list ships empty.</li>
-     *   <li>For hosts listed in {@link #DEFAULT_ACTION_TV_MIRRORS}, {@link #defaultMirrors()} is
+     *   <li>For hosts listed in {@link #DEFAULT_MIRROR_HOSTS}, {@link #defaultMirrors()} is
      *       attached only when {@code existingMirrors} is empty and the user allowed it. Ships empty.</li>
      * </ul>
      */
     public static java.util.List<String> resolveSubscriptionMirrors(String server, java.util.List<String> existingMirrors) {
         java.util.LinkedHashSet<String> out = new java.util.LinkedHashSet<>();
-        boolean isWorld8k = isWorld8kMirrorHost(server);
+        boolean isWorld8k = isCdnMirrorHost(server);
         if (existingMirrors != null) {
             for (String m : existingMirrors) {
                 if (m == null) continue;
                 String trimmed = m.trim();
                 if (!trimmed.isEmpty()) {
                     out.add(trimmed);
-                    if (isWorld8kMirrorHost(trimmed)) {
+                    if (isCdnMirrorHost(trimmed)) {
                         isWorld8k = true;
                     }
                 }
             }
         }
         if (isWorld8k) {
-            for (String m : DEFAULT_WORLD8K_MIRRORS) {
+            for (String m : DEFAULT_CDN_MIRRORS) {
                 out.add(m);
             }
             return new ArrayList<>(out);
         }
         if (out.isEmpty() && server != null) {
             String lower = server.toLowerCase(java.util.Locale.ROOT);
-            if (isActionTvMirrorHost(server)) {
+            if (isMirrorHost(server)) {
                 out.addAll(defaultMirrors());
             }
         }
