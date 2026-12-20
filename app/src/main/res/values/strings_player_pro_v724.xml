@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Player Pro v7.24: Video Bookmarks -->
+    <string name="player_pro_bookmarks_title">الإشارات المرجعية</string>
+    <string name="player_pro_bookmarks_count_badge">%1$d / 50</string>
+    <string name="player_pro_bookmark_add_at_current">إضافة إشارة عند الوقت الحالي</string>
+    <string name="player_pro_bookmark_note_hint">أضف ملاحظة اختيارية (مثال: مشهد حاسم)</string>
+    <string name="player_pro_bookmark_added_toast">تم حفظ إشارة مرجعية عند %1$s 🔖</string>
+    <string name="player_pro_bookmark_deleted_toast">تم حذف الإشارة المرجعية</string>
+    <string name="player_pro_bookmark_updated_toast">تم تحديث الملاحظة</string>
+    <string name="player_pro_bookmark_edit_title">تعديل ملاحظة الإشارة</string>
+    <string name="player_pro_bookmark_edit_hint">أدخل وصفاً قصيراً (أو اتركه فارغاً)</string>
+    <string name="player_pro_bookmark_save">حفظ</string>
+    <string name="player_pro_bookmark_edit_btn">تعديل</string>
+    <string name="player_pro_bookmark_delete_desc">حذف الإشارة</string>
+    <string name="player_pro_bookmark_edit_desc">تعديل الملاحظة</string>
+    <string name="player_pro_bookmark_clear_all">مسح الكل</string>
+    <string name="player_pro_bookmark_clear_confirm_title">مسح الإشارات المرجعية</string>
+    <string name="player_pro_bookmark_clear_confirm_msg">هل تريد حذف جميع الإشارات المرجعية لهذا الفيديو؟</string>
+    <string name="player_pro_bookmarks_empty_title">لا توجد إشارات مرجعية بعد</string>
+    <string name="player_pro_bookmarks_empty_hint">المس زر الإشارة أثناء التشغيل لحفظ لحظة فوراً، أو اضغط مطوّلاً لفتح هذه القائمة</string>
+    <string name="player_pro_bookmarks_live_unsupported">الإشارات المرجعية غير متاحة للبث المباشر</string>
+    <string name="player_pro_bookmark_default_label">إشارة عند %1$s</string>
+
+    <!-- Player Pro v7.24: Control Sheet -->
+    <string name="player_pro_controls_title">أدوات المشغّل الاحترافية</string>
+    <string name="player_pro_controls_speed_title">سرعة التشغيل الدقيقة</string>
+    <string name="player_pro_controls_skip_silence_title">تخطي الصمت</string>
+    <string name="player_pro_controls_skip_silence_desc">تسريع المقاطع الصامتة تلقائياً دون قص الحوار</string>
+    <string name="player_pro_controls_repeat_one_title">تكرار الفيديو</string>
+    <string name="player_pro_controls_repeat_one_desc">إعادة تشغيل الفيديو الحالي تلقائياً عند انتهائه</string>
+    <string name="player_pro_controls_mirror_title">عكس الصورة أفقياً</string>
+    <string name="player_pro_controls_mirror_desc">قلب عرض الفيديو أفقياً كالمرآة (دون قلب الترجمة)</string>
+    <string name="player_pro_controls_eye_care_title">فلتر راحة العين الليلي</string>
+    <string name="player_pro_controls_eye_care_desc">طبقة دافئة تقلل الضوء الأزرق وإجهاد العين</string>
+    <string name="player_pro_eye_care_off">إيقاف</string>
+    <string name="player_pro_eye_care_light">خفيف</string>
+    <string name="player_pro_eye_care_warm">دافئ</string>
+    <string name="player_pro_eye_care_deep">ليلي عميق</string>
+    <string name="player_pro_controls_bookmarks_row_title">الإشارات المرجعية</string>
+    <string name="player_pro_controls_bookmarks_row_desc">عرض وإدارة اللحظات المحفوظة لهذا الفيديو</string>
+    <string name="player_pro_repeat_live_unsupported">التكرار التلقائي غير متاح للبث المباشر</string>
+</resources>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="hero_continue_height">188dp</dimen>
+
+    <!-- Unified Shape Radii (mirrored in MyPlyrShapes) -->
+    <dimen name="radius_xs">10dp</dimen>
+    <dimen name="radius_sm">14dp</dimen>
+    <dimen name="radius_md">20dp</dimen>
+    <dimen name="radius_lg">26dp</dimen>
+    <dimen name="radius_xl">32dp</dimen>
+    <dimen name="radius_pill">100dp</dimen>
+
+    <!-- Accessible Touch Targets -->
+    <dimen name="touch_target">48dp</dimen>
+    <dimen name="touch_target_sm">40dp</dimen>
+
+    <!-- Spacing Tokens (mirrored in MyPlyrSpacing) -->
+    <dimen name="space_xs">6dp</dimen>
+    <dimen name="space_sm">8dp</dimen>
+    <dimen name="space_md">16dp</dimen>
+    <dimen name="space_lg">24dp</dimen>
+    <dimen name="space_section">24dp</dimen>
+    <dimen name="space_card">12dp</dimen>
+    <dimen name="card_padding">14dp</dimen>
+
+    <!-- Glass Surfaces, Focus & Dock Clearance -->
+    <dimen name="stroke_hairline">1dp</dimen>
+    <dimen name="focus_stroke_width">2dp</dimen>
+    <dimen name="glass_pill_height">44dp</dimen>
+    <dimen name="bottom_nav_clearance">96dp</dimen>
+    <dimen name="sheet_max_width">600dp</dimen>
+
+    <!-- Typography Scale -->
+    <dimen name="text_display">26sp</dimen>
+    <dimen name="text_title">20sp</dimen>
+    <dimen name="text_subtitle">16sp</dimen>
+    <dimen name="text_body">14sp</dimen>
+    <dimen name="text_caption">12sp</dimen>
+    <dimen name="text_micro">11sp</dimen>
+
+    <!-- Media Aspect Ratio -->
+    <dimen name="card_poster_ratio">1.45</dimen>
+</resources>

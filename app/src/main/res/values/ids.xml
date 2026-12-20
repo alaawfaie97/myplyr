@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- مفاتيح وسوم للـ View.setTag(int, Object) — تُستخدم لتمييز العناصر في RecyclerView -->
+    <item name="tag_poster_key" type="id" />
+    <item name="tag_series_key" type="id" />
+    <!-- معرّفات أزرار الاختيار في حوار «إضافة مسلسل/أنمي» (بدل أرقام خام) -->
+    <item name="series_dialog_kind_series" type="id" />
+    <item name="series_dialog_kind_anime" type="id" />
+    <item name="series_dialog_status_completed" type="id" />
+    <item name="series_dialog_status_in_progress" type="id" />
+</resources>

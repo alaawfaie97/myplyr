@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Player Pro: Finish-Time Clock -->
+    <string name="player_pro_finish_at">ينتهي %1$s</string>
+    <string name="player_pro_remaining_and_finish">متبقٍ %1$s · ينتهي %2$s</string>
+
+    <!-- Player Pro: A-B Loop -->
+    <string name="player_pro_ab_loop">تكرار A-B</string>
+    <string name="player_pro_ab_set_a">تعيين نقطة A (%1$s)</string>
+    <string name="player_pro_ab_set_b">تعيين نقطة B (%1$s)</string>
+    <string name="player_pro_ab_clear">إلغاء التكرار</string>
+    <string name="player_pro_ab_a_toast">تم تعيين نقطة البداية A عند %1$s</string>
+    <string name="player_pro_ab_active_toast">تم تفعيل تكرار A-B (%1$s ↔ %2$s)</string>
+    <string name="player_pro_ab_b_invalid">يجب أن تكون نقطة B بعد نقطة A بنصف ثانية على الأقل</string>
+    <string name="player_pro_ab_cleared">تم إيقاف تكرار A-B</string>
+    <string name="player_pro_ab_pill_a">🔁 A %1$s</string>
+    <string name="player_pro_ab_pill_active">🔁 %1$s ↔ %2$s</string>
+
+    <!-- Player Pro: Clean Frame Screenshot -->
+    <string name="player_pro_screenshot">التقاط صورة</string>
+    <string name="player_pro_screenshot_saved">تم حفظ الصورة في Pictures/MyPlyr 📸</string>
+    <string name="player_pro_screenshot_failed">تعذر التقاط صورة من الفيديو</string>
+    <string name="player_pro_screenshot_unsupported">التقاط الصورة يتطلب أندرويد 8 أو أحدث</string>
+
+    <!-- Player Pro: Audio-Only / Background Listen Mode -->
+    <string name="player_pro_audio_only">وضع الصوت 🎧</string>
+    <string name="player_pro_audio_only_subtitle">التشغيل مستمر في الخلفية وعند إغلاق الشاشة</string>
+    <string name="player_pro_audio_only_exit">العودة للفيديو</string>
+    <string name="player_pro_audio_only_enabled">تم تفعيل وضع الصوت 🎧 (مستمر في الخلفية)</string>
+    <string name="player_pro_audio_only_disabled">تمت العودة لوضع الفيديو</string>
+
+    <!-- Player Pro: Live Channel Recall -->
+    <string name="player_pro_channel_recall">آخر قناة</string>
+    <string name="player_pro_channel_recall_empty">شغّل قناة أخرى أولاً للتبديل السريع بينهما</string>
+    <string name="player_pro_channel_recall_switched">📺 %1$s</string>
+
+    <!-- Player Pro: AI SRT Translation -->
+    <string name="player_pro_ai_translate_sub">ترجمة الملف للعربية بالذكاء الاصطناعي (AI)</string>
+    <string name="player_pro_ai_translate_no_key">أضف مفتاح DeepSeek API في الإعدادات أولاً</string>
+    <string name="player_pro_ai_translate_no_sub">حمّل ملف ترجمة SRT/VTT أولاً لترجمته</string>
+    <string name="player_pro_ai_translate_progress">جاري الترجمة بالذكاء الاصطناعي (%1$d / %2$d)…</string>
+    <string name="player_pro_ai_translate_done">تمت ترجمة الترجمة للعربية ✅</string>
+    <string name="player_pro_ai_translate_failed">تعذرت الترجمة: %1$s</string>
+
+    <!-- Player UI Overhaul Strings -->
+    <string name="player_screen_locked_pill">🔒 مقفلة</string>
+    <string name="player_epg_live_badge">🔴 مباشر</string>
+    <string name="player_epg_current_program">البرنامج الحالي</string>
+    <string name="player_sub_sync_quick_btn">⚡ مزامنة الترجمة</string>
+    <string name="player_sub_sync_quick_desc">مزامنة ودمج الترجمة</string>
+    <string name="player_audio_quick_switch_desc">تبديل المسار الصوتي / المعلق</string>
+    <string name="player_channel_drawer_desc">قائمة القنوات</string>
+    <string name="player_multiview_desc">شاشات متعددة</string>
+    <string name="player_skip_intro_btn">⏭ تخطي</string>
+    <string name="player_lock_screen_desc">قفل الشاشة</string>
+    <string name="player_drawer_live_channels_title">قنوات البث المباشر</string>
+    <string name="player_drawer_search_hint">بحث في القنوات…</string>
+    <string name="player_sub_sync_healthy_badge">المشغل سليم ١٠٠٪ ✓ · الساعة الصوتية مضبوطة</string>
+    <string name="player_sub_sync_auto_on">🤖 تلقائي ✓</string>
+    <string name="player_sub_sync_detail_hint">الترجمة بعد الكلام؟ اضغط −  ·  قبل الكلام؟ اضغط +  ·  اضغط الرقم للتصفير</string>
+    <string name="player_sub_sync_voice_btn">🎙 مزامنة مع الصوت</string>
+    <string name="player_sub_sync_lock_drift_btn">🔒 زابطة بالبداية؟ ثبّتها</string>
+    <string name="player_sub_sync_merge_btn">🔗 دمج مع الحلقة</string>
+    <string name="eq_boost_label">التعزيز</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="free_sources_title">مصادر مجانية</string>
+    <string name="free_sources_subtitle">بث علني — بديل مؤقت عند انتهاء الاشتراك</string>
+    <string name="free_sources_epg_hint">رابط دليل البرامج EPG (اختياري)</string>
+    <string name="free_sources_only_healthy">الشغّال فقط</string>
+    <string name="free_sources_refresh">فحص الصحة</string>
+    <string name="free_sources_add">إضافة</string>
+    <string name="free_sources_added">أُضيف كاشتراك</string>
+    <string name="free_sources_exists">مضاف مسبقاً</string>
+    <string name="free_sources_never_checked">غير مفحوص</string>
+    <string name="free_sources_channels">%1$d قناة</string>
+    <string name="free_sources_health">%1$d%% شغّال</string>
+    <string name="free_sources_empty">لا مصدر مطابق للفلتر الحالي</string>
+    <string name="free_sources_scanning">جارٍ فحص المصادر… قد يستغرق دقيقة</string>
+    <string name="free_sources_scan_done">فُحص %1$d مصدراً — %2$d منها شغّال</string>
+    <string name="free_sources_note">قنوات مباشرة فقط بلا أفلام أو مسلسلات. بعض القنوات تتوقف في أي وقت، والفحص يقيس عيّنة لا القائمة كاملة.</string>
+    <string name="free_sources_checked_at">آخر فحص: %1$s</string>
+    <string name="free_sources_open_epg">دليل البرامج</string>
+    <string name="free_sources_add_failed">تعذّر إضافة المصدر</string>
+    <string name="free_sources_added_badge">مضاف ✓</string>
+    <string name="free_sources_edit_epg">تعديل رابط EPG</string>
+    <string name="free_sources_epg_saved">تم حفظ رابط دليل البرامج</string>
+    <string name="free_sources_epg_invalid">رابط EPG غير صالح</string>
+</resources>

@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Default Modern Dark Theme -->
+    <style name="Theme.MyPlyr" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorPrimaryContainer">#3D1D10</item>
+        <item name="colorOnPrimaryContainer">#FFD8C8</item>
+        <item name="colorSecondary">@color/accent_light</item>
+        <item name="colorOnSecondary">@color/dark_bg</item>
+        <item name="colorTertiary">@color/theme_ocean_secondary</item>
+        <item name="colorOnTertiary">@color/dark_bg</item>
+        <item name="colorError">@color/status_blocked_text</item>
+        <item name="colorOnError">@color/dark_bg</item>
+        <item name="colorErrorContainer">@color/error_container</item>
+        <item name="colorOnErrorContainer">@color/on_error_container</item>
+        <item name="android:colorBackground">@color/dark_surface_0</item>
+        <item name="colorSurface">@color/dark_surface_1</item>
+        <item name="colorOnSurface">@color/text</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorControlNormal">@color/text</item>
+        <item name="colorSurfaceContainerLowest">@color/dark_surface_0</item>
+        <item name="colorSurfaceContainerLow">@color/dark_surface_1</item>
+        <item name="colorSurfaceContainer">@color/dark_surface_2</item>
+        <item name="colorSurfaceContainerHigh">@color/dark_surface_3</item>
+        <item name="colorSurfaceContainerHighest">@color/dark_surface_4</item>
+        <item name="colorSurfaceBright">@color/dark_surface_4</item>
+        <item name="colorSurfaceDim">#05070B</item>
+        <item name="colorSurfaceInverse">@color/text</item>
+        <item name="colorOnSurfaceInverse">@color/dark_bg</item>
+        <item name="colorOutline">@color/stroke_soft</item>
+        <item name="colorOutlineVariant">@color/stroke_soft_strong</item>
+        <item name="android:statusBarColor">@color/dark_surface_0</item>
+        <item name="android:navigationBarColor">@color/dark_surface_0</item>
+        <item name="android:windowBackground">@color/dark_surface_0</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
+        <item name="android:textColorPrimary">@color/text</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:textColorTertiary">@color/text_tertiary</item>
+        <item name="android:dialogCornerRadius" tools:targetApi="28">@dimen/radius_lg</item>
+    </style>
+
+    <!-- Light Daylight Theme -->
+    <style name="Theme.MyPlyr.Light" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/light_accent</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorPrimaryContainer">#FFEDD5</item>
+        <item name="colorOnPrimaryContainer">#7C2D12</item>
+        <item name="colorSecondary">@color/light_accent_secondary</item>
+        <item name="colorOnSecondary">@android:color/white</item>
+        <item name="colorTertiary">@color/theme_ocean</item>
+        <item name="colorOnTertiary">@android:color/white</item>
+        <item name="colorError">@color/status_blocked_text</item>
+        <item name="colorOnError">@android:color/white</item>
+        <item name="colorErrorContainer">@color/error_container</item>
+        <item name="colorOnErrorContainer">@color/on_error_container</item>
+        <item name="android:colorBackground">@color/light_bg</item>
+        <item name="colorSurface">@color/light_surface_1</item>
+        <item name="colorOnSurface">@color/text</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorControlNormal">@color/text</item>
+        <item name="colorSurfaceContainerLowest">@color/light_bg</item>
+        <item name="colorSurfaceContainerLow">@color/light_surface_1</item>
+        <item name="colorSurfaceContainer">@color/light_surface_2</item>
+        <item name="colorSurfaceContainerHigh">@color/light_surface_3</item>
+        <item name="colorSurfaceContainerHighest">@color/light_surface_4</item>
+        <item name="colorSurfaceBright">@color/light_surface_1</item>
+        <item name="colorSurfaceDim">@color/light_surface_4</item>
+        <item name="colorSurfaceInverse">@color/dark_surface_1</item>
+        <item name="colorOnSurfaceInverse">@color/on_scrim_text</item>
+        <item name="colorOutline">@color/stroke_soft</item>
+        <item name="colorOutlineVariant">@color/stroke_soft_strong</item>
+        <item name="android:statusBarColor">@color/light_bg</item>
+        <item name="android:navigationBarColor">@color/light_bg</item>
+        <item name="android:windowBackground">@color/light_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
+        <item name="android:textColorPrimary">@color/text</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:textColorTertiary">@color/text_tertiary</item>
+        <item name="android:dialogCornerRadius" tools:targetApi="28">@dimen/radius_lg</item>
+    </style>
+
+    <!-- AMOLED Pure Black Theme -->
+    <style name="Theme.MyPlyr.Amoled" parent="Theme.MyPlyr">
+        <item name="android:colorBackground">@color/amoled_bg</item>
+        <item name="colorSurface">@color/amoled_card</item>
+        <item name="colorSurfaceContainerLowest">@color/amoled_bg</item>
+        <item name="colorSurfaceContainerLow">@color/amoled_card</item>
+        <item name="colorSurfaceContainer">@color/amoled_surface_2</item>
+        <item name="colorSurfaceContainerHigh">@color/amoled_surface_3</item>
+        <item name="colorSurfaceContainerHighest">@color/amoled_surface_4</item>
+        <item name="colorSurfaceBright">@color/amoled_surface_4</item>
+        <item name="colorSurfaceDim">@color/amoled_bg</item>
+        <item name="colorOutline">@color/amoled_stroke</item>
+        <item name="colorOutlineVariant">@color/amoled_outline_variant</item>
+        <item name="android:statusBarColor">@color/amoled_bg</item>
+        <item name="android:navigationBarColor">@color/amoled_bg</item>
+        <item name="android:windowBackground">@color/amoled_bg</item>
+    </style>
+
+    <!-- Ocean Blue Theme -->
+    <style name="Theme.MyPlyr.Ocean" parent="Theme.MyPlyr">
+        <item name="colorPrimary">@color/theme_ocean</item>
+        <item name="colorPrimaryContainer">#0C2E45</item>
+        <item name="colorOnPrimaryContainer">#BAE6FD</item>
+        <item name="colorSecondary">@color/theme_ocean_secondary</item>
+        <item name="colorTertiary">#2DD4BF</item>
+        <item name="android:colorBackground">@color/dark_bg</item>
+        <item name="colorSurface">@color/dark_card</item>
+        <item name="colorSurfaceContainerLowest">@color/dark_surface_0</item>
+        <item name="colorSurfaceContainerLow">@color/dark_card</item>
+        <item name="colorSurfaceContainer">@color/dark_card_elevated</item>
+        <item name="colorSurfaceContainerHigh">@color/ocean_surface_3</item>
+        <item name="colorSurfaceContainerHighest">@color/ocean_surface_4</item>
+        <item name="colorSurfaceBright">@color/ocean_surface_4</item>
+        <item name="colorOutline">@color/stroke_soft</item>
+        <item name="colorOutlineVariant">@color/stroke_soft_strong</item>
+        <item name="android:statusBarColor">@color/dark_bg</item>
+        <item name="android:navigationBarColor">@color/dark_bg</item>
+        <item name="android:windowBackground">@color/dark_bg</item>
+    </style>
+
+    <!-- Cyberpunk Theme -->
+    <style name="Theme.MyPlyr.Cyberpunk" parent="Theme.MyPlyr">
+        <item name="colorPrimary">@color/theme_cyberpunk</item>
+        <item name="colorPrimaryContainer">#321652</item>
+        <item name="colorOnPrimaryContainer">#F3E8FF</item>
+        <item name="colorSecondary">@color/theme_cyber_secondary</item>
+        <item name="colorTertiary">#22D3EE</item>
+        <item name="android:colorBackground">@color/cyber_bg</item>
+        <item name="colorSurface">@color/cyber_card</item>
+        <item name="colorSurfaceContainerLowest">@color/cyber_bg</item>
+        <item name="colorSurfaceContainerLow">@color/cyber_card</item>
+        <item name="colorSurfaceContainer">@color/cyber_surface_2</item>
+        <item name="colorSurfaceContainerHigh">@color/cyber_surface_3</item>
+        <item name="colorSurfaceContainerHighest">@color/cyber_surface_4</item>
+        <item name="colorSurfaceBright">@color/cyber_surface_4</item>
+        <item name="colorOutline">@color/stroke_soft</item>
+        <item name="colorOutlineVariant">@color/stroke_soft_strong</item>
+        <item name="android:statusBarColor">@color/cyber_bg</item>
+        <item name="android:navigationBarColor">@color/cyber_bg</item>
+        <item name="android:windowBackground">@color/cyber_bg</item>
+    </style>
+
+    <!-- ===== Typography Scale (Arabic-safe letterSpacing=0) ===== -->
+    <style name="TextAppearance.MyPlyr.Display" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:textSize">26sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text</item>
+    </style>
+
+    <style name="TextAppearance.MyPlyr.Toolbar" parent="TextAppearance.Material3.ActionBar.Title">
+        <item name="android:textSize">20sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text</item>
+    </style>
+
+    <style name="TextAppearance.MyPlyr.Title" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textSize">16sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text</item>
+    </style>
+
+    <style name="TextAppearance.MyPlyr.SectionHeader" parent="TextAppearance.Material3.TitleSmall">
+        <item name="android:textSize">14sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text</item>
+    </style>
+
+    <style name="TextAppearance.MyPlyr.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textSize">14sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <style name="TextAppearance.MyPlyr.Caption" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">@color/text_tertiary</item>
+    </style>
+
+    <style name="TextAppearance.MyPlyr.Numeric" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="TextAppearance.MyPlyr.Badge" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="TextAppearance.MyPlyr.CardTitle" parent="TextAppearance.Material3.TitleSmall">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">@color/text</item>
+    </style>
+
+    <style name="Widget.MyPlyr.BottomNav.ActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/nav_active_indicator</item>
+    </style>
+
+    <!-- Midnight Theme -->
+    <style name="Theme.MyPlyr.Midnight" parent="Theme.MyPlyr">
+        <item name="colorPrimary">@color/theme_midnight</item>
+        <item name="colorPrimaryContainer">#2A245E</item>
+        <item name="colorOnPrimaryContainer">#E9E5FF</item>
+        <item name="colorSecondary">@color/theme_midnight_light</item>
+        <item name="colorTertiary">@color/theme_midnight_tertiary</item>
+        <item name="android:colorBackground">@color/theme_midnight_bg</item>
+        <item name="colorSurface">@color/theme_midnight_card</item>
+        <item name="colorSurfaceContainerLowest">@color/theme_midnight_bg</item>
+        <item name="colorSurfaceContainerLow">@color/theme_midnight_card</item>
+        <item name="colorSurfaceContainer">@color/midnight_surface_2</item>
+        <item name="colorSurfaceContainerHigh">@color/midnight_surface_3</item>
+        <item name="colorSurfaceContainerHighest">@color/midnight_surface_4</item>
+        <item name="colorSurfaceBright">@color/midnight_surface_4</item>
+        <item name="colorOutline">@color/stroke_soft</item>
+        <item name="colorOutlineVariant">@color/stroke_soft_strong</item>
+        <item name="android:statusBarColor">@color/theme_midnight_bg</item>
+        <item name="android:navigationBarColor">@color/theme_midnight_bg</item>
+        <item name="android:windowBackground">@color/theme_midnight_bg</item>
+    </style>
+
+    <!-- Sunset Theme -->
+    <style name="Theme.MyPlyr.Sunset" parent="Theme.MyPlyr">
+        <item name="colorPrimary">@color/theme_sunset</item>
+        <item name="colorPrimaryContainer">#4A182B</item>
+        <item name="colorOnPrimaryContainer">#FFD9E3</item>
+        <item name="colorSecondary">@color/theme_sunset_light</item>
+        <item name="colorTertiary">@color/theme_sunset_tertiary</item>
+        <item name="android:colorBackground">@color/theme_sunset_bg</item>
+        <item name="colorSurface">@color/theme_sunset_card</item>
+        <item name="colorSurfaceContainerLowest">@color/theme_sunset_bg</item>
+        <item name="colorSurfaceContainerLow">@color/theme_sunset_card</item>
+        <item name="colorSurfaceContainer">@color/sunset_surface_2</item>
+        <item name="colorSurfaceContainerHigh">@color/sunset_surface_3</item>
+        <item name="colorSurfaceContainerHighest">@color/sunset_surface_4</item>
+        <item name="colorSurfaceBright">@color/sunset_surface_4</item>
+        <item name="colorOutline">@color/stroke_soft</item>
+        <item name="colorOutlineVariant">@color/stroke_soft_strong</item>
+        <item name="android:statusBarColor">@color/theme_sunset_bg</item>
+        <item name="android:navigationBarColor">@color/theme_sunset_bg</item>
+        <item name="android:windowBackground">@color/theme_sunset_bg</item>
+    </style>
+
+    <!-- Forest Theme -->
+    <style name="Theme.MyPlyr.Forest" parent="Theme.MyPlyr">
+        <item name="colorPrimary">@color/theme_forest</item>
+        <item name="colorOnPrimary">@color/theme_forest_bg</item>
+        <item name="colorPrimaryContainer">#173D24</item>
+        <item name="colorOnPrimaryContainer">#BBF7D0</item>
+        <item name="colorSecondary">@color/theme_forest_light</item>
+        <item name="colorTertiary">@color/theme_forest_tertiary</item>
+        <item name="android:colorBackground">@color/theme_forest_bg</item>
+        <item name="colorSurface">@color/theme_forest_card</item>
+        <item name="colorSurfaceContainerLowest">@color/theme_forest_bg</item>
+        <item name="colorSurfaceContainerLow">@color/theme_forest_card</item>
+        <item name="colorSurfaceContainer">@color/forest_surface_2</item>
+        <item name="colorSurfaceContainerHigh">@color/forest_surface_3</item>
+        <item name="colorSurfaceContainerHighest">@color/forest_surface_4</item>
+        <item name="colorSurfaceBright">@color/forest_surface_4</item>
+        <item name="colorOutline">@color/stroke_soft</item>
+        <item name="colorOutlineVariant">@color/stroke_soft_strong</item>
+        <item name="android:statusBarColor">@color/theme_forest_bg</item>
+        <item name="android:navigationBarColor">@color/theme_forest_bg</item>
+        <item name="android:windowBackground">@color/theme_forest_bg</item>
+    </style>
+
+    <!-- Dynamic (Material You) — قاعدة داكنة دائماً حتى لا تنكسر ألوان النصوص الفاتحة عند تفعيل DynamicColors -->
+    <style name="Theme.MyPlyr.Dynamic" parent="Theme.MyPlyr">
+        <item name="colorOutline">@color/stroke_soft</item>
+        <item name="colorOutlineVariant">@color/stroke_soft_strong</item>
+    </style>
+</resources>

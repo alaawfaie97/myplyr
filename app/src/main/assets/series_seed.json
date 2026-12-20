@@ -1,0 +1,342 @@
+{
+ "version": 1,
+ "generated": "2026-09-08",
+ "series": [
+  {
+   "title": "13 Reasons Why",
+   "kind": "series",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "Arcane",
+   "kind": "series",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "Attack on Titan",
+   "kind": "anime",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "Banshee",
+   "kind": "series",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "Better Call Saul",
+   "kind": "series",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "Black Clover",
+   "kind": "anime",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "Black Mirror",
+   "kind": "series",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "Bleach",
+   "kind": "anime",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "Breaking Bad",
+   "kind": "series",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "Code Geass",
+   "kind": "anime",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "Dark",
+   "kind": "series",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "Death Note",
+   "kind": "anime",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "Dexter",
+   "kind": "series",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "Fargo",
+   "kind": "series",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "From",
+   "kind": "series",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "Game of Thrones",
+   "kind": "series",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "House of the Dragon",
+   "kind": "series",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "JoJo's Bizarre Adventure",
+   "kind": "anime",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "Jujutsu Kaisen",
+   "kind": "anime",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "Kaiji",
+   "kind": "anime",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "Lost",
+   "kind": "series",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "Lucifer",
+   "kind": "series",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "Mindhunter",
+   "kind": "series",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "Monster",
+   "kind": "anime",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "Mr. Robot",
+   "kind": "series",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "Naruto",
+   "kind": "anime",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "One Piece",
+   "kind": "anime",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "Re-Zero",
+   "kind": "anime",
+   "status": "in_progress",
+   "episodes": [
+    {
+     "s": 2,
+     "e": 1
+    },
+    {
+     "s": 2,
+     "e": 2
+    },
+    {
+     "s": 2,
+     "e": 3
+    }
+   ]
+  },
+  {
+   "title": "Rick and Morty",
+   "kind": "series",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "Sherlock",
+   "kind": "series",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "Solo Leveling",
+   "kind": "anime",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "Squid Game",
+   "kind": "series",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "The Boys",
+   "kind": "series",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "The Flash",
+   "kind": "series",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "The Office",
+   "kind": "series",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "The Walking Dead",
+   "kind": "series",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "Tokyo Ghoul",
+   "kind": "anime",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "True Detective",
+   "kind": "series",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "ماوس",
+   "kind": "series",
+   "status": "completed",
+   "episodes": []
+  },
+  {
+   "title": "Silo",
+   "kind": "series",
+   "status": "in_progress",
+   "episodes": [
+    {
+     "s": 1,
+     "e": 7
+    }
+   ]
+  },
+  {
+   "title": "Supernatural",
+   "kind": "series",
+   "status": "in_progress",
+   "episodes": [
+    {
+     "s": 2,
+     "e": 2
+    },
+    {
+     "s": 2,
+     "e": 4
+    },
+    {
+     "s": 2,
+     "e": 6
+    },
+    {
+     "s": 2,
+     "e": 7
+    },
+    {
+     "s": 2,
+     "e": 8
+    },
+    {
+     "s": 2,
+     "e": 11
+    },
+    {
+     "s": 2,
+     "e": 12
+    },
+    {
+     "s": 2,
+     "e": 13
+    },
+    {
+     "s": 2,
+     "e": 14
+    },
+    {
+     "s": 2,
+     "e": 15
+    },
+    {
+     "s": 2,
+     "e": 16
+    },
+    {
+     "s": 2,
+     "e": 18
+    },
+    {
+     "s": 2,
+     "e": 19
+    },
+    {
+     "s": 2,
+     "e": 20
+    },
+    {
+     "s": 2,
+     "e": 21
+    }
+   ]
+  },
+  {
+   "title": "القصة الكاملة: دراما لعبة جهنم",
+   "kind": "series",
+   "status": "completed",
+   "episodes": [
+    {
+     "s": 1,
+     "e": 1
+    }
+   ]
+  }
+ ]
+}

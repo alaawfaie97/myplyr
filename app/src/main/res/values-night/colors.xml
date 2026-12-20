@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Core Dark Theme (Night) -->
+    <color name="bg">#070A10</color>
+    <color name="card">#111826</color>
+    <color name="card_elevated">#182236</color>
+    <color name="text">#EEF2F7</color>
+    <color name="dim">#8B96A8</color>
+
+    <!-- Progress & Badges (Night) -->
+    <color name="progress_bg">#212836</color>
+    <color name="progress_fill">#FF6D2E</color>
+    <color name="badge_bg">#222D42</color>
+    <color name="badge_text">#A5B4FC</color>
+    <color name="badge_arabic_text">#6EE7B7</color>
+    <color name="badge_tag_text">#A5B4FC</color>
+
+    <!-- Glassmorphism Overlays (Night) -->
+    <color name="glass_bg">#EB0B101B</color>
+    <color name="glass_card">#D4141D2E</color>
+    <color name="glass_pill">#99202B3F</color>
+    <color name="glass_stroke">#2EFFFFFF</color>
+    <color name="glass_highlight">#18FFFFFF</color>
+    <color name="glass_surface_dark">#B8070A10</color>
+    <color name="glass_nav">#F00B101B</color>
+
+    <!-- Status & Semantic Colors (Night) -->
+    <color name="status_ok_text">#3FB950</color>
+    <color name="status_ok_bg">#163322</color>
+    <color name="status_blocked_text">#F85149</color>
+    <color name="status_blocked_bg">#3B1B20</color>
+    <color name="status_auth_text">#E3B341</color>
+    <color name="status_auth_bg">#382C16</color>
+    <color name="info_text">#38BDF8</color>
+    <color name="info_bg">#102A40</color>
+    <color name="live_badge_bg">#3E161B</color>
+    <color name="live_badge_text">#FCA5A5</color>
+    <color name="error_container">#3B1B20</color>
+    <color name="on_error_container">#FFDAD6</color>
+
+    <!-- Tonal Elevation Surfaces & Hierarchy (Night) -->
+    <color name="surface_0">#070A10</color>
+    <color name="surface_1">#0E1420</color>
+    <color name="surface_2">#141D2E</color>
+    <color name="surface_3">#1B263B</color>
+    <color name="surface_4">#23314B</color>
+    <color name="stroke_soft">#1FFFFFFF</color>
+    <color name="stroke_soft_strong">#33FFFFFF</color>
+    <color name="text_secondary">#A6B2C3</color>
+    <color name="text_tertiary">#7D8A9E</color>
+    <color name="shimmer_base">#1B263B</color>
+    <color name="shimmer_highlight">#283754</color>
+
+    <!-- Adaptive Glass / Sheen Helper Tokens (Night) -->
+    <color name="badge_glass_bg">#D90B111E</color>
+    <color name="circle_soft_fill">#1AFFFFFF</color>
+    <color name="circle_indicator_bg">#B3000000</color>
+    <color name="glass_ripple">#33FFFFFF</color>
+    <color name="sheen_start">#18FFFFFF</color>
+    <color name="sheen_center">#05FFFFFF</color>
+    <color name="glass_edge_start">#24FFFFFF</color>
+    <color name="glass_edge_center">#08FFFFFF</color>
+    <color name="glass_edge_end">#02FFFFFF</color>
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- WebDAV / Network Folder Streaming -->
+    <string name="webdav_title">مجلدات الشبكة (WebDAV)</string>
+    <string name="webdav_servers_subtitle">تصفّح وتشغيل الملفات من خادم WebDAV</string>
+    <string name="webdav_add_server">إضافة خادم WebDAV</string>
+    <string name="webdav_edit_server">تعديل الخادم</string>
+    <string name="webdav_delete_server">حذف الخادم</string>
+    <string name="webdav_delete_confirm">حذف خادم «%1$s» من القائمة؟</string>
+    <string name="webdav_server_name_hint">الاسم (اختياري، مثلاً: خادم المنزل)</string>
+    <string name="webdav_server_url_hint">رابط WebDAV (مثل https://nas.local/dav)</string>
+    <string name="webdav_username_hint">اسم المستخدم (اختياري)</string>
+    <string name="webdav_password_hint">كلمة المرور (اختياري)</string>
+    <string name="webdav_test_connection">فحص الاتصال</string>
+    <string name="webdav_testing">جاري فحص الاتصال…</string>
+    <string name="webdav_test_ok">الاتصال ناجح ✓ (%1$d عنصر)</string>
+    <string name="webdav_test_failed">فشل الاتصال: %1$s</string>
+    <string name="webdav_invalid_url">يرجى إدخال رابط يبدأ بـ http:// أو https://</string>
+    <string name="webdav_empty_servers_title">لا توجد خوادم WebDAV محفوظة</string>
+    <string name="webdav_empty_servers_subtitle">أضف خادم Nextcloud أو Synology أو أي مجلد WebDAV لتشغيل الفيديو والترجمات مباشرة</string>
+    <string name="webdav_empty_folder">هذا المجلد فارغ من ملفات الفيديو أو الصوت</string>
+    <string name="webdav_loading">جاري تحميل محتويات المجلد…</string>
+    <string name="webdav_retry">إعادة المحاولة</string>
+    <string name="webdav_up_folder">المجلد الأعلى</string>
+    <string name="webdav_refresh">تحديث</string>
+    <string name="webdav_folder_label">مجلد</string>
+    <string name="webdav_video_label">فيديو</string>
+    <string name="webdav_audio_label">صوت</string>
+    <string name="webdav_subtitle_badge">CC %1$s</string>
+    <string name="webdav_subtitle_attached">مع ترجمة مرفقة: %1$s</string>
+    <string name="webdav_auth_error">فشل تسجيل الدخول (401/403) — تحقق من اسم المستخدم وكلمة المرور</string>
+    <string name="webdav_not_found">المجلد غير موجود على الخادم (404)</string>
+    <string name="webdav_http_error">خطأ من الخادم (HTTP %1$d)</string>
+    <string name="webdav_network_error">تعذر الاتصال بالخادم</string>
+
+    <!-- Smart Clipboard Pill -->
+    <string name="clipboard_pill_title">تم اكتشاف رابط وسائط في الحافظة</string>
+    <string name="clipboard_play_now">تشغيل الآن</string>
+    <string name="clipboard_download">تنزيل</string>
+    <string name="clipboard_dismiss">إغلاق</string>
+</resources>

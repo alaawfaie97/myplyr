@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v7.18.0: أُزيلت 3 عناصر كانت تكرّر شريط التنقل السفلي الدائم
+     (ملفاتي/IPTV/السجل) وتُبقي الشريط العلوي مزدحماً بعناصر مكررة.
+     وصار لتنزيل السوشيال أيقونة مستقلة بدل تطابقها التام مع زر التنزيلات. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_stremio"
+        android:icon="@drawable/ic_stremio"
+        android:title="@string/stremio_title"
+        app:iconTint="?attr/colorPrimary"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_social_download"
+        android:icon="@drawable/ic_movie"
+        android:title="@string/social_download_title"
+        app:iconTint="?attr/colorPrimary"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/action_downloads"
+        android:icon="@drawable/ic_download"
+        android:title="@string/downloads"
+        app:iconTint="?attr/colorControlNormal"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/action_sync_now"
+        android:icon="@drawable/ic_refresh"
+        android:title="@string/sync_now"
+        app:iconTint="?attr/colorPrimary"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/action_theme"
+        android:icon="@drawable/ic_palette"
+        android:title="@string/theme_picker_title"
+        app:iconTint="?attr/colorControlNormal"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/action_wipe_library"
+        android:title="@string/wipe_library"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_settings"
+        android:icon="@drawable/ic_settings"
+        android:title="@string/settings"
+        app:iconTint="?attr/colorControlNormal"
+        app:showAsAction="always" />
+</menu>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_clean_expired_menu">تنظيف الحسابات المنتهية</string>
+    <string name="iptv_clean_expired_progress">جاري فحص الحسابات (%1$d/%2$d): %3$s…</string>
+    <string name="iptv_clean_expired_none_to_check">لا توجد اشتراكات Xtream لفحصها</string>
+    <string name="iptv_clean_expired_none_found">جميع الاشتراكات نشطة — لا توجد حسابات منتهية ✓</string>
+    <string name="iptv_clean_expired_none_found_with_skipped">لا توجد حسابات منتهية (تعذّر فحص %1$d بسبب الشبكة)</string>
+    <string name="iptv_clean_expired_confirm_title">حذف الحسابات المنتهية (%1$d)</string>
+    <string name="iptv_clean_expired_confirm_body">تم العثور على اشتراكات منتهية أو غير صالحة:\n\n%1$s\n\nهل تريد حذفها نهائياً؟</string>
+    <string name="iptv_clean_expired_deleted">تم حذف %1$d اشتراك منتهٍ ✓</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <!-- v7.18.0: مدخل لدليل البرامج من قسم البث (كان الوصول إليه من الإعدادات فقط) -->
+    <item
+        android:id="@+id/action_epg"
+        android:icon="@drawable/ic_tv"
+        android:title="دليل البرامج"
+        app:iconTint="?attr/colorControlNormal"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_clean_expired"
+        android:title="@string/iptv_clean_expired_menu"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_tunnel"
+        android:icon="@drawable/ic_vpn"
+        android:title="@string/tunnel_toggle"
+        app:iconTint="?attr/colorPrimary"
+        app:showAsAction="always" />
+</menu>

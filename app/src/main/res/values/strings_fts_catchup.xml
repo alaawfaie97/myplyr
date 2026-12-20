@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="epg_catchup_badge">⏪ أرشيف %1$d ي</string>
+    <string name="epg_catchup_channel_hint">يدعم الأرشيف (%1$d أيام) — اضغط لعرض البرامج السابقة</string>
+    <string name="epg_catchup_available_state">متاح في الأرشيف</string>
+    <string name="epg_catchup_play_action">▶ مشاهدة الإعادة</string>
+    <string name="epg_catchup_expired_action">انتهى (خارج مدة الأرشيف)</string>
+    <string name="epg_catchup_unavailable_toast">هذا البرنامج خارج مدة الأرشيف المتاحة أو القناة لا تدعم الإعادة</string>
+    <string name="epg_catchup_url_error">تعذر بناء رابط الإعادة لهذه القناة</string>
+    <string name="epg_status_catchup_count">%1$d بأرشيف</string>
+</resources>

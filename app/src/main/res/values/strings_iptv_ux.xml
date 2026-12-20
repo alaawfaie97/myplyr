@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_sort_dialog_title">ترتيب العناصر</string>
+    <string name="iptv_sort_default">افتراضي</string>
+    <string name="iptv_sort_newest">الأحدث</string>
+    <string name="iptv_sort_rating">التقييم</string>
+    <string name="iptv_sort_name">أ-ي</string>
+    <string name="iptv_sort_pill_fmt">↕ %1$s</string>
+    <string name="iptv_index_local_badge">⚡ محلي</string>
+    <string name="iptv_index_local_badge_desc">التصفح فوري من الفهرس المحلي — اضغط للإدارة أو التحديث</string>
+    <string name="iptv_scroll_top_symbol">↑</string>
+    <string name="iptv_scroll_top_desc">العودة للأعلى</string>
+    <string name="iptv_badge_arabic_desc">متوفر بالعربية أو مترجم للعربية</string>
+    <string name="iptv_multiview_title">شاشات متعددة</string>
+
+    <!-- Flagship Streaming Hub UX (Phase 2) -->
+    <string name="iptv_quick_tools_title">الوصول السريع والأدوات</string>
+    <string name="iptv_servers_section_title">السيرفرات والاشتراكات</string>
+    <string name="iptv_epg_card_subtitle">جدول البرامج والمباشر</string>
+    <string name="iptv_free_sources_card_subtitle">قنوات مجانية وأرشيف الأفلام</string>
+    <string name="iptv_connections_label">الاتصالات النشطة</string>
+    <string name="iptv_preset_card_subtitle">تعبئة تلقائية لبيانات أكشن Tv</string>
+    <string name="iptv_server_actions">إدارة الاشتراك</string>
+    <string name="iptv_open_browse">تصفح القنوات والمحتوى</string>
+    <string name="iptv_password_show">إظهار كلمة المرور</string>
+    <string name="iptv_password_hide">إخفاء كلمة المرور</string>
+    <string name="iptv_browse_filters">خيارات العرض والفرز</string>
+    <string name="iptv_live_channel_badge">مباشر</string>
+    <string name="iptv_series_continue_ep">كمّل %1$s</string>
+    <string name="iptv_series_start_ep">ابدأ %1$s</string>
+    <string name="iptv_series_progress_summary">شاهدت %1$d من %2$d</string>
+    <string name="iptv_fav_sort_label">الترتيب: %1$s</string>
+    <string name="iptv_fav_menu_title">خيارات العنصر</string>
+    <string name="iptv_prep_dialog_title">تجهيز الفهرس المحلي السريع</string>
+    <string name="iptv_prep_live_label">قنوات البث المباشر</string>
+    <string name="iptv_prep_vod_label">الأفلام (VOD)</string>
+    <string name="iptv_prep_series_label">المسلسلات</string>
+
+    <!-- EPG Timeline UX -->
+    <string name="epg_screen_title">دليل البرامج</string>
+    <string name="epg_clear_dialog_title">تفريغ الدليل</string>
+    <string name="epg_clear_dialog_body">مسح جميع برامج الدليل والتذكيرات المحفوظة من الجهاز؟</string>
+    <string name="epg_search_hint">ابحث عن قناة أو برنامج…</string>
+    <string name="epg_tab_all">كل القنوات</string>
+    <string name="epg_tab_with_epg">مع دليل فقط</string>
+    <string name="epg_empty_title">لا توجد قنوات مطابقة</string>
+    <string name="epg_empty_subtitle">اسحب دليل XMLTV أو غيّر نص البحث</string>
+    <string name="epg_play_channel">تشغيل القناة</string>
+    <string name="epg_next_prefix">التالي</string>
+    <string name="epg_live_badge">LIVE</string>
+    <string name="epg_schedule_title_fallback">جدول البرامج</string>
+    <string name="epg_pick_subscription_title">اختر اشتراك IPTV</string>
+    <string name="epg_reminder_active">تذكير مُفعّل</string>
+    <string name="epg_reminder_set">تذكير</string>
+
+    <!-- Free Sources & Archive VOD UX -->
+    <string name="free_sources_empty_title">لا توجد مصادر مطابقة</string>
+    <string name="free_sources_empty_hint">عطّل فلتر الصالحة أو اضغط تحديث لإعادة الفحص</string>
+    <string name="archive_vod_empty_headline">لا توجد عناصر في هذا التصنيف</string>
+    <string name="archive_vod_empty_hint">جرّب تصنيفاً آخر أو ابحث بعنوان مختلف</string>
+</resources>

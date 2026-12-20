@@ -1,0 +1,29 @@
+# Gradle / IDE
+.gradle
+/local.properties
+/.idea
+*.iml
+.DS_Store
+/build
+/app/build
+/captures
+.externalNativeBuild
+.cxx
+
+# Build output
+*.apk
+*.aab
+*.ap_
+*.dex
+dist/
+
+# Secrets — never commit
+keystore/
+*.keystore
+*.jks
+local.properties
+/app/src/main/assets/iptv_preset.json
+*.conf
+
+# Reports / scratch
+/_i18n

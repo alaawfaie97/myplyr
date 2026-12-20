@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+      نسخة العربي = تطبيق مشاهدة فقط:
+      لا نقرأ ملفات الوسائط في الجهاز (المكتبة المحلية محذوفة)،
+      ولا نستقبل روابط المشاركة لتحميل السوشيال (غير مدمج هنا).
+      تقليل الأذونات يقلّل أيضاً تحذيرات Play Protect على الأجهزة الأخرى.
+    -->
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" tools:node="remove" />
+
+    <application>
+        <activity
+            android:name=".SocialDownloadActivity"
+            tools:node="remove" />
+    </application>
+</manifest>

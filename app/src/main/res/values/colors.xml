@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Adaptive Semantic Tokens (Day / Light Mode; overridden in values-night/colors.xml) -->
+    <color name="bg">#F4F6FA</color>
+    <color name="card">#FFFFFF</color>
+    <color name="card_elevated">#EEF2F8</color>
+    <color name="text">#0F172A</color>
+    <color name="dim">#64748B</color>
+    <color name="accent">#FF6D2E</color>
+    <color name="accent_light">#FF8F50</color>
+    <color name="accent_glow">#52FF6D2E</color>
+
+    <!-- Progress & Badges (Day / Light Mode) -->
+    <color name="progress_bg">#DCE3EE</color>
+    <color name="progress_fill">#EA580C</color>
+    <color name="badge_bg">#E8EEF7</color>
+    <color name="badge_text">#3730A3</color>
+    <color name="badge_arabic_text">#166534</color>
+    <color name="badge_tag_text">#3730A3</color>
+
+    <!-- Glassmorphism Overlays (Day / Light Mode) -->
+    <color name="glass_bg">#F2FFFFFF</color>
+    <color name="glass_card">#F5FFFFFF</color>
+    <color name="glass_pill">#EBEEF2F8</color>
+    <color name="glass_stroke">#260F172A</color>
+    <color name="glass_highlight">#140F172A</color>
+    <color name="glass_surface_dark">#EBFFFFFF</color>
+    <color name="glass_nav">#F5FFFFFF</color>
+
+    <!-- AMOLED Pure Black Theme -->
+    <color name="amoled_bg">#000000</color>
+    <color name="amoled_card">#0B0B0D</color>
+    <color name="amoled_stroke">#26FFFFFF</color>
+    <color name="amoled_outline_variant">#3DFFFFFF</color>
+    <color name="amoled_surface_2">#141416</color>
+    <color name="amoled_surface_3">#1D1D20</color>
+    <color name="amoled_surface_4">#27272B</color>
+
+    <!-- Theme Accents & Multi-stop Roles -->
+    <color name="theme_cyberpunk">#A855F7</color>
+    <color name="theme_cyber_secondary">#E879F9</color>
+    <color name="theme_ocean">#0284C7</color>
+    <color name="theme_ocean_secondary">#38BDF8</color>
+    <color name="theme_emerald">#10B981</color>
+    <color name="theme_sunset">#FF5C8A</color>
+    <color name="theme_sunset_tertiary">#FF8F50</color>
+
+    <!-- Status & Semantic Colors (Day / Light Mode high-contrast) -->
+    <color name="status_ok_text">#15803D</color>
+    <color name="status_ok_bg">#DCFCE7</color>
+    <color name="status_blocked_text">#DC2626</color>
+    <color name="status_blocked_bg">#FEE2E2</color>
+    <color name="status_auth_text">#B45309</color>
+    <color name="status_auth_bg">#FEF3C7</color>
+    <color name="info_text">#0284C7</color>
+    <color name="info_bg">#E0F2FE</color>
+    <color name="live_badge_bg">#FEE2E2</color>
+    <color name="live_badge_text">#B91C1C</color>
+    <color name="error_container">#FEE2E2</color>
+    <color name="on_error_container">#7F1D1D</color>
+
+    <!-- Tonal Elevation Surfaces & Hierarchy (Day / Light Mode) -->
+    <color name="surface_0">#F4F6FA</color>
+    <color name="surface_1">#FFFFFF</color>
+    <color name="surface_2">#FFFFFF</color>
+    <color name="surface_3">#EEF2F8</color>
+    <color name="surface_4">#E2E8F2</color>
+    <color name="stroke_soft">#1F0F172A</color>
+    <color name="stroke_soft_strong">#330F172A</color>
+    <color name="text_secondary">#475569</color>
+    <color name="text_tertiary">#64748B</color>
+    <color name="shimmer_base">#E2E8F2</color>
+    <color name="shimmer_highlight">#F8FAFC</color>
+
+    <!-- Adaptive Glass / Sheen Helper Tokens (Day / Light Mode) -->
+    <color name="badge_glass_bg">#F2EEF3FA</color>
+    <color name="circle_soft_fill">#140F172A</color>
+    <color name="circle_indicator_bg">#EEF2F8</color>
+    <color name="glass_ripple">#220F172A</color>
+    <color name="sheen_start">#0A0F172A</color>
+    <color name="sheen_center">#030F172A</color>
+    <color name="glass_edge_start">#66FFFFFF</color>
+    <color name="glass_edge_center">#1AFFFFFF</color>
+    <color name="glass_edge_end">#00FFFFFF</color>
+
+    <!-- Mode-Invariant Scrim & Fixed Palette Tokens -->
+    <color name="on_scrim_text">#F8FAFC</color>
+    <color name="on_scrim_secondary">#CBD5E1</color>
+    <color name="dark_bg">#070A10</color>
+    <color name="dark_card">#111826</color>
+    <color name="dark_card_elevated">#182236</color>
+    <color name="dark_surface_0">#070A10</color>
+    <color name="dark_surface_1">#0E1420</color>
+    <color name="dark_surface_2">#141D2E</color>
+    <color name="dark_surface_3">#1B263B</color>
+    <color name="dark_surface_4">#23314B</color>
+    <color name="light_bg">#F4F6FA</color>
+    <color name="light_surface_1">#FFFFFF</color>
+    <color name="light_surface_2">#FFFFFF</color>
+    <color name="light_surface_3">#EEF2F8</color>
+    <color name="light_surface_4">#E2E8F2</color>
+    <color name="light_accent">#EA580C</color>
+    <color name="light_accent_secondary">#F97316</color>
+
+    <!-- Brand & Scrims -->
+    <color name="accent_gradient_start">#FF7A33</color>
+    <color name="accent_gradient_end">#FF5A1F</color>
+    <color name="scrim_top">#00000000</color>
+    <color name="scrim_mid">#8A05070B</color>
+    <color name="scrim_bottom">#CC05070B</color>
+    <color name="scrim_deep">#F205070B</color>
+
+    <!-- Midnight Theme -->
+    <color name="theme_midnight">#8B7CF6</color>
+    <color name="theme_midnight_light">#B3A8FA</color>
+    <color name="theme_midnight_tertiary">#60A5FA</color>
+    <color name="theme_midnight_card">#171430</color>
+    <color name="theme_midnight_bg">#0D0B1A</color>
+    <color name="midnight_surface_2">#1E1A3D</color>
+    <color name="midnight_surface_3">#262154</color>
+    <color name="midnight_surface_4">#2F2966</color>
+    <color name="midnight_stroke">#2A2547</color>
+
+    <!-- Sunset Theme -->
+    <color name="theme_sunset_light">#FFA5B8</color>
+    <color name="theme_sunset_card">#2A1620</color>
+    <color name="theme_sunset_bg">#18101A</color>
+    <color name="sunset_surface_2">#331B27</color>
+    <color name="sunset_surface_3">#3D2230</color>
+    <color name="sunset_surface_4">#472839</color>
+    <color name="sunset_stroke">#3A2130</color>
+
+    <!-- Forest Theme -->
+    <color name="theme_forest">#4ADE80</color>
+    <color name="theme_forest_light">#86EFAC</color>
+    <color name="theme_forest_tertiary">#FBBF24</color>
+    <color name="theme_forest_card">#132318</color>
+    <color name="theme_forest_bg">#0B120D</color>
+    <color name="forest_surface_2">#182E1F</color>
+    <color name="forest_surface_3">#1E3826</color>
+    <color name="forest_surface_4">#25442E</color>
+    <color name="forest_stroke">#1C3324</color>
+
+    <!-- Cyberpunk Surfaces -->
+    <color name="cyber_bg">#0D0614</color>
+    <color name="cyber_card">#1A0F2E</color>
+    <color name="cyber_surface_2">#23133D</color>
+    <color name="cyber_surface_3">#2C184B</color>
+    <color name="cyber_surface_4">#361E5A</color>
+
+    <!-- Ocean Surfaces -->
+    <color name="ocean_surface_3">#22304A</color>
+    <color name="ocean_surface_4">#2A3C5C</color>
+
+    <!-- Theme Picker Preview Swatches -->
+    <color name="theme_preview_default">#F37045</color>
+    <color name="theme_preview_light">#F8FAFC</color>
+    <color name="theme_preview_amoled">#1A1A1A</color>
+    <color name="theme_preview_ocean">#38BDF8</color>
+    <color name="theme_preview_cyberpunk">#E879F9</color>
+    <color name="theme_preview_midnight">#8B7CF6</color>
+    <color name="theme_preview_sunset">#FF5C8A</color>
+    <color name="theme_preview_forest">#4ADE80</color>
+    <color name="theme_preview_dynamic">#A3E635</color>
+</resources>

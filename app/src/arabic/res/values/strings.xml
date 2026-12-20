@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- نسخة العربي: اسم مستقل ليظهر جنب النسخة الأصلية على نفس الجوال -->
+    <string name="app_name">MyPlyr عربي</string>
+
+    <!-- شاشة الاشتراك تتحول إلى «اشتراكي»: اشتراك واحد مدمج لا يُحذف ولا يُضاف -->
+    <string name="iptv_title">اشتراكي</string>
+    <string name="iptv_arabic_edition_subtitle">محتوى عربي فقط</string>
+    <string name="iptv_empty_hint">جاري تجهيز اشتراكك المدمج…\nإن بقيت هذه الشاشة، أعد فتح التطبيق</string>
+</resources>

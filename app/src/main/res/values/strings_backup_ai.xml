@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_backup_enc_export_title">Export Encrypted Backup</string>
+    <string name="settings_backup_enc_export_summary">Password-protected AES-256-GCM full backup (subscriptions, keys &amp; settings)</string>
+    <string name="settings_backup_enc_restore_title">Restore Encrypted Backup</string>
+    <string name="settings_backup_enc_restore_summary">Decrypt and restore a password-protected .myplyr backup file</string>
+
+    <string name="backup_enc_export_dialog_title">Protect Backup with Password</string>
+    <string name="backup_enc_restore_dialog_title">Unlock Encrypted Backup</string>
+    <string name="backup_enc_password_hint">Enter password</string>
+    <string name="backup_enc_password_confirm_hint">Confirm password</string>
+    <string name="backup_enc_password_empty">Please enter a password</string>
+    <string name="backup_enc_password_short">Password must be at least 4 characters</string>
+    <string name="backup_enc_password_mismatch">Passwords do not match</string>
+    <string name="backup_enc_decrypt_failed">Incorrect password or corrupted encrypted backup</string>
+    <string name="backup_enc_export_ok">Continue</string>
+    <string name="backup_enc_unlock_ok">Decrypt</string>
+    <string name="backup_enc_exported">Encrypted backup exported ✓</string>
+    <string name="backup_enc_imported">Encrypted backup restored ✓</string>
+</resources>

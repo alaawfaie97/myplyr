@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_series_search"
+        android:icon="@drawable/ic_search"
+        android:title="@string/search"
+        app:iconTint="?attr/colorControlNormal"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_series_sort"
+        android:icon="@drawable/ic_sort"
+        android:title="@string/series_sort_title"
+        app:iconTint="?attr/colorControlNormal"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_series_add"
+        android:icon="@drawable/ic_add"
+        android:title="@string/series_add_manual"
+        app:iconTint="?attr/colorControlNormal"
+        app:showAsAction="always" />
+</menu>

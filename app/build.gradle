@@ -1,0 +1,137 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'org.jetbrains.kotlin.plugin.compose'
+}
+
+// Release signing is opt-in: put these keys in local.properties (never commit it)
+// RELEASE_STORE_FILE=/abs/path/app.keystore
+// RELEASE_STORE_PASSWORD, RELEASE_KEY_ALIAS, RELEASE_KEY_PASSWORD
+def keystoreProp(String name) {
+    def props = new Properties()
+    def f = rootProject.file('local.properties')
+    if (f.exists()) { f.withInputStream { props.load(it) } }
+    return props[name] ?: System.getenv(name)
+}
+
+android {
+    namespace 'com.myplyr.mobile'
+    // compileSdk 35 & targetSdk 35 (Android 15 + media3 1.5.0 + Compose BOM 2024.10.01)
+    compileSdk 35
+
+    defaultConfig {
+        ndk { abiFilters 'arm64-v8a' }
+        applicationId "com.myplyr.mobile"
+        minSdk 24
+        targetSdk 35
+        versionCode 137
+        versionName "7.24.0"
+    }
+
+    /**
+     * نسختان من نفس الكود:
+     *  - full    : النسخة الأصلية (كل الاشتراكات وكل المحتوى)  ⇒ assembleFullRelease
+     *  - arabic  : نسخة عربية (اشتراك واحد مدمج + محتوى عربي/مترجم فقط) ⇒ assembleArabicRelease
+     * كلٌّ له applicationId مستقل ⇒ يُثبَّتان جنباً إلى جنب على نفس الجوال.
+     */
+    flavorDimensions "edition"
+    productFlavors {
+        full {
+            dimension "edition"
+            buildConfigField "boolean", "ARABIC_EDITION", "false"
+        }
+        arabic {
+            dimension "edition"
+            applicationId "com.myplyr.mobile.ar"
+            versionNameSuffix "-ar"
+            buildConfigField "boolean", "ARABIC_EDITION", "true"
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+        compose true
+    }
+
+    signingConfigs {
+        release {
+            if (keystoreProp('RELEASE_STORE_FILE') != null) {
+                storeFile file(keystoreProp('RELEASE_STORE_FILE'))
+                storePassword keystoreProp('RELEASE_STORE_PASSWORD')
+                keyAlias keystoreProp('RELEASE_KEY_ALIAS')
+                keyPassword keystoreProp('RELEASE_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            if (keystoreProp('RELEASE_STORE_FILE') != null) {
+                signingConfig signingConfigs.release
+            }
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),
+                    'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+    packaging {
+        jniLibs { useLegacyPackaging = true }
+    }
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
+    lint {
+        // التطبيق أحادي اللغة (العربية في values/ مع تخصيصات إضافية في values-ar/)،
+        // وبعض ملفات النشاط مستردة من CFR بصيغة ثوابت رقمية مكافئة لـ View.GONE/Toast.LENGTH_SHORT
+        // وتداخل أسطر/أوفست في الملفات الكبيرة المستردة مع Lint الحديث.
+        disable 'MissingTranslation', 'WrongConstant', 'SuspiciousIndentation'
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.media3:media3-exoplayer:1.5.0'
+    implementation 'androidx.media3:media3-ui:1.5.0'
+    implementation 'androidx.media3:media3-exoplayer-hls:1.5.0'
+    implementation 'androidx.media3:media3-exoplayer-dash:1.5.0'
+    // v7.18.0: مفكّك صوت FFmpeg لـ AC3/E-AC3/DTS — أفلام MKV وقنوات IPTV التي كانت تُعرض بلا صوت.
+    implementation 'org.jellyfin.media3:media3-ffmpeg-decoder:1.5.0+1'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    // yt-dlp runtime engine (same core as ytdlnis)
+    implementation 'io.github.junkfood02.youtubedl-android:library:0.18.1'
+    implementation 'io.github.junkfood02.youtubedl-android:ffmpeg:0.18.1'
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.0.21'
+    implementation 'androidx.core:core-ktx:1.13.1'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.8.7'
+    implementation 'androidx.activity:activity-compose:1.9.3'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0'
+
+    def composeBom = platform('androidx.compose:compose-bom:2024.10.01')
+    implementation composeBom
+    implementation 'androidx.compose.ui:ui'
+    implementation 'androidx.compose.ui:ui-graphics'
+    implementation 'androidx.compose.ui:ui-tooling-preview'
+    implementation 'androidx.compose.material3:material3'
+    debugImplementation 'androidx.compose.ui:ui-tooling'
+    debugImplementation 'androidx.compose.ui:ui-test-manifest'
+
+    implementation 'com.google.android.gms:play-services-cast-framework:21.4.0'
+    // v7.20.0: محرك تورنت مدمج لتشغيل روابط Stremio P2P (arm64-v8a مطابق لـ abiFilters)
+    implementation 'org.libtorrent4j:libtorrent4j:2.1.0-39'
+    implementation 'org.libtorrent4j:libtorrent4j-android-arm64:2.1.0-39'
+
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20231013'
+    testImplementation 'org.mockito:mockito-core:4.11.0'
+}

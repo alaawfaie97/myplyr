@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="archive_vod_title">أفلام ومسلسلات مجانية</string>
+    <string name="archive_vod_subtitle">أرشيف الإنترنت — بلا اشتراك وبلا حساب</string>
+    <string name="archive_vod_search_hint">ابحث عن فيلم أو مسلسل…</string>
+    <string name="archive_vod_empty_title">لا نتائج</string>
+    <string name="archive_vod_empty_body">جرّب كلمة أخرى أو اختر تصنيفاً من الأعلى.</string>
+    <string name="archive_vod_retry">إعادة البحث</string>
+    <string name="archive_vod_more">المزيد</string>
+    <string name="archive_vod_open_error">تعذّر تشغيل هذا العنصر</string>
+    <string name="archive_vod_resolving">جارٍ تجهيز الرابط…</string>
+    <string name="free_sources_vod_header">أفلام ومسلسلات مجانية</string>
+    <string name="free_sources_vod_archive">أرشيف الإنترنت (Internet Archive)</string>
+    <string name="free_sources_vod_archive_desc">أفلام ومسلسلات عربية وقديمة بترخيص عام — تشغيل مباشر بلا حساب</string>
+    <string name="free_sources_vod_stremio">Stremio (كتالوج أفلام ومسلسلات)</string>
+    <string name="free_sources_vod_stremio_desc">تصفّح ملايين الأفلام والمسلسلات + ترجمات عربية؛ يحتاج إضافة مصادر</string>
+    <string name="free_sources_live_header">قنوات مباشرة (بديل مؤقت)</string>
+</resources>

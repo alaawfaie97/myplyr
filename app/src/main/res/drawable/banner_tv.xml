@@ -1,0 +1,43 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <path android:pathData="M0,0h320v180h-320z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="0"
+                android:startY="0"
+                android:endX="320"
+                android:endY="180"
+                android:type="linear">
+                <item android:color="#FF0F172A" android:offset="0.0" />
+                <item android:color="#FF1E293B" android:offset="0.5" />
+                <item android:color="#FFC22E0E" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Circle badge behind icon -->
+    <path
+        android:fillColor="#33FF8A3D"
+        android:pathData="M160,90m-42,0a42,42 0,1 1,84 0a42,42 0,1 1,-84 0" />
+    <path
+        android:pathData="M160,90m-36,0a36,36 0,1 1,72 0a36,36 0,1 1,-72 0">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="124"
+                android:startY="54"
+                android:endX="196"
+                android:endY="126"
+                android:type="linear">
+                <item android:color="#FFFF8A3D" android:offset="0.0" />
+                <item android:color="#FFC22E0E" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Play Triangle -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M152,76 L152,104 L176,90 Z" />
+</vector>

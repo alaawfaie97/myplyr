@@ -1,0 +1,972 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MyPlyr Mobile</string>
+    <string name="add_link">إضافة رابط</string>
+    <string name="add">إضافة</string>
+    <string name="cancel">إلغاء</string>
+    <string name="save">حفظ</string>
+    <string name="delete">حذف</string>
+    <string name="rename">تعديل الاسم</string>
+    <string name="delete_confirm">حذف هذا الرابط نهائياً؟</string>
+    <string name="restart">من البداية</string>
+    <string name="not_started">لم تبدأ بعد</string>
+    <string name="done">اكتملت ✓</string>
+    <string name="empty_hint">لا توجد روابط محفوظة\nاضغط + لإضافة رابط الحلقة\nأو شارك الرابط إلى التطبيق من أي برنامج</string>
+    <string name="url_hint">رابط الفيديو (http/https)</string>
+    <string name="name_hint">الاسم (اختياري)</string>
+    <string name="paste">لصق</string>
+    <string name="play_error">تعذر تشغيل هذا الرابط</string>
+    <string name="bad_url">الرابط لازم يبدأ بـ http:// أو https://</string>
+    <string name="saved_count">المحفوظات: %1$d</string>
+
+    <!-- Settings Screen -->
+    <string name="settings">الإعدادات</string>
+    <string name="settings_section_playback">التشغيل والسرعة</string>
+    <string name="settings_section_gestures">الإيماءات والتحكم</string>
+    <string name="settings_default_speed">سرعة التشغيل الافتراضية</string>
+    <string name="settings_default_speed_summary">السرعة التي سيبدأ بها أي فيديو جديد</string>
+    <string name="settings_long_press_enable">تسريع بالضغط المطول</string>
+    <string name="settings_long_press_summary">تسريع الفيديو مؤقتاً عند الضغط المطول على الشاشة</string>
+    <string name="settings_long_press_speed">سرعة الضغط المطول</string>
+    <string name="settings_deepseek_key">مفتاح DeepSeek API</string>
+    <string name="settings_deepseek_key_summary">مطلوب لترجمة ملخصات الحلقات للعربية. اتركه فارغاً للملخص الإنجليزي</string>
+    <string name="summary_title">ملخص الحلقة</string>
+    <string name="summary_loading">جاري جلب الملخص...</string>
+    <string name="summary_not_found">ما لقيت ملخص لهالحلقة</string>
+    <string name="summary_no_title">ما قدرت أعرف اسم المسلسل ورقم الحلقة</string>
+    <string name="summary_copy">نسخ</string>
+    <string name="summary_share">مشاركة</string>
+    <string name="summary_english_label">الملخص بالإنجليزية</string>
+    <string name="summary_source_tvmaze">المصدر: TVmaze</string>
+    <string name="summary_source_ai">المصدر: الذكاء الاصطناعي</string>
+    <string name="settings_long_press_sticky">تثبيت التسريع بعد رفع الإصبع</string>
+    <string name="settings_long_press_sticky_summary">الضغط المطول يثبّت السرعة وتكمل بعد رفع إصبعك — اضغط مطول مرة ثانية للرجوع للسرعة العادية</string>
+    <string name="settings_double_tap_enable">التقديم والترجيع بالنقر المزدوج</string>
+    <string name="settings_double_tap_summary">نقر مزدوج على يمين أو يسار الشاشة للتقديم أو الترجيع</string>
+    <string name="settings_double_tap_seconds">مدة التقديم والترجيع</string>
+    <string name="settings_brightness_gesture">إيماءة السطوع</string>
+    <string name="settings_brightness_gesture_summary">سحب عمودي على يسار الشاشة لتعديل السطوع</string>
+    <string name="settings_volume_gesture">إيماءة مستوى الصوت</string>
+    <string name="settings_volume_gesture_summary">سحب عمودي على يمين الشاشة لتعديل مستوى الصوت</string>
+    <string name="settings_scrub_enable">السحب الأفقي (مشي الفيديو)</string>
+    <string name="settings_scrub_summary">سحب أفقي على الشاشة للتنقل والتقديم والترجيع داخل الفيديو</string>
+    <string name="settings_scrub_window">نافذة السحب الأفقي</string>
+    <string name="settings_scrub_window_summary">المدة الزمنية المقابلة لعرض الشاشة بالكامل</string>
+
+    <!-- Player Controls & Indicators -->
+    <string name="speed">السرعة</string>
+    <string name="live_stream">بث مباشر</string>
+
+    <!-- IPTV Feature -->
+    <string name="iptv_title">اشتراكات IPTV</string>
+    <string name="iptv_add_title">إضافة اشتراك IPTV</string>
+    <string name="iptv_type_xtream">Xtream Codes</string>
+    <string name="iptv_type_m3u">قائمة M3U</string>
+    <string name="iptv_name_hint">اسم الاشتراك (اختياري)</string>
+    <string name="iptv_server_hint">رابط السيرفر (مثال: http://host:port)</string>
+    <string name="iptv_username_hint">اسم المستخدم (Username)</string>
+    <string name="iptv_password_hint">كلمة المرور (Password)</string>
+    <string name="iptv_m3u_url_hint">رابط القائمة (http/https)</string>
+    <string name="iptv_empty_hint">لا توجد اشتراكات مضافة\nاضغط + لإضافة اشتراكك بـ Xtream Codes أو رابط M3U</string>
+    <string name="iptv_delete_confirm">حذف هذا الاشتراك نهائياً؟</string>
+    <string name="iptv_section_live">بث مباشر</string>
+    <string name="iptv_section_vod">أفلام</string>
+    <string name="iptv_section_series">مسلسلات</string>
+    <string name="iptv_all_categories">الكل</string>
+    <string name="iptv_channels_count">%1$d قناة</string>
+    <string name="iptv_movies_count">%1$d فيلم</string>
+    <string name="iptv_series_count">%1$d مسلسل</string>
+    <string name="iptv_items_count">%1$d عنصر</string>
+    <string name="iptv_loading">جاري التحميل...</string>
+    <string name="iptv_authenticating">جاري التحقق من بيانات الاشتراك...</string>
+    <string name="iptv_error_auth">بيانات الاشتراك غير صحيحة أو انتهت صلاحيته</string>
+    <string name="iptv_error_network">تعذر الاتصال بالسيرفر، تأكد من الاتصال بالإنترنت والرابط</string>
+    <string name="iptv_error_parse">حدث خطأ أثناء قراءة البيانات من السيرفر</string>
+    <string name="iptv_error_empty_playlist">القائمة فارغة أو تعذر العثور على قنوات</string>
+    <string name="iptv_missing_fields">يرجى تعبئة الحقول المطلوبة</string>
+    <string name="iptv_seasons">المواسم</string>
+    <string name="iptv_season_number">الموسم %1$s</string>
+    <string name="iptv_episodes">الحلقات</string>
+    <string name="iptv_episode_number">الحلقة %1$s: %2$s</string>
+    <string name="iptv_search_hint">بحث...</string>
+    <string name="iptv_refresh">تحديث</string>
+    <string name="iptv_subscriptions_count">الاشتراكات: %1$d</string>
+    <string name="iptv_arabic_edition_subtitle">محتوى عربي فقط</string>
+    <string name="iptv_preset_splayer">تعبئة سريعة: S Player / أكشن Tv</string>
+    <string name="iptv_preset_name">أكشن Tv</string>
+    <string name="iptv_no_items">لا توجد عناصر لعرضها</string>
+    <string name="iptv_direct_link">الرابط المباشر</string>
+    <string name="iptv_extracting_link">جاري استخراج الرابط...</string>
+    <string name="iptv_copy">نسخ</string>
+    <string name="iptv_share">مشاركة</string>
+    <string name="iptv_play_btn">تشغيل</string>
+    <string name="iptv_retry">إعادة المحاولة</string>
+    <string name="iptv_link_copied">تم نسخ الرابط</string>
+    <string name="iptv_all_season_links">روابط الحلقات</string>
+    <string name="iptv_copy_all">نسخ الكل</string>
+    <string name="iptv_share_all">مشاركة الكل</string>
+    <string name="iptv_all_links_copied">تم نسخ جميع الروابط</string>
+    <string name="iptv_batch_progress">تم استخراج %1$d من %2$d...</string>
+    <string name="iptv_failed_link">تعذر استخراج الرابط</string>
+    <string name="iptv_batch_header">روابط حلقات %1$s - %2$s:</string>
+    <string name="iptv_close">إغلاق</string>
+    <string name="iptv_no_episodes_for_season">لا توجد حلقات في هذا الموسم</string>
+    <string name="iptv_error_all_mirrors_blocked">كل السيرفرات المبدلة محجوبة/غير متاحة. جرّب شبكة الجوال أو فعّل VPN</string>
+    <string name="iptv_recheck_mirrors">إعادة المحاولة مع ميرور آخر</string>
+    <string name="iptv_rechecking_mirrors">جاري فحص وتجربة سيرفرات الميرور...</string>
+    <string name="iptv_mirror_switched">تم التبديل بنجاح إلى السيرفر:\n%1$s</string>
+    <string name="iptv_mirror_check_title">فحص سيرفرات الاشتراك</string>
+    <string name="iptv_mirror_probing">جاري فحص السيرفرات...</string>
+    <string name="iptv_mirror_probing_progress">جاري الفحص: %1$d من %2$d...</string>
+    <string name="iptv_mirror_probe_done">اكتمل الفحص (%1$d سيرفر)</string>
+    <string name="iptv_mirror_status_ok">✓ شغال (%1$d ms)</string>
+    <string name="iptv_mirror_status_blocked">محجوب أو متعذر</string>
+    <string name="iptv_mirror_status_auth_error">بيانات غير صحيحة</string>
+    <string name="iptv_mirror_none_ok">لا يوجد سيرفر شغال على هذه الشبكة</string>
+    <string name="iptv_mirror_use_working">استخدام السيرفر الشغال</string>
+    <string name="iptv_diagnose_mirrors">فحص سيرفرات الاشتراك</string>
+    <string name="iptv_prep_catalog">حضّر القوائم (تنزيل مرة واحدة)</string>
+    <string name="iptv_blocked_title">شبكتك تحجب خوادم IPTV</string>
+    <string name="iptv_blocked_description">الحجب من مزود الخدمة (الهيئة) ويشمل WiFi والجوال.\n\nالحلول:\n1) فعّل VPN أو WARP (تطبيق 1.1.1.1 المجاني) ثم أعد الفحص.\n2) على شبكة غير سعودية (تجوال) يشتغل مباشرة.\n\nملاحظة مهمة: اشتراكك مسجل على السيرفر الأساسي فقط — الميرورات لا تحمل بياناتك. شغّل VPN وافتح عبر السيرفر الأساسي، وستتحول الروابط للرابط المباشر تلقائياً (مشاهدة بلا VPN).</string>
+    <string name="iptv_how_to_install_warp">كيف أثبّت WARP؟</string>
+    <string name="iptv_retry_probe">إعادة الفحص</string>
+    <string name="save_anyway">حفظ على أي حال</string>
+    <string name="save_anyway_confirm">هل ترغب في حفظ الاشتراك على أي حال؟</string>
+    <string name="open_warp_error">تعذر فتح متجر التطبيقات</string>
+    <string name="no_working_server_selected">يرجى اختيار سيرفر شغال أولاً</string>
+    <string name="error_play_failed_hint">تعذر الاتصال بالسيرفر. الحل: فعّل VPN/WARP مؤقتاً ثم اضغط إعادة المحاولة — سيتحول الرابط للرابط المباشر تلقائياً ويشتغل بعد إطفاء VPN</string>
+
+    <!-- Pass 4 Player Enhancements -->
+    <string name="settings_pip_enable">النافذة العائمة (PiP)</string>
+    <string name="settings_pip_summary">تشغيل الفيديو في نافذة عائمة عند الخروج من التطبيق</string>
+    <string name="pip_enter">نافذة عائمة</string>
+
+    <string name="sleep_timer">مؤقت النوم</string>
+    <string name="sleep_timer_off">إيقاف</string>
+    <string name="sleep_timer_15m">15 دقيقة</string>
+    <string name="sleep_timer_30m">30 دقيقة</string>
+    <string name="sleep_timer_45m">45 دقيقة</string>
+    <string name="sleep_timer_60m">60 دقيقة</string>
+    <string name="sleep_timer_90m">90 دقيقة</string>
+    <string name="sleep_timer_ended">انتهى مؤقت النوم</string>
+    <string name="sleep_timer_set">تم ضبط مؤقت النوم: %1$s</string>
+
+    <string name="next_episode">الحلقة التالية</string>
+
+    <string name="error_play_failed">تعذر تشغيل الرابط</string>
+    <string name="retry">إعادة المحاولة</string>
+    <string name="back">رجوع</string>
+
+    <string name="iptv_favorites">المفضلة</string>
+    <string name="iptv_favorites_title">المفضلة</string>
+    <string name="iptv_favorites_count">المفضلة: %1$d</string>
+    <string name="iptv_favorites_empty">لا توجد عناصر في المفضلة\nاضغط على أيقونة النجمة ⭐ لإضافة قنوات أو حلقات</string>
+    <string name="iptv_fav_added">تمت الإضافة إلى المفضلة</string>
+    <string name="iptv_fav_removed">تمت الإزالة من المفضلة</string>
+    <string name="iptv_series_fav_hint">مسلسل — اضغط لعرض المواسم والحلقات</string>
+    <string name="iptv_fav_delete_confirm">إزالة هذا العنصر من المفضلة؟</string>
+
+    <!-- ExoPlayer controls (Arabic) -->
+    <string name="exo_controls_play">تشغيل</string>
+    <string name="exo_controls_pause">إيقاف مؤقت</string>
+    <string name="exo_controls_rewind">ترجيع</string>
+    <string name="exo_controls_rewind_description">ترجيع ١٠ ثوان</string>
+    <string name="exo_controls_fastforward">تقديم</string>
+    <string name="exo_controls_fastforward_description">تقديم ١٠ ثوان</string>
+    <string name="exo_controls_play_description">تشغيل</string>
+    <string name="exo_controls_pause_description">إيقاف مؤقت</string>
+    <string name="exo_controls_next">التالي</string>
+    <string name="exo_controls_next_description">التالي</string>
+    <string name="exo_controls_previous">السابق</string>
+    <string name="exo_controls_previous_description">السابق</string>
+    <string name="exo_controls_stop">إيقاف</string>
+    <string name="exo_controls_hide">إخفاء الأزرار</string>
+    <string name="exo_controls_show">إظهار الأزرار</string>
+    <string name="exo_controls_fullscreen_enter">ملء الشاشة</string>
+    <string name="exo_controls_fullscreen_exit">خروج من ملء الشاشة</string>
+    <string name="exo_controls_seek_bar_description">شريط التقدم</string>
+    <string name="exo_controls_audio_track">الصوت</string>
+    <string name="exo_controls_repeat_on">تكرار مفعل</string>
+    <string name="exo_controls_repeat_off">تكرار معطل</string>
+    <string name="exo_controls_repeat_all_description">تكرار الكل</string>
+    <string name="exo_controls_repeat_one_description">تكرار واحد</string>
+    <string name="exo_controls_shuffle_on">خلط مفعل</string>
+    <string name="exo_controls_shuffle_off">خلط معطل</string>
+    <string name="exo_controls_shuffle_description">خلط</string>
+    <string name="exo_controls_time_bar">وقت التشغيل</string>
+    <string name="exo_controls_duration_description">المدة</string>
+    <string name="exo_controls_position_description">الموضع</string>
+    <string name="exo_controls_overflow_description">خيارات إضافية</string>
+    <string name="exo_controls_cc_on_description">تفعيل الترجمة</string>
+    <string name="exo_controls_cc_off_description">إيقاف الترجمة</string>
+    <string name="exo_controls_vr_description">وضع الواقع الافتراضي</string>
+    <string name="exo_error_message">تعذر تشغيل الملف</string>
+    <string name="resolving_direct">جاري تحويل الرابط المباشر…</string>
+    <string name="used_direct_link">تم التحويل للرابط المباشر ✅</string>
+    <string name="tunnel_toggle">تبديل النفق</string>
+    <string name="tunnel_not_installed_title">النفق المدمج</string>
+    <string name="tunnel_not_installed_msg">ثبّت تطبيق WireGuard المجاني أولاً، ثم استورد ملف النفق (warp.conf) وسمِّ النفق \"warp\". بعدها سيعمل هذا الزر مباشرة.</string>
+    <string name="tunnel_open_store">فتح المتجر</string>
+    <string name="tunnel_toggle_sent">تم تبديل النفق — تحقق من إشعار WireGuard</string>
+    <string name="tunnel_toggle_error">تعذر تبديل النفق: تأكد أن النفق اسمه \"warp\"</string>
+    <string name="tunnel_active">النفق شغال ✅ — افتح اشتراكك الآن</string>
+    <string name="tunnel_open_wg_hint">افتح WireGuard وبدّل النفق من شاشة التطبيق</string>
+
+    <!-- Downloads Section -->
+    <string name="downloads">التنزيلات</string>
+    <string name="downloads_title">التنزيلات (المشاهدة أوفلاين)</string>
+    <string name="downloads_count">التنزيلات: %1$d</string>
+    <string name="downloads_empty">لا توجد فيديوهات محملة\nاضغط على أيقونة التحميل ⬇️ في الأفلام أو الحلقات لمشاهدتها بدون إنترنت</string>
+    <string name="download_started">بدأ التحميل: %1$s</string>
+    <string name="download_failed">تعذر بدء التحميل</string>
+    <string name="download_status_downloading">جاري التحميل (%1$d%%)</string>
+    <string name="download_status_completed">اكتمل التحميل ✓</string>
+    <string name="download_status_failed">فشل التحميل ⚠️</string>
+    <string name="download_status_paused">متوقف مؤقتاً ⏸️</string>
+    <string name="download_delete_confirm">حذف هذا الملف المحمل من الجهاز؟</string>
+    <string name="download_file_not_found">الملف غير موجود في ذاكرة الجهاز</string>
+    <string name="download_action">تحميل</string>
+    <string name="download_again">إعادة التحميل</string>
+    <string name="download_cancel">إلغاء التحميل</string>
+    <string name="download_paused">التنزيل متوقف مؤقتاً</string>
+    <string name="download_resumed">استئناف</string>
+    <string name="download_resume">استئناف</string>
+    <string name="download_pause">إيقاف مؤقت</string>
+    <string name="download_resuming_hint">يُستكمل التحميل تلقائياً عند عودة الشبكة — أو اضغط استئناف</string>
+    <string name="download_notif_channel">التنزيلات</string>
+    <string name="download_waiting_network">بانتظار الشبكة…</string>
+    <string name="download_failed_retry">فشل الاتصال — إعادة المحاولة…</string>
+    <string name="download_options">خيارات التحميل</string>
+
+    <!-- Watch History Section -->
+    <string name="history">سجل المشاهدة</string>
+    <string name="history_title">سجل المشاهدة</string>
+    <string name="history_count">المشاهدات: %1$d</string>
+    <string name="history_empty">سجل المشاهدة فارغ\nالفيديوهات والقنوات التي تشاهدها ستظهر هنا لتستأنفها بسهولة</string>
+    <string name="history_clear_all">مسح السجل</string>
+    <string name="history_clear_confirm">هل ترغب في مسح سجل المشاهدة بالكامل؟</string>
+    <!-- v7.9.2: تنظيف المكتبة — احذف كل شيء إلا هذه / حذف كل المحفوظات -->
+    <string name="keep_only_this">🧹 احذف كل شيء إلا هذه</string>
+    <string name="keep_only_confirm">سيُحذف %1$d عنصر من المحفوظات، ويُمسح سجل المشاهدة بالكامل، ويبقى «%2$s» فقط بموضعه المحفوظ.\nالملفات المحمّلة ما تُمس. متابعة؟</string>
+    <string name="keep_only_done">تم ✅ بقي «%1$s» فقط</string>
+    <string name="wipe_library">🗑 حذف كل المحفوظات</string>
+    <string name="wipe_library_confirm">سيُحذف %1$d عنصر من المحفوظات مع سجل المشاهدة بالكامل.\nالملفات المحمّلة ما تُمس. متابعة؟</string>
+    <string name="wipe_done">تم حذف %1$d عنصر ✅</string>
+    <string name="wipe_nothing">المحفوظات فاضية أصلًا</string>
+    <string name="history_cleared">تم مسح سجل المشاهدة</string>
+    <string name="history_delete_confirm">إزالة هذا العنصر من سجل المشاهدة؟</string>
+    <string name="history_last_watched">شوهد: %1$s</string>
+
+    <!-- Rich Details Modal & Poster Grid -->
+    <string name="details_title">تفاصيل العمل</string>
+    <string name="details_rating">التقييم: %1$s</string>
+    <string name="details_release_date">سنة الإنتاج: %1$s</string>
+    <string name="details_duration">المدة: %1$s</string>
+    <string name="details_genre">التصنيف: %1$s</string>
+    <string name="details_cast">طاقم التمثيل:</string>
+    <string name="details_director">المخرج: %1$s</string>
+    <string name="details_plot">القصة:</string>
+    <string name="details_no_plot">لا يوجد وصف متوفر لهذا العمل.</string>
+    <string name="details_view_episodes">عرض الحلقات والمواسم</string>
+    <string name="toggle_grid">عرض شبكي</string>
+    <string name="toggle_list">عرض قائمة</string>
+
+    <!-- Local Media (Phone Audio & Video) -->
+    <string name="local_media">ملفات الجهاز</string>
+    <string name="local_media_title">ملفات الهاتف (فيديو وصوت)</string>
+    <string name="local_media_videos">الفيديوهات</string>
+    <string name="local_media_audio">الصوتيات</string>
+    <string name="local_media_all">الكل</string>
+    <string name="local_media_permission_needed">يتطلب التطبيق إذن الوصول لملفات الوسائط لعرض الفيديوهات والأصوات الموجودة على جهازك</string>
+    <string name="local_media_grant_permission">منح الإذن</string>
+    <string name="local_media_empty">لم يتم العثور على ملفات وسائط في هاتفك</string>
+    <string name="local_media_empty_videos">لا توجد ملفات فيديو في هاتفك</string>
+    <string name="local_media_empty_audio">لا توجد ملفات صوتية في هاتفك</string>
+    <string name="local_media_count">الملفات: %1$d</string>
+    <string name="local_media_search_hint">بحث في ملفات الهاتف...</string>
+    <string name="local_media_loading">جاري مسح ملفات الوسائط...</string>
+    <string name="local_media_sort_title">ترتيب الملفات</string>
+    <string name="local_media_sort_newest">الأحدث</string>
+    <string name="local_media_sort_oldest">الأقدم</string>
+    <string name="local_media_sort_size_desc">الأكبر حجماً</string>
+    <string name="local_media_sort_size_asc">الأصغر حجماً</string>
+    <string name="local_media_sort_duration_desc">الأطول مدة</string>
+    <string name="local_media_sort_name">الاسم (أ-ي)</string>
+    <string name="local_media_folder_all">الكل</string>
+    <string name="local_media_folder_downloads">تحميلات MyPlyr</string>
+    <string name="local_media_items_count">%1$s عنصر</string>
+    <string name="local_media_sort_toast">الترتيب: %1$s</string>
+    <string name="fav_added_direct">تمت الإضافة للمفضلة — الرابط المباشر ✓</string>
+    <string name="fav_added">تمت الإضافة للمفضلة</string>
+
+    <!-- Watch Party / SyncPlay -->
+    <string name="watch_party">المشاهدة الجماعية</string>
+    <string name="watch_party_title">المشاهدة الجماعية (Watch Party)</string>
+    <string name="watch_party_desc">شاهد هذا الفيديو متزامناً في نفس اللحظة مع أصدقائك (آيفون، أندرويد، كمبيوتر)</string>
+    <string name="watch_party_create_room">إنشاء غرفة جديدة</string>
+    <string name="watch_party_join_room">الانضمام لغرفة</string>
+    <string name="watch_party_room_code">رمز الغرفة: %1$s</string>
+    <string name="watch_party_enter_code">أدخل رمز الغرفة:</string>
+    <string name="watch_party_share_text">تعال نحضر سوى على MyPlyr! 🍿\nرمز الغرفة: %1$s\nرابط الآيفون والكمبيوتر:\n%2$s</string>
+    <string name="watch_party_connected_peers">المشاهدون المتصلون: %1$d 👥</string>
+    <string name="watch_party_you_are_host">أنت المضيف (Host) 👑</string>
+    <string name="watch_party_you_are_guest">أنت ضيف متزامن (Guest) 🎧</string>
+    <string name="watch_party_leave">مغادرة الغرفة</string>
+    <string name="watch_party_copied">تم نسخ رابط المشاهدة</string>
+    <string name="watch_party_syncing">جاري مزامنة التشغيل...</string>
+    <string name="watch_party_joined">انضم صديق جديد للغرفة 🎉</string>
+    <string name="watch_party_chat_hint">اكتب رسالة سريعة...</string>
+
+    <!-- Social Media Downloader (Pass 8) -->
+    <string name="social_download_title">تحميل سوشيال</string>
+    <string name="social_download_desc">تنزيل الفيديوهات من انستغرام، تيك توك، X، فيسبوك وغيرها</string>
+    <string name="social_url_hint">الصق رابط الفيديو (انستغرام، تيك توك، X، فيسبوك...)</string>
+    <string name="social_btn_resolve">تحليل الرابط</string>
+    <string name="social_download_video">تحميل الفيديو</string>
+    <string name="social_download_audio">تحميل الصوت فقط</string>
+    <string name="social_view_downloads">عرض التحميلات</string>
+    <string name="social_paste">لصق</string>
+    <string name="social_clear">مسح</string>
+    <string name="social_resolving">جاري تحليل الرابط واستخراج الفيديو...</string>
+    <string name="social_platform_instagram">انستغرام</string>
+    <string name="social_platform_tiktok">تيك توك</string>
+    <string name="social_platform_x">X</string>
+    <string name="social_platform_facebook">فيسبوك</string>
+    <string name="social_platform_generic">موقع آخر</string>
+    <string name="social_error_youtube">يوتيوب غير مدعوم حالياً — جرب موقع آخر</string>
+    <string name="social_error_instagram_image">هذا المنشور صورة وليس فيديو</string>
+    <string name="social_error_x_no_video">هذا التغريدة بدون فيديو</string>
+    <string name="social_error_fb_no_video">تعذر العثور على الفيديو</string>
+    <string name="social_error_generic_no_video">ما لقينا رابط فيديو بهالصفحة — جرب رابط تاني</string>
+    <string name="social_error_invalid_url">الرابط غير صالح، يرجى إدخال رابط صحيح</string>
+    <string name="social_error_network">تعذر الاتصال بالخادم، تأكد من اتصال الإنترنت</string>
+    <string name="social_download_started">بدأ التحميل ✓</string>
+    <string name="social_card_header">تحميل مباشر على جهازك</string>
+    <string name="social_supported_hint">انستغرام • تيك توك • X • فيسبوك ومواقع أخرى</string>
+    <string name="social_quality_choose">اختيار الجودة</string>
+    <string name="social_quality_title">اختر الجودة</string>
+    <string name="social_quality_audio_only">صوت فقط</string>
+    <string name="social_video_no_audio_hint">هذه الجودة بدون صوت — حمّل الصوت منفصل إذا بدك</string>
+    <string name="social_youtube_invalid">رابط يوتيوب غير صالح</string>
+    <string name="download_status_downloading_video">جاري تحميل الفيديو...</string>
+    <string name="download_status_downloading_audio">جاري تحميل الصوت...</string>
+    <string name="download_status_merging">جاري دمج الصوت مع الفيديو...</string>
+    <string name="download_status_merge_failed">فشل دمج الصوت مع الفيديو</string>
+    <string name="settings_section_account">الحساب</string>
+    <string name="settings_account_title">حساب جوجل (يوتيوب)</string>
+    <string name="settings_account_summary_in">مسجل الدخول ✓ — تحميل بكل الجودات</string>
+    <string name="settings_account_summary_out">غير مسجل — سجّل الدخول لفتح كل الجودات</string>
+    <string name="login_title">تسجيل الدخول ليوتيوب</string>
+    <string name="login_waiting_hint">سجّل دخولك بحساب جوجل — سيتم الالتقاط تلقائياً عند الوصول ليوتيوب</string>
+    <string name="login_success">تم تسجيل الدخول ✓ — كل الجودات مفتوحة الآن</string>
+    <string name="logout_confirm">هل تبت تسجيل الخروج من حساب يوتيوب؟</string>
+    <string name="logout_done">تم تسجيل الخروج</string>
+    <string name="download_status_fallback_360">تعذر التحميل بالجودة المختارة — التحويل إلى 360p المضمون...</string>
+    <string name="settings_cobalt_title">محرك التحميل (yt-dlp)</string>
+    <string name="settings_cobalt_summary">فحص وتثبيت آخر تحديث للمحرك من GitHub لضمان دعم كافة المواقع</string>
+    <string name="settings_cobalt_hint">https://my-cobalt.example.com</string>
+    <string name="settings_cobalt_disabled">معطّل</string>
+    <string name="settings_ytdlp_title">محرك التحميل (yt-dlp)</string>
+    <string name="settings_ytdlp_summary">فحص وتثبيت آخر تحديث للمحرك من GitHub لضمان دعم كافة المواقع</string>
+    <string name="settings_ytdlp_updating">جاري فحص وتحديث المحرك...</string>
+    <string name="settings_ytdlp_updated">تم تحديث محرك التحميل بنجاح ✓</string>
+    <string name="settings_ytdlp_up_to_date">المحرك محدث لآخر إصدار ✓</string>
+    <string name="settings_ytdlp_error">فشل تحديث المحرك: %1$s</string>
+    <!-- Bottom Navigation Tabs -->
+    <string name="tab_home">الرئيسية</string>
+    <string name="tab_iptv">IPTV</string>
+    <string name="tab_local_media">المكتبة</string>
+    <string name="tab_downloader">التحميل</string>
+    <string name="tab_settings">الإعدادات</string>
+
+    <!-- Themes Settings -->
+    <string name="settings_section_appearance">المظهر والثيم</string>
+    <string name="settings_theme_title">مظهر التطبيق (Theme)</string>
+    <string name="settings_theme_summary">اختيار الثيم الفاتح أو الداكن</string>
+    <string name="theme_default">الداكن العصري (افتراضي)</string>
+    <string name="theme_amoled">سواد فائق (AMOLED Black)</string>
+    <string name="theme_ocean">المحيط الأزرق (Ocean Blue)</string>
+    <string name="theme_cyberpunk">سايبربانك (Cyberpunk Neon)</string>
+
+    <!-- Download Notifications -->
+    <string name="download_channel_name">التحميلات</string>
+    <string name="download_channel_desc">إشعارات تقدم وتحميل الفيديوهات</string>
+    <string name="download_completed">اكتمل التحميل بنجاح ✓</string>
+    <string name="ok">حسنًا</string>
+    <string name="sync_now">مزامنة الآن</string>
+    <string name="sync_success">تمت المزامنة بنجاح ✓\nآخر مزامنة: %1$s</string>
+    <string name="sync_failed">تعذرت المزامنة — تأكد من الإنترنت\nآخر مزامنة: %1$s</string>
+    <string name="sync_in_progress">جاري المزامنة...</string>
+    <string name="history_filter_all">الكل</string>
+    <string name="history_filter_incomplete">غير المكتمل</string>
+    <string name="history_watched_percent">شوهد %1$d%%</string>
+    <string name="history_completed">✓ مكتمل (%1$d%%)</string>
+
+    <!-- Favorites Revamp -->
+    <string name="fav_search_hint">ابحث في المفضلة…</string>
+    <string name="fav_filter_all">الكل</string>
+    <string name="fav_filter_live">لايف</string>
+    <string name="fav_filter_movies">أفلام</string>
+    <string name="fav_filter_series">مسلسلات</string>
+    <string name="fav_type_live">● لايف</string>
+    <string name="fav_type_movie">فيلم</string>
+    <string name="fav_type_series">مسلسل</string>
+    <string name="fav_type_episode">حلقة</string>
+    <string name="fav_watch_pct">شاهدت %1$d%%</string>
+    <string name="fav_not_watched">لم تشاهده بعد</string>
+    <string name="fav_live_now">قناة مباشرة — تعمل الآن</string>
+    <string name="fav_added_just_now">الآن</string>
+    <string name="fav_added_ago_minutes">قبل %1$d دقيقة</string>
+    <string name="fav_added_ago_hours">قبل %1$d ساعة</string>
+    <string name="fav_added_yesterday">أمس</string>
+    <string name="fav_added_ago_days">قبل %1$d أيام</string>
+    <string name="fav_added_week_ago">قبل أسبوع</string>
+    <string name="fav_deleted">حُذف من المفضلة</string>
+    <string name="fav_undo">تراجع</string>
+    <string name="fav_sort_title">ترتيب المفضلة</string>
+    <string name="fav_sort_newest">الأحدث أولاً</string>
+    <string name="fav_sort_name">الاسم (أ-ي)</string>
+    <string name="fav_sort_type">حسب النوع</string>
+    <string name="fav_sort_toast">الترتيب: %1$s</string>
+    <string name="fav_menu_play">تشغيل</string>
+    <string name="fav_menu_copy">نسخ الرابط</string>
+    <string name="fav_menu_delete">حذف</string>
+    <string name="fav_menu_delete_all">إزالة الكل</string>
+    <string name="fav_delete_all_confirm">هل ترغب في إزالة جميع العناصر المفلترة من المفضلة؟</string>
+    <string name="fav_resolving">جاري تحضير الرابط المباشر…</string>
+    <string name="fav_resolve_failed">تعذر تشغيل الرابط المباشر</string>
+
+    <!-- New Features (Equalizer, Subtitles, Auto-Next, DND, Bitrate, Sleep, Prev/Next, Continue Watching) -->
+    <string name="eq_title">المعادل الصوتي</string>
+    <string name="eq_enable">تفعيل المعادل</string>
+    <string name="eq_boost">معزز الصوت (Loudness Boost)</string>
+    <string name="eq_preset_flat">مسطح (Flat)</string>
+    <string name="eq_preset_bass">تضخيم الباس (Bass Boost)</string>
+    <string name="eq_preset_vocal">صوت نقي (Vocal)</string>
+    <string name="eq_preset_rock">روك (Rock)</string>
+    <string name="eq_preset_arabic">عربي صافٍ</string>
+    <string name="eq_preset_custom">مخصص</string>
+    <string name="eq_not_supported">المعادل الصوتي غير مدعوم على هذا الجهاز</string>
+
+    <string name="subtitle_title">الترجمة</string>
+    <string name="subtitle_select">اختيار ملف ترجمة (SRT/VTT)</string>
+    <string name="subtitle_choose_file">اختيار ملف ترجمة (SRT/VTT)</string>
+    <string name="subtitle_change">اختيار ترجمة أخرى</string>
+    <string name="subtitle_remove">إزالة الترجمة</string>
+    <string name="subtitle_hide">إخفاء الترجمة</string>
+    <string name="subtitle_disable">إخفاء الترجمة</string>
+    <string name="subtitle_disabled">تم إخفاء الترجمة</string>
+    <string name="subtitle_removed">تمت إزالة الترجمة</string>
+    <string name="subtitle_show">إظهار الترجمة</string>
+    <string name="subtitle_loaded">تم تفعيل الترجمة: %1$s</string>
+    <string name="subtitle_failed">تعذر قراءة ملف الترجمة</string>
+    <string name="subtitle_error">تعذر قراءة ملف الترجمة</string>
+
+    <string name="auto_next_title">التالي التلقائي للحلقات</string>
+    <string name="auto_next_summary">تشغيل الحلقة التالية تلقائياً عند نهاية الحلقة الحالية</string>
+    <string name="auto_next_in">التالية: %1$s\nتشغيل تلقائي خلال %2$d ثوانٍ…</string>
+    <string name="auto_next_started">بدأ التالي</string>
+    <string name="auto_next_play_now">تشغيل الآن</string>
+    <string name="play_now">تشغيل الآن</string>
+
+    <!-- بطاقة «الحلقة التالية» الطافية داخل المشغل (بديل حوار التشغيل التلقائي) -->
+    <string name="auto_next_chip_title">الحلقة التالية</string>
+    <string name="auto_next_chip_close">إلغاء التشغيل التلقائي</string>
+
+    <string name="dnd_enable_prompt">سماح كتم الإشعارات أثناء المشاهدة لعدم الإزعاج؟</string>
+    <string name="dnd_enable_action">إعدادات</string>
+    <string name="auto_dnd_title">عدم الإزعاج تلقائياً أثناء المشاهدة</string>
+    <string name="auto_dnd_summary">كتم الإشعارات تلقائياً عند تشغيل الفيديو في الشاشة الكاملة</string>
+    <string name="cloud_sync_enable_title">تفعيل المزامنة السحابية</string>
+    <string name="cloud_sync_enable_summary">مزامنة المشاهدة والمفضلة بين الجوال والكمبيوتر عبر السحابة</string>
+    <string name="cloud_sync_disabled_prompt">المزامنة السحابية متوقفة حالياً لحماية الخصوصية. هل تريد تفعيلها والمزامنة الآن؟</string>
+
+    <string name="bitrate_unknown">—</string>
+
+    <string name="sleep_until_end">حتى نهاية الحلقة</string>
+    <string name="sleep_until_end_active">🌙 حتى نهاية الحلقة</string>
+
+    <string name="previous_episode">الحلقة السابقة</string>
+
+    <string name="continue_watching">أكمل حيث توقفت</string>
+
+    <!-- OpenSubtitles Auto Subtitles -->
+    <string name="subtitle_auto_search_title">ترجمة تلقائية</string>
+    <string name="subtitle_auto_no_key">أدخل مفتاح API من opensubtitles.com بالإعدادات أولاً</string>
+    <string name="subtitle_auto_searching">جاري البحث عن ترجمات…</string>
+    <string name="subtitle_auto_download">جاري تنزيل الترجمة…</string>
+    <string name="subtitle_auto_invalid_key">المفتاح غير صحيح</string>
+    <string name="subtitle_auto_done">التطقت الترجمة ✅</string>
+    <string name="subtitle_auto_done_quota">تم تطبيق الترجمة ✅ (متبقي %1$d اليوم)</string>
+    <string name="subtitle_autoload_applied">تم جلب الترجمة العربية تلقائياً ✅</string>
+    <string name="subtitle_auto_error">تعذر جلب الترجمة</string>
+    <string name="subtitle_auto_rate_limited">ضغط مؤقت على OpenSubtitles — انتظر لحظات وحاول مجدداً</string>
+    <string name="subtitle_auto_remaining_short">متبقي %1$d</string>
+    <string name="subtitle_auto_edit_search">تعديل البحث</string>
+    <string name="subtitle_auto_non_ar_prompt">هذه الترجمة بلغة (%1$s). هل تريد تحميلها وترجمتها للعربية تلقائياً عبر DeepSeek AI أم تحميلها كما هي؟</string>
+    <string name="subtitle_auto_download_and_ai">تحميل وترجمة للعربية (DeepSeek AI)</string>
+    <string name="subtitle_auto_download_as_is">تحميل كما هي (%1$s)</string>
+    <string name="subtitle_auto_no_results">لم يتم العثور على ترجمات لـ «%1$s».\nجرّب تعديل اسم الفيلم أو المسلسل يدوياً.</string>
+    <string name="subtitle_auto_manual_hint">اكتب اسم الفيلم أو المسلسل بالإنجليزية…</string>
+    <string name="subtitle_auto_quota_exceeded">وصلت للحد اليومي لتحميل الترجمات من OpenSubtitles.</string>
+    <string name="subtitle_auto_quota_reset">وقت التصفير: %1$s</string>
+    <string name="subtitle_auto_quota_login_tip">نصيحة: سجّل دخولك بحساب OpenSubtitles مجاني من الإعدادات لرفع الحد إلى 20 ترجمة يومياً.</string>
+    <string name="settings_opensubs_key_title">مفتاح OpenSubtitles API</string>
+    <string name="settings_opensubs_key_summary">من opensubtitles.com للترجمة التلقائية</string>
+    <string name="settings_opensubs_key_hint">أدخل مفتاح API</string>
+    <string name="settings_opensubs_account_title">حساب OpenSubtitles</string>
+    <string name="settings_opensubs_account_summary">سجّل دخولك لرفع الحد اليومي إلى 20 ترجمة (أو 1000 لـ VIP)</string>
+    <string name="settings_opensubs_username_hint">اسم المستخدم</string>
+    <string name="settings_opensubs_password_hint">كلمة المرور</string>
+    <string name="settings_opensubs_login_btn">تسجيل الدخول</string>
+    <string name="settings_opensubs_logout_btn">تسجيل الخروج</string>
+    <string name="settings_opensubs_login_progress">جاري تسجيل الدخول…</string>
+    <string name="settings_opensubs_login_ok">تم تسجيل الدخول ✅ — الحد اليومي: %1$d</string>
+    <string name="settings_opensubs_logged_out">تم تسجيل الخروج من OpenSubtitles</string>
+    <string name="settings_opensubs_need_api_key">أدخل مفتاح OpenSubtitles API في الإعدادات أولاً</string>
+    <string name="settings_opensubs_not_logged_in">غير مسجّل</string>
+    <string name="settings_opensubs_autoload_title">جلب الترجمة العربية تلقائياً</string>
+    <string name="settings_opensubs_autoload_summary">يبحث ويطبّق أفضل ترجمة عربية بصمت عند بدء الحلقة</string>
+
+    <!-- Download In Player -->
+    <string name="download_from_player_toast">بدأ التحميل — تجده بقسم التنزيلات</string>
+
+    <!-- Live Stream Recovery -->
+    <string name="live_reconnecting_to">إعادة الاتصال… (%1$d)</string>
+    <string name="live_stream_failed">انقطع البث — حاول مجدداً؟</string>
+
+    <!-- v7.2 Modern UI & Series Grouping & History & Downloads -->
+    <string name="series_episodes_count">%1$d حلقة</string>
+    <string name="series_continue_ep">كمّل الحلقة %1$d</string>
+    <string name="series_continue_btn">كمّل المشاهدة</string>
+    <string name="series_badge">مسلسل</string>
+    <string name="series_last_watched_fmt">آخر مشاهدة: %1$s • %2$d%%</string>
+    <string name="badge_downloaded">⬇ محمّل</string>
+    <string name="smart_info_series_ep_remaining">مسلسل • حلقة %1$d • باقي %2$d د</string>
+    <string name="smart_info_series_ep">مسلسل • حلقة %1$d</string>
+    <string name="smart_info_remaining_of_total">باقي %1$d د من %2$d د</string>
+    <string name="smart_info_watched_time">تمت مشاهدة %1$s</string>
+    <string name="continue_watching_source_series">مسلسل %1$s • حلقة %2$d</string>
+    <string name="continue_watching_source_ep_only">حلقة %1$d</string>
+    <string name="continue_watching_source_download">ملف محمّل ⬇</string>
+    <string name="continue_watching_source_link">رابط مباشر</string>
+    <string name="history_continue_btn">أكمل</string>
+    <string name="position_saved_toast">✅ انحفظ موضعك — %1$d%%</string>
+
+    <!-- v7.3.1 Crash reporter & Recovery & Deletion -->
+    <string name="crash_dialog_title">تقرير الانهيار</string>
+    <string name="crash_dialog_msg">صار انهيار سابقاً — شارك سجل الخطأ؟</string>
+    <string name="crash_dialog_share">مشاركة السجل</string>
+    <string name="crash_dialog_report_issue">حوّل السجل لملف المشاكل</string>
+    <string name="crash_dialog_dismiss">تجاهل</string>
+    <string name="recovery_dialog_title">استعادة المحفوظات</string>
+    <string name="recovery_dialog_msg">لقينا نسخة خربانة من المحفوظات — رجعناها نسخة احتياطية، مشتركة مع المطور</string>
+    <string name="recovery_dialog_share">مشاركة النسخة</string>
+    <string name="delete_failed_refresh">تعذر الحذف — جرّب تحديث التطبيق</string>
+    <string name="delete_failed">تعذر الحذف</string>
+    <string name="refresh_exception">استثناء أثناء التحديث: %1$s</string>
+
+    <!-- ===================== v7.7 — قسم «مسلسلاتي» ===================== -->
+    <string name="tab_series">مسلسلاتي</string>
+    <string name="series_title">مسلسلاتي</string>
+    <string name="series_poster_cd">بوستر المسلسل</string>
+    <string name="series_continue">كمّل</string>
+    <string name="series_continue_ep_label">كمّل %1$s</string>
+    <string name="series_watch_again">أعد المشاهدة</string>
+    <string name="series_episodes">الحلقات</string>
+    <string name="series_watched_badge">تمت المشاهدة</string>
+    <string name="series_toggle_watched">تعليم الحلقة كمشاهدة</string>
+    <string name="series_stat_series">مسلسل</string>
+    <string name="series_stat_episodes">حلقة مكتملة</string>
+    <string name="series_stat_hours">وقت المشاهدة</string>
+    <string name="series_filter_all">الكل</string>
+    <string name="series_filter_in_progress">قيد المشاهدة</string>
+    <string name="series_filter_completed">تمت ✓</string>
+    <string name="series_filter_not_started">لم تبدأ</string>
+    <string name="series_search_hint">ابحث عن مسلسل…</string>
+    <string name="series_empty_title">ما في مسلسلات بعد</string>
+    <string name="series_empty_subtitle">أضِف روابط حلقاتك (مثل: Breaking Bad S01E01) وبتتجمّع هنا تلقائيًا مع تقدّم المشاهدة.</string>
+    <string name="series_empty_action">أضِف رابط</string>
+    <string name="series_empty_filtered_title">ما في نتائج بهذا الفلتر</string>
+    <string name="series_empty_filtered_subtitle">جرّب فلتر ثاني أو امسح البحث.</string>
+    <string name="series_count_subtitle">%1$d من %2$d مسلسل</string>
+    <string name="series_sort_title">ترتيب المسلسلات</string>
+    <string name="series_sort_last">آخر مشاهدة</string>
+    <string name="series_sort_progress">نسبة التقدّم</string>
+    <string name="series_sort_name">الاسم (أ – ي)</string>
+    <string name="series_sort_episodes">عدد الحلقات</string>
+    <string name="series_mark_completed">علّم المسلسل كمكتمل ✓</string>
+    <string name="series_mark_unfinished">إزالة علامة الاكتمال</string>
+    <string name="series_add_watchlist">أضِف لقائمة «أنوي مشاهدته»</string>
+    <string name="series_remove_watchlist">أزِل من قائمة «أنوي مشاهدته»</string>
+    <string name="series_badge_completed">تمت ✓</string>
+    <string name="series_badge_watchlist">بالقائمة</string>
+    <string name="series_badge_new">جديد</string>
+    <string name="series_meta_last">آخر حلقة: %1$s · %2$s</string>
+    <string name="series_meta_next">التالي: %1$s</string>
+    <string name="series_count_fmt">%1$d من %2$d حلقة · %3$d%%</string>
+    <string name="series_sheet_meta">%1$d من %2$d حلقة · %3$d%%</string>
+    <string name="hero_label">كمّل المشاهدة</string>
+    <string name="hero_meta">%1$s · %2$d%%</string>
+    <string name="search">بحث</string>
+    <string name="episode_short">الحلقة %1$d</string>
+    <string name="empty_links_title">ما في روابط محفوظة بعد</string>
+    <string name="theme_dynamic">ألوان النظام (Material You)</string>
+
+    <!-- ===================== v7.8: قائمة متابعتك + الإضافة اليدوية ===================== -->
+    <string name="series_kind_anime">أنمي</string>
+    <string name="series_kind_series">مسلسل</string>
+    <string name="series_count_unknown">حلقات مُشاهدة: %1$d</string>
+    <string name="series_meta_seeded">من قائمة متابعتك</string>
+    <string name="series_meta_in_progress">قيد المتابعة</string>
+    <string name="series_filter_kind_all">الكل</string>
+    <string name="series_filter_kind_series">مسلسلات</string>
+    <string name="series_filter_kind_anime">أنمي</string>
+    <string name="series_add_manual">أضِف مسلسل/أنمي شاهدته</string>
+    <string name="series_dialog_title">أضِف مسلسل/أنمي</string>
+    <string name="series_dialog_hint">الاسم…</string>
+    <string name="series_dialog_kind">النوع</string>
+    <string name="series_dialog_status">الحالة</string>
+    <string name="series_dialog_completed">شاهدته بالكامل ✓</string>
+    <string name="series_dialog_in_progress">قيد المتابعة</string>
+    <string name="series_dialog_save">أضِف</string>
+    <string name="series_dialog_cancel">إلغاء</string>
+    <string name="series_remove_manual">احذف من مسلسلاتي</string>
+    <string name="series_added">أُضيف ✓</string>
+    <string name="series_search_iptv">بانتظار تحميل حلقات اشتراكك…</string>
+    <string name="series_no_iptv_sub">ما في اشتراك IPTV مفعّل بالتطبيق. أضِف اشتراكك من تبويب IPTV أولاً.</string>
+    <string name="series_not_in_iptv">ما لقيت هالمسلسل بـ اشتراكك. جرّب اسم آخر أو أضِفه يدوياً بروابط حلقاته.</string>
+    <string name="series_seed_imported">استوردت %1$d مسلسل/أنمي من قائمة متابعتك</string>
+
+    <!-- v7.9: قسم الأدوات والصيانة -->
+    <string name="settings_section_tools">الأدوات والصيانة</string>
+    <string name="settings_action_mirrors">مرايا ACTION TV المدمجة</string>
+    <string name="settings_action_mirrors_summary">عند تفعيلها يُرسل اسم المستخدم وكلمة المرور إلى 20 سيرفراً خارجياً إذا كانت مرايا اشتراكك فارغة. أوقفها لمنع مشاركة بيانات اشتراكك.</string>
+    <string name="settings_diag_title">التشخيص الذاتي</string>
+    <string name="settings_diag_summary">الاشتراك · التخزين · التنزيل · الأعطال الأخيرة</string>
+    <string name="settings_epg_title">دليل البرامج (EPG)</string>
+    <string name="settings_epg_summary">شو الآن/التالي على قنواتك + تذكير قبل البرنامج</string>
+    <string name="settings_epg_value_none">غير محدَّث — افتح الدليل ليجلب البرامج</string>
+    <string name="settings_epg_value">%1$d برنامج · آخر تحديث %2$s</string>
+    <string name="settings_alerts_title">إشعارات الحلقات الجديدة</string>
+    <string name="settings_alerts_summary">فحص يومي عبر TVmaze (مجاني — بلا أي API مدفوع)</string>
+    <string name="settings_backup_title">نسخة احتياطية للمكتبة</string>
+    <string name="settings_backup_summary">روابطك وسجلك ومسلسلاتك ومواضع توقفك</string>
+    <string name="settings_backup_value_none">لا نسخة بعد — اضغط للإدارة</string>
+    <string name="settings_backup_value">آخر نسخة: %1$s</string>
+    <string name="backup_dialog_title">النسخة الاحتياطية</string>
+    <string name="backup_export_now">تصدير نسخة الآن</string>
+    <string name="backup_import_latest">استيراد من آخر نسخة</string>
+    <string name="backup_folder_hint">النسخ تُحفظ في مجلد backups داخل التطبيق (آخر ٥ نسخ)</string>
+    <string name="backup_cancel">إلغاء</string>
+    <string name="backup_working">جاري العمل…</string>
+    <string name="backup_import_confirm">استيراد المكتبة من آخر نسخة؟ بيتم الدمج — ما بينحذف شي موجود إلا إذا كان أقدم من النسخة.</string>
+    <string name="backup_import_ok">استيراد</string>
+    <string name="backup_exported">تم التصدير ✓</string>
+    <string name="backup_imported">تم الاستيراد ✓</string>
+    <string name="epg_reminder_off">بلا تذكيرات</string>
+    <string name="epg_reminder_on">تذكيرات: %1$d</string>
+    <string name="settings_alerts_on">فعّلت الإشعارات ✓ — فحص يومي الساعة ١٠ صباحاً</string>
+    <string name="settings_alerts_off">أوقفت إشعارات الحلقات</string>
+    <string name="backup_failed">تعذّرت العملية — جرّب مرة ثانية</string>
+    <string name="backup_no_file">ما في نسخة محفوظة بعد — صدّر نسخة أولاً</string>
+
+    <string name="iptv_load_more">حمّل المزيد</string>
+    <string name="iptv_refreshing_quietly">جارٍ التحديث…</string>
+    <string name="arabic_only">العربي فقط</string>
+    <string name="arabic_only_active">العربي فقط ✓</string>
+    <string name="arabic_only_on_toast">الفلتر مفعّل: عربي أو مترجم للعربية فقط</string>
+    <string name="arabic_only_off_toast">الفلتر مطفأ: تُعرض كل القوائم</string>
+    <string name="iptv_load_all_now">حمّل كل القوائم الآن</string>
+    <string name="iptv_load_all_desc">تطبيق واحد: يتحمّل قوائم البث والمسلسلات والأفلام كاملة ويحفظها على الجهاز. بعدها تتصفّح بدون VPN نهائياً.
+
+شغّل VPN قبلها، وخليها شغّالة حتى يطلع «تم».</string>
+    <string name="iptv_load_all_start">ابدأ (مع VPN)</string>
+    <string name="iptv_load_all_progress">جارٍ تحميل القوائم كاملة…</string>
+    <string name="iptv_load_all_started">بدأ تحميل القوائم كاملة. أبقِ التطبيق مفتوحاً و VPN مفعّلاً.</string>
+    <string name="iptv_load_all_done">تم: حُفظت %1$d قائمة (%2$d ميغابايت). الآن تتصفّح بدون VPN.</string>
+    <string name="iptv_load_already_running">في تحميل جارٍ بالفعل</string>
+    <string name="iptv_net_err_title">ما قدرنا نوصل للسيرفرات</string>
+    <string name="iptv_net_err_body">غالباً الشبكة الحالية تحجب سيرفرات الاشتراك (شائع مع بعض مزوّدي الاتصالات). جرّب:
+
+• فعّل VPN (WARP) — وبمجرد ما يرجع الاتصال، التحميل يكمل لحاله
+• أو بدّل لشبكة الجوال</string>
+    <string name="iptv_enable_warp">فعّل WARP</string>
+    <string name="iptv_waiting_for_vpn">فعّل الـVPN — وبمجرد ما ترجع الشبكة، التحميل يكمل لحاله تلقائياً</string>
+    <string name="iptv_auto_retry_after_vpn">رجعت الشبكة — كمّلت التحميل ✅</string>
+    <string name="iptv_empty_title">ما في نتائج</string>
+    <string name="iptv_empty_body">هذا القسم فاضي من مزوّدك، أو الفلتر الحالي ما في فيه نتائج.</string>
+    <string name="iptv_stale_body">هالمحتوى محفوظ على جهازك من %1$d ساعة — ما قدرنا نحدّثه الآن لأن الشبكة محجوبة.</string>
+    <string name="iptv_stale_body_unknown">هالمحتوى محفوظ على جهازك — ما قدرنا نحدّثه الآن.</string>
+
+    <!-- ===== a11y: أوصاف الوصولية (v7.10.0) ===== -->
+    <string name="a11y_search_icon">بحث</string>
+    <string name="a11y_clear_search">مسح البحث</string>
+    <string name="a11y_sort">ترتيب</string>
+    <string name="a11y_close">إغلاق</string>
+    <string name="a11y_refresh">تحديث</string>
+    <string name="a11y_open_folder">فتح المجلد</string>
+    <string name="a11y_decorative">عنصر تزييني</string>
+    <string name="a11y_share">مشاركة</string>
+    <string name="a11y_delete">حذف</string>
+    <string name="a11y_play">تشغيل</string>
+    <string name="a11y_favorite">مفضلة</string>
+    <string name="a11y_poster">بوستر</string>
+    <string name="a11y_expand">توسيع</string>
+    <string name="a11y_collapse">طي</string>
+
+    <!-- ===== نصوص الواجهة المنقولة من الكود (v7.10.0) ===== -->
+    <string name="ui_failed_share_log">تعذر مشاركة السجل</string>
+    <string name="ui_done_log">تم تحويل السجل إلى  %1$s</string>
+    <string name="ui_failed_log">تعذر تحويل السجل</string>
+    <string name="ui_loading_check">جارٍ الفحص…</string>
+    <string name="ui_show_result_refresh_check">تعذّر عرض النتيجة — اضغط «تحديث الفحص»</string>
+    <string name="ui_can_build_link_for_this_sub">لا يمكن بناء رابط الدليل لهذا الاشتراك</string>
+    <string name="ui_loading_now_ended">جارٍ الآن أو انتهى</string>
+    <string name="ui_epg_programs_channel">لا يوجد دليل برامج لهذه القناة — اضغط للتحديث</string>
+    <string name="ui_epg_no_current_program">لا يوجد برنامج حالي معروف</string>
+    <string name="ui_epg_no_next_program">لا يوجد برنامج تالٍ معروف</string>
+    <string name="ui_open_screen_epg">تعذّر فتح شاشة دليل البرامج</string>
+    <string name="ui_done_copy">تم النسخ ✓</string>
+    <string name="ui_failed_share_file">تعذر مشاركة الملف</string>
+    <string name="ui_multiple_for_this_stream">لا توجد دقات متعددة لهذا البث</string>
+    <string name="ui_quality">الجودة:  %1$s</string>
+    <string name="ui_unset">غير محدد</string>
+    <string name="ui_sync">لم تتم المزامنة بعد</string>
+    <string name="ui_download_video_choose_quality">تحميل الفيديو (اختيار الجودة)</string>
+    <string name="ui_done_create_room">تم إنشاء الغرفة:  %1$s</string>
+    <string name="ui_enter_code_room">يرجى إدخال رمز الغرفة</string>
+    <string name="ui_done_join">تم الانضمام للغرفة:  %1$s</string>
+    <string name="ui_leave_room">تمت مغادرة الغرفة</string>
+    <string name="ui_failed_create_player">تعذر إنشاء ملف المشغل:  %1$s</string>
+
+    <!-- ===== v7.11.0 ثيمات ===== -->
+    <string name="theme_picker_title">اختر الثيم</string>
+    <string name="theme_name_default">كلاسيكي</string>
+    <string name="theme_name_light">فاتح (نهاري)</string>
+    <string name="theme_name_amoled">أسود خالص</string>
+    <string name="theme_name_ocean">محيط</string>
+    <string name="theme_name_cyberpunk">سايبربنك</string>
+    <string name="theme_name_midnight">منتصف الليل</string>
+    <string name="theme_name_sunset">غروب</string>
+    <string name="theme_name_forest">غابة</string>
+    <string name="theme_name_dynamic">تلقائي (خلفية جهازك)</string>
+    <string name="theme_preview_cd">معاينة</string>
+
+    <!-- ===== v7.11.0 ميزات جديدة ===== -->
+    <string name="feature_brightness_boost">رفع السطوع المؤقت</string>
+    <string name="feature_stats">إحصائيات الفيديو</string>
+    <string name="feature_stats_format">الدقة: %1$dx%2$d · الإطارات: %3$s · معدل البت: %4$s</string>
+    <string name="feature_bookmarks">علامات المشاهدة</string>
+    <string name="feature_bookmark_add">إضافة علامة</string>
+    <string name="feature_bookmark_empty">لا توجد علامات بعد</string>
+    <string name="feature_bookmark_removed">أُزيلت العلامة</string>
+    <string name="feature_shortcuts">اختصارات التشغيل</string>
+    <string name="shortcut_seek_back">ارجاع 10 ثوان</string>
+    <string name="shortcut_seek_forward">تقديم 10 ثوان</string>
+    <string name="shortcut_speed_up">تسريع</string>
+    <string name="shortcut_speed_down">تبطيء</string>
+    <string name="shortcut_mute">كتم</string>
+    <string name="feature_lock_rotation">قفل الدوران</string>
+
+
+    <!-- ===== v7.11.0 مبدّل الثيم ===== -->
+    <string name="theme_picker_subtitle">التغيير يطبّق فورًا على كل الشاشات</string>
+    <string name="theme_desc_default">برتقالي على رمادي داكن</string>
+    <string name="theme_desc_light">أبيض ناصع ومريح في النهار</string>
+    <string name="theme_desc_amoled">أسود خالص — أوفر للبطارية</string>
+    <string name="theme_desc_ocean">أزرق هادئ</string>
+    <string name="theme_desc_cyberpunk">بنفسجي نيون</string>
+    <string name="theme_desc_midnight">بنفسجي عميق</string>
+    <string name="theme_desc_sunset">وردي دافئ</string>
+    <string name="theme_desc_forest">أخضر مريح للعين</string>
+    <string name="theme_desc_dynamic">يتبع ألوان خلفية جهازك</string>
+    <string name="feature_stats_unknown">غير معروف</string>
+
+    <!-- v7.12.6: البحث الشامل في كتالوج IPTV -->
+    <string name="iptv_search_title">البحث الشامل — كل الكتالوج</string>
+    <string name="iptv_search_opening">جاري فتح فهرس البحث…</string>
+    <string name="iptv_search_partial">فهرس سابق ناقص — أعرضه وأكمل البناء…</string>
+    <string name="iptv_search_building">جاري بناء فهرس البحث… %1$d عنصر</string>
+    <string name="iptv_search_none_title">لا نتائج في كل الكتالوج</string>
+    <string name="iptv_search_none_body">البحث يشمل الآن كل المسلسلات بكل التصنيفات. جرّب جزءاً من الاسم فقط (مثال: supern) أو كلمة أقصر.</string>
+    <string name="iptv_search_failed_title">تعذّر بناء فهرس البحث</string>
+    <string name="iptv_search_failed_body">يحتاج اتصالاً بالمزوّد لجلب القائمة مرة واحدة (شغّل النفق إن كنت عليه)، وبعدها يصير البحث فورياً بلا شبكة.</string>
+
+    <string name="iptv_categories_short">☰ الأقسام</string>
+    <string name="iptv_categories_button">☰ الأقسام (%1$d)</string>
+    <string name="iptv_categories_title">أقسام الاشتراك</string>
+    <string name="iptv_categories_search_hint">ابحث عن قسم…</string>
+    <string name="iptv_categories_no_match">ما في قسم يطابق البحث</string>
+    <string name="iptv_categories_empty">الأقسام لسا ما تحمّلت — حدّث الصفحة وجرّب</string>
+    <string name="iptv_cat_pinned">📌 مثبّتة — ضغطة مطوّلة على أي قسم لتثبيته أو إزالته</string>
+    <string name="iptv_cat_pin_done">ثبّتنا «%1$s» في الأعلى</string>
+    <string name="iptv_cat_unpin_done">أزلنا «%1$s» من المثبّتة</string>
+    <string name="iptv_all_heavy_title">تحميل كل الأفلام/المسلسلات؟</string>
+    <string name="iptv_all_heavy_msg">«الكل» يعني مئات آلاف العناصر (مقيس على سيرفر كبير: 185,933 فيلم · 49,840 مسلسل). التحميل ياخد وقت والتطبيق بيبطّئ وصفحات «حمّل المزيد» تصير أبطأ. الأسرع تفتح قسم قسم من ☰ الأقسام.</string>
+    <string name="iptv_all_heavy_yes">حمّل الكل على أي حال</string>
+    <string name="iptv_recent_chip">🆕 نزل مؤخراً</string>
+    <string name="iptv_recent_scanning">جاري بناء قائمة «نزل مؤخراً»… (مرة واحدة)</string>
+    <string name="iptv_recent_empty">«نزل مؤخراً» فاضي هلق — عم نبني الفهرس من السيرفر</string>
+    <string name="iptv_recent_newest">أحدث إضافة: %1$s · %2$d عنصر</string>
+    <string name="iptv_recent_built">جهّزنا «نزل مؤخراً»: %1$d عنصر</string>
+    <string name="settings_admin_title">🔒 قسم مقفل</string>
+    <string name="settings_admin_summary">إعدادات محميّة برمز</string>
+    <string name="settings_admin_lock_icon">🔒</string>
+    <string name="settings_adult_show">إظهار محتوى البالغين</string>
+    <string name="settings_adult_show_summary">يُظهر فئات البالغين في التصفّح والبحث — مخفي افتراضياً</string>
+    <string name="admin_pin_wrong">رمز غلط</string>
+    <string name="admin_open">فتح</string>
+    <string name="admin_cancel">إلغاء</string>
+
+    <!-- Milestone 2: Player & Media Controls (Features 6, 7, 8) -->
+    <string name="aspect_ratio_title">أبعاد الشاشة</string>
+    <string name="aspect_ratio_fit">الملاءمة</string>
+    <string name="aspect_ratio_zoom">تكبير</string>
+    <string name="aspect_ratio_stretch">تمديد</string>
+    <string name="aspect_ratio_21_9">21:9</string>
+    <string name="aspect_ratio_16_9">16:9</string>
+
+    <string name="volume_overboost_title">تعزيز الصوت الفائق</string>
+    <string name="volume_overboost_badge">[تعزيز فائق]</string>
+
+    <string name="outro_threshold_title">تخطي شارة النهاية</string>
+
+    <!-- Milestone 3: Batch Season Downloader (Feature 5) -->
+    <string name="iptv_download_season">Download Season</string>
+    <string name="iptv_download_season_prompt">Download all episodes of this season (%1$d episodes) in the background?</string>
+    <string name="iptv_download_season_confirm">Download</string>
+    <string name="iptv_download_season_progress">Scheduled %1$d episodes for download</string>
+
+    <!-- Milestone 4: Convenience, Organization & Security (Features 9, 10, 11) -->
+    <string name="backup_export_saf">Export File (SAF)</string>
+    <string name="backup_restore_saf">Restore File (SAF)</string>
+    <string name="backup_saf_select">Select Backup File</string>
+    <string name="backup_crc_fail_title">Integrity Check (CRC32)</string>
+    <string name="backup_crc_fail_message">CRC32 checksum mismatch or corrupted backup file. Restore aborted to protect your library.</string>
+    <string name="backup_restore_confirm_title">Confirm Backup Restore</string>
+    <string name="backup_restore_mode_merge">Merge with Existing</string>
+    <string name="backup_restore_mode_replace">Full Replace</string>
+
+    <string name="bouquet_dialog_title">Custom Bouquets</string>
+    <string name="bouquet_name_hint">Bouquet Name</string>
+    <string name="bouquet_existing_title">Existing Bouquets</string>
+    <string name="bouquet_create">New Bouquet</string>
+    <string name="bouquet_add_channel">Add to Custom Bouquet</string>
+    <string name="bouquet_remove_channel">Remove from Bouquet</string>
+    <string name="bouquet_move_up">Move Up</string>
+    <string name="bouquet_move_down">Move Down</string>
+    <string name="bouquet_channel_added">Added to bouquet ✓</string>
+    <string name="bouquet_channel_removed">Removed from bouquet</string>
+    <string name="bouquet_empty">This bouquet is empty. Long-press any channel to add it.</string>
+    <string name="bouquet_delete_confirm">Delete this bouquet?</string>
+    <string name="bouquet_rename">Rename Bouquet</string>
+    <string name="bouquet_delete">Delete Bouquet</string>
+    <string name="bouquet_direct_link">Copy Direct Link</string>
+
+    <string name="cat_privacy_lock">Lock with PIN</string>
+    <string name="cat_privacy_unlock">Unlock Category</string>
+    <string name="cat_privacy_hide">Hide Category</string>
+    <string name="cat_privacy_unhide">Unhide Category</string>
+    <string name="cat_privacy_show_hidden">Show Hidden Categories</string>
+    <string name="cat_privacy_hide_hidden">Hide Hidden Categories</string>
+    <string name="cat_privacy_pin_title">Enter Master PIN</string>
+    <string name="cat_privacy_pin_hint">PIN (3-8 digits)</string>
+    <string name="cat_privacy_pin_incorrect">Incorrect PIN</string>
+    <string name="cat_privacy_session_unlocked">Categories unlocked for 15 minutes</string>
+    <string name="cat_privacy_locked_badge">[Locked]</string>
+    <string name="cat_privacy_hidden_badge">[Hidden]</string>
+
+    <!-- Milestone 5: Stream Diagnostic & Speed Test (Feature 12) -->
+    <string name="stream_diagnostic_title">Stream Diagnostic &amp; Speed Test</string>
+    <string name="stream_diagnostic_subtitle">Stream Analysis &amp; Server Health</string>
+    <string name="stream_diagnostic_no_url">No stream URL available to test</string>
+    <string name="stream_diagnostic_phase_idle">Preparing diagnostic test…</string>
+    <string name="stream_diagnostic_phase_ping">Phase 1/4: Measuring latency (TTFB)…</string>
+    <string name="stream_diagnostic_phase_headers">Phase 2/4: Reading server headers and status…</string>
+    <string name="stream_diagnostic_phase_speed">Phase 3/4: Measuring download throughput…</string>
+    <string name="stream_diagnostic_phase_manifest">Phase 4/4: Validating stream manifest and segments…</string>
+    <string name="stream_diagnostic_phase_done">Diagnostic completed successfully</string>
+    <string name="stream_diagnostic_metric_ttfb">Response Time (TTFB)</string>
+    <string name="stream_diagnostic_metric_http">HTTP Status</string>
+    <string name="stream_diagnostic_metric_speed">Download Speed</string>
+    <string name="stream_diagnostic_metric_manifest">Manifest Health</string>
+    <string name="stream_diagnostic_metric_server">Server Software</string>
+    <string name="stream_diagnostic_metric_content_type">Content-Type</string>
+    <string name="stream_diagnostic_val_ms">%1$d ms</string>
+    <string name="stream_diagnostic_val_mbps">%.1f Mbps</string>
+    <string name="stream_diagnostic_manifest_valid">Valid HLS Playlist (#EXTM3U)</string>
+    <string name="stream_diagnostic_manifest_direct">Direct Media File (%1$s)</string>
+    <string name="stream_diagnostic_manifest_invalid">Invalid / Corrupted Playlist</string>
+    <string name="stream_diagnostic_server_unknown">Unknown</string>
+    <string name="stream_diagnostic_verdict_4k">Excellent Performance (4K Ready)</string>
+    <string name="stream_diagnostic_verdict_1080p">Good Performance (1080p Stable)</string>
+    <string name="stream_diagnostic_verdict_720p">Moderate Bitrate (720p Stable)</string>
+    <string name="stream_diagnostic_verdict_poor">Poor Stream (Buffering Risk)</string>
+    <string name="stream_diagnostic_verdict_auth">Authentication Failed (401/403)</string>
+    <string name="stream_diagnostic_verdict_not_found">Stream Not Found (404)</string>
+    <string name="stream_diagnostic_verdict_corrupt">Corrupted HLS Manifest</string>
+    <string name="stream_diagnostic_retest">Re-test</string>
+    <string name="stream_diagnostic_copy">Copy Report</string>
+    <string name="stream_diagnostic_copied">Diagnostic report copied to clipboard</string>
+    <string name="stream_diagnostic_close">Close</string>
+    <string name="stream_diagnostic_action_diagnose">Diagnose Stream</string>
+    <string name="stream_diagnostic_error_panel_btn">Diagnose</string>
+    <string name="stream_diagnostic_report_header">--- Stream Diagnostic Report ---</string>
+
+    <!-- v7.19.0: Night Mode, Subtitle Style, Viewing Stats & Cache Cleaner, Subscription Telemetry, Cross-Section Search -->
+    <string name="eq_night_mode_title">الوضع الليلي للصوت (Night Mode)</string>
+    <string name="eq_night_mode_summary">يرفع صوت الحوار الهادئ ويخفّض صوت الانفجارات والمؤثرات ليلاً</string>
+    <string name="subtitle_style_action">مظهر الترجمة (الحجم واللون)</string>
+    <string name="settings_section_subtitle_style">مظهر الترجمة</string>
+    <string name="settings_sub_size">حجم خط الترجمة</string>
+    <string name="settings_sub_color">لون نص الترجمة</string>
+    <string name="settings_sub_bg">خلفية الترجمة</string>
+    <string name="settings_stats_title">إحصائيات المشاهدة والكاش</string>
+    <string name="settings_stats_watch_time_label">إجمالي وقت السجل</string>
+    <string name="settings_stats_library_label">المكتبة</string>
+    <string name="settings_stats_watched_val">%1$d عنصر • %2$d اشتراك</string>
+    <string name="settings_cache_summary_val">كاش مؤقت: %1$s  •  فهرس البحث والدليل: %2$s</string>
+    <string name="settings_cache_clean_btn">تنظيف الكاش</string>
+    <string name="settings_cache_cleaned">تم تحرير %1$s من الكاش المؤقت</string>
+    <string name="iptv_search_scope_section">القسم</string>
+    <string name="iptv_search_scope_all">الكل</string>
+
+    <!-- Quality / Compression / Data Saver -->
+    <string name="download_quality_picker_title">جودة وحجم التحميل</string>
+    <string name="download_status_compressing">جاري الضغط إلى %1$sp (%2$d%%)</string>
+    <string name="download_compress_action">ضغط الفيديو لتوفير المساحة (480p / 360p)</string>
+    <string name="download_compress_picker_title">ضغط: %1$s</string>
+    <string name="download_compress_started">بدأ الضغط إلى %1$sp بالخلفية</string>
+    <string name="quality_dialog_title">الجودة</string>
+    <string name="quality_single_stream_title">خيارات الجودة وتوفير البيانات</string>
+    <string name="quality_default_cap_title">سقف الجودة الافتراضي (للبثوث متعددة الجودات)</string>
+    <string name="data_saver_enabled_toast">تم تفعيل توفير البافر — سيطبَّق عند التشغيل القادم</string>
+    <string name="data_saver_disabled_toast">تم إيقاف وضع توفير البافر</string>
+    <string name="searching_lighter_versions">جاري البحث عن نسخ أخف في الاشتراك…</string>
+    <string name="no_lighter_versions_found">لم يتم العثور على نسخ أخرى في فهرس الاشتراك — جرّب تحديث الفهرس من شاشة IPTV</string>
+    <string name="lighter_versions_dialog_title">نسخ المسلسل المتوفرة</string>
+    <string name="settings_download_quality">جودة وحجم التحميل الافتراضي</string>
+    <string name="settings_download_quality_summary">ضغط الحلقات الكبيرة (2-3 غيغا) تلقائياً عند التحميل</string>
+    <string name="settings_data_saver">وضع توفير البيانات (تقليل البافر)</string>
+    <string name="settings_data_saver_summary">تقليل التحميل المسبق أثناء البث لتخفيف استهلاك الإنترنت</string>
+
+    <!-- Simplified Watch History ("وين وصلت؟") -->
+    <string name="history_search_action">بحث في السجل</string>
+    <string name="history_search_hint">ابحث باسم المسلسل أو رقم الحلقة…</string>
+    <string name="history_tab_where_left_off">وين وصلت</string>
+    <string name="history_tab_all_episodes">كل الحلقات</string>
+    <string name="history_grouped_count">السلاسل والعناصر: %1$d</string>
+    <string name="history_episodes_count_chip">%1$d حلقات ▾</string>
+    <string name="history_replay_btn">أعد</string>
+    <string name="history_delete_series_confirm">إزالة «%1$s» (%2$d حلقات) من سجل المشاهدة؟</string>
+
+    <!-- v7.23.0 UI/UX Design & Settings/Downloads Polish -->
+    <string name="settings_search_hint">بحث في الإعدادات…</string>
+    <string name="settings_search_empty">لا توجد إعدادات مطابقة للبحث</string>
+    <string name="settings_section_sync">المزامنة السحابية</string>
+    <string name="downloads_empty_title">لا توجد تنزيلات بعد</string>
+</resources>
+
+
+

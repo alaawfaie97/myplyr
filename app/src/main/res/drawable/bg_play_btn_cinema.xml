@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Subtle outer specular halo -->
+    <item>
+        <shape android:shape="oval">
+            <gradient
+                android:centerColor="#38FFFFFF"
+                android:endColor="#00000000"
+                android:gradientRadius="40dp"
+                android:type="radial" />
+        </shape>
+    </item>
+    <!-- Theme-faithful frosted glass core -->
+    <item
+        android:bottom="4dp"
+        android:left="4dp"
+        android:right="4dp"
+        android:top="4dp">
+        <shape android:shape="oval">
+            <solid android:color="@color/glass_cinema_core_bg" />
+            <stroke
+                android:width="1.5dp"
+                android:color="?attr/colorPrimary" />
+        </shape>
+    </item>
+    <!-- Top specular glass reflection -->
+    <item
+        android:bottom="4dp"
+        android:left="4dp"
+        android:right="4dp"
+        android:top="4dp">
+        <shape android:shape="oval">
+            <gradient
+                android:angle="270"
+                android:centerColor="@color/glass_edge_center"
+                android:endColor="@color/glass_edge_end"
+                android:startColor="@color/glass_edge_start"
+                android:type="linear" />
+        </shape>
+    </item>
+</layer-list>

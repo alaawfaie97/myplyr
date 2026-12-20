@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "note": "Bundled IPTV subscriptions. Ships empty in the public build — add your own entries or add the subscription inside the app.",
+  "subscriptions": []
+}

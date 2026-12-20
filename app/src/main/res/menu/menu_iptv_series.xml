@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_batch_download"
+        android:icon="@drawable/ic_download"
+        android:title="@string/iptv_download_season"
+        app:iconTint="?attr/colorControlNormal"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/action_fav_series"
+        android:icon="@drawable/ic_star_outline"
+        android:title="@string/iptv_fav_added"
+        app:iconTint="?attr/colorControlNormal"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_batch_links"
+        android:icon="@drawable/ic_copy_link"
+        android:title="@string/iptv_all_season_links"
+        app:iconTint="?attr/colorControlNormal"
+        app:showAsAction="always" />
+</menu>

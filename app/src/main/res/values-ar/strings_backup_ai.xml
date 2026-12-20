@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_backup_enc_export_title">تصدير نسخة احتياطية مشفّرة</string>
+    <string name="settings_backup_enc_export_summary">نسخة كاملة محمية بكلمة مرور AES-256-GCM (الاشتراكات، المفاتيح والإعدادات)</string>
+    <string name="settings_backup_enc_restore_title">استعادة نسخة احتياطية مشفّرة</string>
+    <string name="settings_backup_enc_restore_summary">فكّ تشفير واستعادة ملف نسخة احتياطية محمي بكلمة مرور</string>
+
+    <string name="backup_enc_export_dialog_title">حماية النسخة بكلمة مرور</string>
+    <string name="backup_enc_restore_dialog_title">فك قفل النسخة المشفّرة</string>
+    <string name="backup_enc_password_hint">أدخل كلمة المرور</string>
+    <string name="backup_enc_password_confirm_hint">تأكيد كلمة المرور</string>
+    <string name="backup_enc_password_empty">يرجى إدخال كلمة المرور</string>
+    <string name="backup_enc_password_short">يجب أن تكون كلمة المرور 4 أحرف على الأقل</string>
+    <string name="backup_enc_password_mismatch">كلمتا المرور غير متطابقتين</string>
+    <string name="backup_enc_decrypt_failed">كلمة المرور غير صحيحة أو الملف المشفّر تالف</string>
+    <string name="backup_enc_export_ok">متابعة</string>
+    <string name="backup_enc_unlock_ok">فك التشفير</string>
+    <string name="backup_enc_exported">تم تصدير النسخة المشفّرة ✓</string>
+    <string name="backup_enc_imported">تمت استعادة النسخة المشفّرة ✓</string>
+</resources>
