@@ -22,6 +22,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+import com.myplyr.mobile.i18n.T;
 
 public class HistoryAdapter extends RecyclerView.Adapter<HistoryAdapter.ViewHolder> {
 
@@ -54,7 +55,7 @@ public class HistoryAdapter extends RecyclerView.Adapter<HistoryAdapter.ViewHold
         Context ctx = holder.itemView.getContext();
         JSONObject item = group.latestItem;
 
-        String rawTitle = item != null ? item.optString("title", "فيديو") : group.displayTitle;
+        String rawTitle = item != null ? item.optString("title", T.tr("فيديو", "Video")) : group.displayTitle;
         String url = item != null ? item.optString("url", "") : "";
         String iconUrl = item != null ? item.optString("iconUrl", "") : "";
 
@@ -149,9 +150,9 @@ public class HistoryAdapter extends RecyclerView.Adapter<HistoryAdapter.ViewHold
                 now.get(Calendar.DAY_OF_YEAR) == itemCal.get(Calendar.DAY_OF_YEAR);
 
         if (isToday) {
-            return "اليوم • " + timeOnlyFormat.format(new Date(ts));
+            return T.tr("اليوم • ", "Today • ") + timeOnlyFormat.format(new Date(ts));
         } else if (isYesterday) {
-            return "أمس • " + timeOnlyFormat.format(new Date(ts));
+            return T.tr("أمس • ", "Yesterday • ") + timeOnlyFormat.format(new Date(ts));
         } else {
             return fullDateFormat.format(new Date(ts));
         }

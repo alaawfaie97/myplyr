@@ -31,6 +31,7 @@ import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * Main Stremio catalog browser hosted in Jetpack Compose Material 3.
@@ -856,10 +857,10 @@ public class StremioActivity extends AppCompatActivity {
     @NonNull
     private String formatCatalogTitle(@NonNull StremioModels.CatalogDef cat) {
         if ("top".equalsIgnoreCase(cat.id) && "Popular".equalsIgnoreCase(cat.name)) {
-            return "series".equalsIgnoreCase(cat.type) ? "مسلسلات شائعة" : "أفلام شائعة";
+            return "series".equalsIgnoreCase(cat.type) ? T.tr("مسلسلات شائعة", "Popular series") : T.tr("أفلام شائعة", "Popular movies");
         }
         if ("imdbRating".equalsIgnoreCase(cat.id) && "Featured".equalsIgnoreCase(cat.name)) {
-            return "series".equalsIgnoreCase(cat.type) ? "الأعلى تقييماً — مسلسلات" : "الأعلى تقييماً — أفلام";
+            return "series".equalsIgnoreCase(cat.type) ? T.tr("الأعلى تقييماً — مسلسلات", "Top rated — series") : T.tr("الأعلى تقييماً — أفلام", "Top rated — movies");
         }
         String typeSuffix = "series".equalsIgnoreCase(cat.type)
                 ? getString(R.string.stremio_type_series)

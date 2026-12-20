@@ -65,6 +65,7 @@ import java.util.concurrent.atomic.AtomicLong;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Response;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * Embedded Stremio Torrent streaming engine for MyPlyr (v7.20.0).
@@ -430,7 +431,7 @@ public final class StremioTorrentStreamer {
                             @NonNull Listener listener) {
         final String normalizedHash = normalizeInfoHash(infoHash);
         if (!isValidInfoHash(normalizedHash)) {
-            postToMain(() -> listener.onError("معرّف التورنت (infoHash) غير صالح"));
+            postToMain(() -> listener.onError(T.tr("معرّف التورنت (infoHash) غير صالح", "Invalid torrent infoHash")));
             return;
         }
 
@@ -467,9 +468,9 @@ public final class StremioTorrentStreamer {
             updateStats(new StreamStats(
                     true, false, true, normalizedHash, "", 0L,
                     0, 0, 0, 0, 0L, 0L, 0L,
-                    "جاري الاتصال بخادم Stremio...", null
+                    T.tr("جاري الاتصال بخادم Stremio...", "Connecting to Stremio server..."), null
             ));
-            dispatchMetadataProgress(mySessionId, "جاري الاتصال بخادم Stremio...", 0);
+            dispatchMetadataProgress(mySessionId, T.tr("جاري الاتصال بخادم Stremio...", "Connecting to Stremio server..."), 0);
 
             Thread serverThread = new Thread(() -> {
                 detachAndTeardown(mySessionId - 1L);
@@ -488,9 +489,9 @@ public final class StremioTorrentStreamer {
         updateStats(new StreamStats(
                 true, false, false, normalizedHash, "", 0L,
                 0, 0, 0, 0, 0L, 0L, 0L,
-                "جاري تهيئة محرك التورنت...", null
+                T.tr("جاري تهيئة محرك التورنت...", "Initializing the torrent engine..."), null
         ));
-        dispatchMetadataProgress(mySessionId, "جاري تهيئة محرك التورنت...", 0);
+        dispatchMetadataProgress(mySessionId, T.tr("جاري تهيئة محرك التورنت...", "Initializing the torrent engine..."), 0);
 
         Thread p2pThread = new Thread(
                 () -> startP2pSession(mySessionId, cacheRoot, normalizedHash, fileIdx, safeSources),
@@ -554,7 +555,7 @@ public final class StremioTorrentStreamer {
                                            int fileIdx) {
         final String streamUrl = buildStreamingServerUrl(serverBaseUrl, normalizedHash, fileIdx);
         if (streamUrl == null) {
-            failSession(mySessionId, "رابط خادم Stremio غير صالح");
+            failSession(mySessionId, T.tr("رابط خادم Stremio غير صالح", "Invalid Stremio server link"));
             return;
         }
 
@@ -598,15 +599,15 @@ public final class StremioTorrentStreamer {
                 updateStats(new StreamStats(
                         true, true, true, normalizedHash, fileName, Math.max(0L, fileSize),
                         100, 100, 0, 0, 0L, 0L, 0L,
-                        "متصل بخادم Stremio", streamUrl
+                        T.tr("متصل بخادم Stremio", "Connected to Stremio server"), streamUrl
                 ));
                 dispatchStreamReady(mySessionId, streamUrl, fileName, Math.max(0L, fileSize), null);
             } else {
-                failSession(mySessionId, "تعذر تشغيل البث من خادم Stremio (HTTP " + code + ")");
+                failSession(mySessionId, T.tr("تعذر تشغيل البث من خادم Stremio (HTTP ", "Could not start streaming from Stremio server (HTTP ") + code + ")");
             }
         } catch (IOException e) {
             if (sessionSeq.get() == mySessionId) {
-                failSession(mySessionId, "تعذر الاتصال بخادم Stremio: " + safeErrorDetail(e));
+                failSession(mySessionId, T.tr("تعذر الاتصال بخادم Stremio: ", "Could not connect to Stremio server: ") + safeErrorDetail(e));
             }
         } finally {
             closeQuietly(headResp);
@@ -633,7 +634,7 @@ public final class StremioTorrentStreamer {
 
             if (!isP2pEngineAvailable()) {
                 failSession(mySessionId,
-                        "محرك التورنت المدمج غير مدعوم على معمارية هذا الجهاز — يمكنك استخدام Debrid أو خادم Stremio خارجي");
+                        T.tr("محرك التورنت المدمج غير مدعوم على معمارية هذا الجهاز — يمكنك استخدام Debrid أو خادم Stremio خارجي", "The built-in torrent engine is not supported on this device architecture — you can use Debrid or an external Stremio server"));
                 return;
             }
 
@@ -648,7 +649,7 @@ public final class StremioTorrentStreamer {
                 pruneCacheDirToBudget(cacheRoot, maxCacheBytes, sessionDirName);
                 saveDir = new File(cacheRoot, sessionDirName);
                 if (!saveDir.exists() && !saveDir.mkdirs()) {
-                    failSession(mySessionId, "تعذر إنشاء مجلد التخزين المؤقت للتورنت");
+                    failSession(mySessionId, T.tr("تعذر إنشاء مجلد التخزين المؤقت للتورنت", "Could not create the torrent cache folder"));
                     return;
                 }
 
@@ -723,7 +724,7 @@ public final class StremioTorrentStreamer {
                         500L, 500L, TimeUnit.MILLISECONDS
                 );
 
-                dispatchMetadataProgress(mySessionId, "جاري البحث عن النظراء وبيانات التورنت...", 0);
+                dispatchMetadataProgress(mySessionId, T.tr("جاري البحث عن النظراء وبيانات التورنت...", "Looking for peers and torrent metadata..."), 0);
             } catch (Throwable t) {
                 Log.e(TAG, "Failed to start P2P session", t);
                 DetachedEngine detached;
@@ -735,7 +736,7 @@ public final class StremioTorrentStreamer {
                 } else {
                     teardownDetachedLocked(new DetachedEngine(sm, listener, null, saveDir, null, monitor));
                 }
-                failSession(mySessionId, "تعذر تشغيل محرك التورنت: " + safeErrorDetail(t));
+                failSession(mySessionId, T.tr("تعذر تشغيل محرك التورنت: ", "Could not start the torrent engine: ") + safeErrorDetail(t));
             }
         }
     }
@@ -764,7 +765,7 @@ public final class StremioTorrentStreamer {
                 if (type == AlertType.ADD_TORRENT) {
                     AddTorrentAlert a = (AddTorrentAlert) alert;
                     if (a.error() != null && a.error().isError()) {
-                        failSession(mySessionId, "فشل إضافة التورنت: " + a.error().getMessage());
+                        failSession(mySessionId, T.tr("فشل إضافة التورنت: ", "Failed to add the torrent: ") + a.error().getMessage());
                         return;
                     }
                     TorrentHandle h = a.handle();
@@ -804,12 +805,12 @@ public final class StremioTorrentStreamer {
                 } else if (type == AlertType.TORRENT_ERROR) {
                     TorrentErrorAlert err = (TorrentErrorAlert) alert;
                     if (err.error() != null && err.error().isError()) {
-                        failSession(mySessionId, "خطأ في التورنت: " + err.error().getMessage());
+                        failSession(mySessionId, T.tr("خطأ في التورنت: ", "Torrent error: ") + err.error().getMessage());
                     }
                 } else if (type == AlertType.FILE_ERROR) {
                     FileErrorAlert err = (FileErrorAlert) alert;
                     if (err.error() != null && err.error().isError()) {
-                        failSession(mySessionId, "خطأ في تخزين ملف التورنت: " + err.error().getMessage());
+                        failSession(mySessionId, T.tr("خطأ في تخزين ملف التورنت: ", "Error caching the torrent file: ") + err.error().getMessage());
                     }
                 }
                 // Note: METADATA_FAILED can fire for individual peers; let metadata timeout decide failure.
@@ -836,7 +837,7 @@ public final class StremioTorrentStreamer {
 
             int videoIdx = selectVideoFileIndex(entries, requestedFileIdx);
             if (videoIdx < 0) {
-                failSession(mySessionId, "لم يتم العثور على ملف فيديو صالح داخل التورنت");
+                failSession(mySessionId, T.tr("لم يتم العثور على ملف فيديو صالح داخل التورنت", "No playable video file found inside the torrent"));
                 return;
             }
 
@@ -850,7 +851,7 @@ public final class StremioTorrentStreamer {
 
             File videoFile = resolveSafeFile(saveDir, fs.filePath(videoIdx));
             if (videoFile == null) {
-                failSession(mySessionId, "مسار ملف الفيديو داخل التورنت غير آمن");
+                failSession(mySessionId, T.tr("مسار ملف الفيديو داخل التورنت غير آمن", "The video file path inside the torrent is unsafe"));
                 return;
             }
             File subFile = (subIdx >= 0) ? resolveSafeFile(saveDir, fs.filePath(subIdx)) : null;
@@ -913,7 +914,7 @@ public final class StremioTorrentStreamer {
             // Immediately prioritize header + tail + initial sequential window
             applySeekPriorities(mySessionId, 0L, true);
 
-            String status = "جاري تحميل البداية المؤقتة للملف...";
+            String status = T.tr("جاري تحميل البداية المؤقتة للملف...", "Loading the temporary head of the file...");
             updateStats(new StreamStats(
                     true, false, false, activeInfoHash, selectedFileName, fSize,
                     0, 0, 0, 0, 0L, 0L, 0L, status, server.getStreamUrl()
@@ -922,7 +923,7 @@ public final class StremioTorrentStreamer {
             checkInitialBufferReady(mySessionId);
         } catch (Throwable t) {
             Log.e(TAG, "Error handling torrent metadata", t);
-            failSession(mySessionId, "خطأ أثناء تجهيز ملف التورنت: " + safeErrorDetail(t));
+            failSession(mySessionId, T.tr("خطأ أثناء تجهيز ملف التورنت: ", "Error while preparing the torrent file: ") + safeErrorDetail(t));
         }
     }
 
@@ -990,7 +991,7 @@ public final class StremioTorrentStreamer {
             if (handle == null || !handle.isValid()) {
                 long elapsed = System.currentTimeMillis() - sessionStartMs;
                 if (elapsed > METADATA_TIMEOUT_MS) {
-                    failSession(mySessionId, "انتهت مهلة الاتصال بالنظراء — حاول اختيار مصدر تورنت آخر");
+                    failSession(mySessionId, T.tr("انتهت مهلة الاتصال بالنظراء — حاول اختيار مصدر تورنت آخر", "Peer connection timed out — try choosing another torrent source"));
                 }
                 return;
             }
@@ -1014,12 +1015,12 @@ public final class StremioTorrentStreamer {
                     }
                     long elapsed = System.currentTimeMillis() - sessionStartMs;
                     if (elapsed > METADATA_TIMEOUT_MS) {
-                        failSession(mySessionId, "انتهت مهلة جلب بيانات التورنت — لا يوجد مصدرون متاحون حالياً");
+                        failSession(mySessionId, T.tr("انتهت مهلة جلب بيانات التورنت — لا يوجد مصدرون متاحون حالياً", "Torrent metadata timed out — no sources are available right now"));
                         return;
                     }
                     String msg = peers > 0
-                            ? "جاري جلب بيانات التورنت (" + peers + " نظير)..."
-                            : "جاري البحث عن النظراء (DHT / Trackers)...";
+                            ? T.tr("جاري جلب بيانات التورنت (", "Fetching torrent metadata (") + peers + T.tr(" نظير)...", " peers)...")
+                            : T.tr("جاري البحث عن النظراء (DHT / Trackers)...", "Searching for peers (DHT / Trackers)...");
                     updateStats(new StreamStats(
                             true, false, false, activeInfoHash, "", 0L,
                             0, 0, peers, seeds, downRate, upRate, wantedDone, msg, null
@@ -1033,8 +1034,8 @@ public final class StremioTorrentStreamer {
                 String streamUrl = server != null ? server.getStreamUrl() : null;
 
                 if (!readyEmitted.get()) {
-                    String msg = "جاري التخزين المؤقت " + bufferPct + "% · "
-                            + peers + " نظير · " + formatSpeed(downRate);
+                    String msg = T.tr("جاري التخزين المؤقت ", "Buffering ") + bufferPct + "% · "
+                            + peers + T.tr(" نظير · ", " peers · ") + formatSpeed(downRate);
                     updateStats(new StreamStats(
                             true, false, false, activeInfoHash, selectedFileName, selectedFileSize,
                             bufferPct, totalPct, peers, seeds, downRate, upRate, wantedDone, msg, streamUrl
@@ -1044,8 +1045,8 @@ public final class StremioTorrentStreamer {
                 } else {
                     boolean isBlocked = blockedReaderCount.get() > 0;
                     String status = isBlocked
-                            ? "جاري تحميل المقطع... · " + peers + " نظير · " + formatSpeed(downRate)
-                            : "قيد البث · " + peers + " نظير · " + formatSpeed(downRate);
+                            ? T.tr("جاري تحميل المقطع... · ", "Loading segment... · ") + peers + T.tr(" نظير · ", " peers · ") + formatSpeed(downRate)
+                            : T.tr("قيد البث · ", "Streaming · ") + peers + T.tr(" نظير · ", " peers · ") + formatSpeed(downRate);
                     updateStats(new StreamStats(
                             true, true, false, activeInfoHash, selectedFileName, selectedFileSize,
                             isBlocked ? bufferPct : 100,
@@ -1133,7 +1134,7 @@ public final class StremioTorrentStreamer {
                 true, true, false, activeInfoHash, selectedFileName, selectedFileSize,
                 100, prev.totalProgressPercent, prev.peers, prev.seeds,
                 prev.downloadRateBps, prev.uploadRateBps, prev.downloadedBytes,
-                "جاهز للتشغيل", streamUrl
+                T.tr("جاهز للتشغيل", "Ready to play"), streamUrl
         ));
         dispatchStreamReady(mySessionId, streamUrl, selectedFileName, selectedFileSize, sidecarPath);
     }
@@ -2436,7 +2437,7 @@ public final class StremioTorrentStreamer {
 
     @NonNull
     private static String safeErrorDetail(@Nullable Throwable t) {
-        if (t == null) return "خطأ غير معروف";
+        if (t == null) return T.tr("خطأ غير معروف", "Unknown error");
         String msg = t.getMessage();
         return (msg != null && !msg.trim().isEmpty()) ? msg.trim() : t.getClass().getSimpleName();
     }

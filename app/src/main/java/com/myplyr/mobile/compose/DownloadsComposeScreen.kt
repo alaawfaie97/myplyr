@@ -63,6 +63,7 @@ import com.myplyr.mobile.UiPolish
 import org.json.JSONObject
 import java.io.File
 import java.util.Locale
+import com.myplyr.mobile.i18n.T
 
 enum class DownloadTone {
     SUCCESS,
@@ -271,7 +272,7 @@ object DownloadsComposeHost {
             val status = item.optInt("status", DownloadStore.STATUS_PENDING)
             if (status == DownloadStore.STATUS_PAUSED) hasPaused = true
 
-            val title = item.optString("title", "فيديو محمل")
+            val title = item.optString("title", T.tr("فيديو محمل", "Downloaded video"))
             val downloaded = item.optLong("downloadedBytes", 0L)
             val total = item.optLong("totalBytes", 0L)
             val storedPct = item.optInt("pct", -1)

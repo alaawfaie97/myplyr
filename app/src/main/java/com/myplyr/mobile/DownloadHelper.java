@@ -20,6 +20,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.regex.Pattern;
+import com.myplyr.mobile.i18n.T;
 
 public class DownloadHelper {
 
@@ -68,7 +69,7 @@ public class DownloadHelper {
 
     public static void startDownload(Context context, IptvApiClient apiClient, String title, String streamUrl, String iconUrl, String series, String ep, String targetQuality, SubtitleMergeSpec subSpec, @Nullable Map<String, String> httpHeaders, DownloadCallback callback) {
         if (context == null || streamUrl == null || streamUrl.trim().isEmpty()) {
-            if (callback != null) callback.onDownloadError("الرابط غير صالح");
+            if (callback != null) callback.onDownloadError(T.tr("الرابط غير صالح", "Invalid link"));
             return;
         }
 
@@ -113,7 +114,7 @@ public class DownloadHelper {
 
     public static void showQualityPickerAndDownload(Context context, IptvApiClient apiClient, String title, String streamUrl, String iconUrl, String series, String ep, SubtitleMergeSpec subSpec, @Nullable Map<String, String> httpHeaders, DownloadCallback callback) {
         if (context == null || streamUrl == null || streamUrl.trim().isEmpty()) {
-            if (callback != null) callback.onDownloadError("الرابط غير صالح");
+            if (callback != null) callback.onDownloadError(T.tr("الرابط غير صالح", "Invalid link"));
             return;
         }
         String defQ = resolveTargetQuality(context, null);
@@ -428,7 +429,7 @@ public class DownloadHelper {
         } catch (Exception e) {
             Handler finalHandler = mainHandler;
             Runnable r = () -> {
-                String err = e.getMessage() != null ? e.getMessage() : "خطأ أثناء بدء التحميل";
+                String err = e.getMessage() != null ? e.getMessage() : T.tr("خطأ أثناء بدء التحميل", "Error while starting the download");
                 if (showToast) {
                     try {
                         Toast.makeText(context, context.getString(R.string.download_failed) + ": " + err, Toast.LENGTH_LONG).show();

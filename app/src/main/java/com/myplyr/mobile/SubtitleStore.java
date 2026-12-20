@@ -22,6 +22,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * SubtitleStore (ملف جديد) — فهرس ملفات ترجمة خارجية (.srt/.vtt/.ass) من مجلدات محلية،
@@ -259,7 +260,7 @@ public class SubtitleStore {
                     if (numScore < 0) continue; // حلقة/موسم مختلف → يُرفض
 
                     int score = titleScore + numScore;
-                    String reason = numDesc + " • " + titleDesc(titleScore) + " • " + score + " نقطة";
+                    String reason = numDesc + " • " + titleDesc(titleScore) + " • " + score + T.tr(" نقطة", " pt");
                     rows.add(new Row(e, score, reason));
                 } catch (Throwable t) {
                     Log.w(TAG, "candidatesFor/مطابقة: " + t);
@@ -892,46 +893,46 @@ public class SubtitleStore {
 
         if (qEpisode <= 0) {
             if (e.hasEpisode) {
-                desc.append("الملف مخصّص لحلقة محددة والطلب بلا رقم حلقة");
+                desc.append(T.tr("الملف مخصّص لحلقة محددة والطلب بلا رقم حلقة", "The file targets a specific episode but the request has no episode number"));
                 return -1;
             }
-            desc.append("لا أرقام موسم/حلقة في الطرفين");
+            desc.append(T.tr("لا أرقام موسم/حلقة في الطرفين", "No season/episode numbers on either side"));
             return SCORE_NO_NUMBERS;
         }
 
         if (!e.hasEpisode) {
-            desc.append("لا رقم حلقة في اسم ملف الترجمة");
+            desc.append(T.tr("لا رقم حلقة في اسم ملف الترجمة", "No episode number in the subtitle file name"));
             return -1;
         }
         if (e.episode != qEpisode) {
-            desc.append("رقم حلقة مختلف (").append(e.episode).append(" ≠ ").append(qEpisode).append(")");
+            desc.append(T.tr("رقم حلقة مختلف (", "Different episode number (")).append(e.episode).append(" ≠ ").append(qEpisode).append(")");
             return -1;
         }
 
         if (e.hasSeason) {
             if (qSeason > 0 && e.season != qSeason) {
-                desc.append("موسم مختلف (S").append(e.season).append(" ≠ S").append(qSeason).append(")");
+                desc.append(T.tr("موسم مختلف (S", "Different season (S")).append(e.season).append(" ≠ S").append(qSeason).append(")");
                 return -1;
             }
-            desc.append(e.strongNumber ? "S/E مطابق" : "رقم الحلقة مطابق (موسم مؤكد)");
+            desc.append(e.strongNumber ? T.tr("S/E مطابق", "S/E match") : T.tr("رقم الحلقة مطابق (موسم مؤكد)", "Episode number matches (season confirmed)"));
             return e.strongNumber ? SCORE_EP_EXACT : SCORE_EP_WEAK_SEASON;
         }
 
         if (e.hasSoftSeason && qSeason > 0 && e.softSeason == qSeason) {
-            desc.append(e.strongNumber ? "الحلقة مطابقة والموسم مؤكَّد من الاسم" : "رقم مجرد مطابق وموسم مؤكَّد");
+            desc.append(e.strongNumber ? T.tr("الحلقة مطابقة والموسم مؤكَّد من الاسم", "Episode matches and the season is confirmed from the name") : T.tr("رقم مجرد مطابق وموسم مؤكَّد", "Bare number matches and the season is confirmed"));
             return e.strongNumber ? SCORE_EP_EXACT : SCORE_EP_WEAK_SEASON;
         }
 
         if (qSeason > 0) {
             desc.append(e.strongNumber
-                    ? "رقم الحلقة مطابق (الموسم غير مذكور في الملف)"
-                    : "رقم مجرد مطابق (الموسم غير مذكور في الملف)");
+                    ? T.tr("رقم الحلقة مطابق (الموسم غير مذكور في الملف)", "Episode number matches (season not stated in the file)")
+                    : T.tr("رقم مجرد مطابق (الموسم غير مذكور في الملف)", "Bare number matches (season not stated in the file)"));
             return e.strongNumber ? SCORE_EP_NO_SEASON : SCORE_EP_WEAK_NO_SEASON;
         }
 
         desc.append(e.strongNumber
-                ? "رقم الحلقة مطابق (لا موسم في الطلب ولا في الملف)"
-                : "رقم مجرد مطابق (لا موسم)");
+                ? T.tr("رقم الحلقة مطابق (لا موسم في الطلب ولا في الملف)", "Episode number matches (no season in the request or the file)")
+                : T.tr("رقم مجرد مطابق (لا موسم)", "Bare number matches (no season)"));
         return e.strongNumber ? SCORE_EP_ASK_SEASONLESS : SCORE_EP_WEAK;
     }
 
@@ -981,9 +982,9 @@ public class SubtitleStore {
     }
 
     private static String titleDesc(int titleScore) {
-        if (titleScore >= SCORE_TITLE_EXACT) return "الاسم: تطابق تام";
-        if (titleScore >= SCORE_TITLE_CONTAINS) return "الاسم: يحتوي اسم المسلسل";
-        return "الاسم: تشابه كلمات";
+        if (titleScore >= SCORE_TITLE_EXACT) return T.tr("الاسم: تطابق تام", "Title: exact match");
+        if (titleScore >= SCORE_TITLE_CONTAINS) return T.tr("الاسم: يحتوي اسم المسلسل", "Title: contains the series name");
+        return T.tr("الاسم: تشابه كلمات", "Title: word similarity");
     }
 
     // ==================== أدوات ====================

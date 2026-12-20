@@ -63,6 +63,7 @@ import com.google.android.material.button.MaterialButton;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * شاشة المشاهدة المتعددة (Multi-View / Quad-View) — ميزة R1 / M1.
@@ -177,7 +178,7 @@ public class MultiViewActivity extends AppCompatActivity {
             if (urls != null && !urls.isEmpty()) {
                 for (int i = 0; i < urls.size(); i++) {
                     String u = urls.get(i);
-                    String n = (names != null && i < names.size()) ? names.get(i) : ("قناة " + (i + 1));
+                    String n = (names != null && i < names.size()) ? names.get(i) : (T.tr("قناة ", "Channel ") + (i + 1));
                     String id = (ids != null && i < ids.size()) ? ids.get(i) : String.valueOf(i + 1);
                     catalogChannels.add(new IptvModels.Item(id, n, null, null, "live", u, catId, i + 1));
                 }
@@ -190,7 +191,7 @@ public class MultiViewActivity extends AppCompatActivity {
             if (singleUrl != null && !singleUrl.isEmpty()) {
                 IptvModels.Item singleItem = new IptvModels.Item(
                         singleId != null ? singleId : "1",
-                        singleName != null ? singleName : "القناة الحالية",
+                        singleName != null ? singleName : T.tr("القناة الحالية", "Current channel"),
                         null, null, "live", singleUrl, catId, 1);
                 if (catalogChannels.isEmpty()) {
                     catalogChannels.add(singleItem);

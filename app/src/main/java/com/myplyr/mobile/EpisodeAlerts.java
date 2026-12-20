@@ -33,6 +33,7 @@ import java.util.TimeZone;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * تنبيهات الحلقات الجديدة (v7.9).
@@ -63,8 +64,8 @@ public class EpisodeAlerts {
 
     /** معرّف قناة الإشعارات (يفتحها ensureChannel). */
     private static final String CHANNEL_ID = "episode_alerts";
-    private static final String CHANNEL_NAME = "حلقات جديدة";
-    private static final String CHANNEL_DESC = "إشعار عند نزول حلقة جديدة لمسلسلاتك";
+    private static final String CHANNEL_NAME = T.tr("حلقات جديدة", "New episodes");
+    private static final String CHANNEL_DESC = T.tr("إشعار عند نزول حلقة جديدة لمسلسلاتك", "Notify me when a new episode of my series airs");
 
     private static final String TVMAZE_SEARCH = "https://api.tvmaze.com/singlesearch/shows?q=";
     private static final String USER_AGENT = "MyPlyr/7.9 (Android)";
@@ -108,13 +109,13 @@ public class EpisodeAlerts {
             app = null;
         }
         if (app == null) {
-            postDone(cb, 0, 0, "سياق غير صالح");
+            postDone(cb, 0, 0, T.tr("سياق غير صالح", "Invalid context"));
             return;
         }
         final Context appCtx = app;
 
         if (!RUNNING.compareAndSet(false, true)) {
-            postDone(cb, 0, 0, "فحص قيد التنفيذ");
+            postDone(cb, 0, 0, T.tr("فحص قيد التنفيذ", "A check is already running"));
             return;
         }
 
@@ -123,7 +124,7 @@ public class EpisodeAlerts {
             titles = normalizeTitles(seriesTitles);
         } catch (Throwable t) {
             RUNNING.set(false);
-            postDone(cb, 0, 0, "قائمة عناوين غير صالحة");
+            postDone(cb, 0, 0, T.tr("قائمة عناوين غير صالحة", "Invalid list of titles"));
             return;
         }
 
@@ -139,7 +140,7 @@ public class EpisodeAlerts {
                     newCount = r.newCount;
                     error = r.error;
                 } catch (Throwable t) {
-                    error = "خطأ غير متوقع: " + t.getClass().getSimpleName();
+                    error = T.tr("خطأ غير متوقع: ", "Unexpected error: ") + t.getClass().getSimpleName();
                     Log.e(TAG, "checkNow failed", t);
                 } finally {
                     saveLastState(appCtx, newCount);
@@ -154,7 +155,7 @@ public class EpisodeAlerts {
         } catch (Throwable t) {
             RUNNING.set(false);
             Log.e(TAG, "cannot start check thread", t);
-            postDone(cb, 0, 0, "تعذر بدء الفحص");
+            postDone(cb, 0, 0, T.tr("تعذر بدء الفحص", "Could not start the check"));
         }
     }
 
@@ -252,7 +253,7 @@ public class EpisodeAlerts {
         try {
             sp = appCtx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         } catch (Throwable t) {
-            r.error = "تعذر فتح التخزين";
+            r.error = T.tr("تعذر فتح التخزين", "Could not open storage");
             Log.e(TAG, "prefs open failed", t);
             return r;
         }
@@ -344,7 +345,7 @@ public class EpisodeAlerts {
             postNotifications(appCtx, fresh);
         }
         if (okResponses == 0 && failures > 0) {
-            r.error = "تعذر الوصول إلى TVmaze";
+            r.error = T.tr("تعذر الوصول إلى TVmaze", "Could not reach TVmaze");
         }
         Log.i(TAG, "check done: checked=" + r.checked + " new=" + r.newCount
                 + " failures=" + failures + " error=" + r.error);
@@ -556,7 +557,7 @@ public class EpisodeAlerts {
 
     private static Notification buildNotification(Context appCtx, NewEpisode e, boolean grouped) {
         NotificationCompat.Builder b = new NotificationCompat.Builder(appCtx, CHANNEL_ID)
-                .setContentTitle("حلقة جديدة: " + e.title)
+                .setContentTitle(T.tr("حلقة جديدة: ", "New episode: ") + e.title)
                 .setContentText(formatEpisode(e))
                 .setSmallIcon(android.R.drawable.ic_dialog_info) // مورد نظام آمن (لا نلمس res/)
                 .setAutoCancel(true)
@@ -576,11 +577,11 @@ public class EpisodeAlerts {
             style.addLine(e.title + " — " + formatEpisode(e));
         }
         if (fresh.size() > limit) {
-            style.addLine("+" + (fresh.size() - limit) + " حلقات أخرى");
+            style.addLine("+" + (fresh.size() - limit) + T.tr(" حلقات أخرى", " more episodes"));
         }
         return new NotificationCompat.Builder(appCtx, CHANNEL_ID)
-                .setContentTitle("حلقات جديدة: " + fresh.size())
-                .setContentText("مسلسلاتك فيها حلقات نزلت حديثاً")
+                .setContentTitle(T.tr("حلقات جديدة: ", "New episodes: ") + fresh.size())
+                .setContentText(T.tr("مسلسلاتك فيها حلقات نزلت حديثاً", "Your series have newly aired episodes"))
                 .setStyle(style)
                 .setSmallIcon(android.R.drawable.ic_dialog_info)
                 .setAutoCancel(true)

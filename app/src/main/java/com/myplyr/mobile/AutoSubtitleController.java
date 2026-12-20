@@ -35,6 +35,7 @@ import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.regex.Pattern;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * v7.19.0 — مُتحكِّم الترجمة التلقائية (OpenSubtitles REST API v1).
@@ -440,7 +441,7 @@ public final class AutoSubtitleController {
     @NonNull
     public static String formatItemLabel(@NonNull SubtitleItem item) {
         String langTag = "ar".equalsIgnoreCase(item.language)
-                ? "[عربي]"
+                ? T.tr("[عربي]", "[Arabic]")
                 : ("[" + (item.language.isEmpty() ? "SUB" : item.language.toUpperCase(Locale.US)) + "]");
 
         StringBuilder badges = new StringBuilder();
@@ -523,11 +524,11 @@ public final class AutoSubtitleController {
         final android.os.Handler main = new android.os.Handler(android.os.Looper.getMainLooper());
 
         if (key.isEmpty()) {
-            main.post(() -> cb.onError("أدخل مفتاح OpenSubtitles API أولاً"));
+            main.post(() -> cb.onError(T.tr("أدخل مفتاح OpenSubtitles API أولاً", "Enter the OpenSubtitles API key first")));
             return;
         }
         if (user.isEmpty() || pass.isEmpty()) {
-            main.post(() -> cb.onError("أدخل اسم المستخدم وكلمة المرور"));
+            main.post(() -> cb.onError(T.tr("أدخل اسم المستخدم وكلمة المرور", "Enter the username and password")));
             return;
         }
 
@@ -555,19 +556,19 @@ public final class AutoSubtitleController {
                 int code = conn.getResponseCode();
                 String body = readStreamSafe(code >= 200 && code < 300 ? conn.getInputStream() : conn.getErrorStream());
                 if (code == 401) {
-                    main.post(() -> cb.onError("اسم المستخدم أو كلمة المرور غير صحيحة"));
+                    main.post(() -> cb.onError(T.tr("اسم المستخدم أو كلمة المرور غير صحيحة", "Incorrect username or password")));
                     return;
                 }
                 if (code < 200 || code >= 300) {
                     String errMsg = extractApiErrorMessage(body);
-                    main.post(() -> cb.onError(errMsg.isEmpty() ? ("فشل تسجيل الدخول (" + code + ")") : errMsg));
+                    main.post(() -> cb.onError(errMsg.isEmpty() ? (T.tr("فشل تسجيل الدخول (", "Login failed (") + code + ")") : errMsg));
                     return;
                 }
 
                 JSONObject json = new JSONObject(body);
                 String token = json.optString("token", "").trim();
                 if (token.isEmpty()) {
-                    main.post(() -> cb.onError("لم يُرجع الخادم رمز المصادقة"));
+                    main.post(() -> cb.onError(T.tr("لم يُرجع الخادم رمز المصادقة", "The server did not return an auth token")));
                     return;
                 }
                 String baseUrl = normalizeBaseUrl(json.optString("base_url", ""));
@@ -578,7 +579,7 @@ public final class AutoSubtitleController {
                 LoginResult result = new LoginResult(token, baseUrl, allowed, vip);
                 main.post(() -> cb.onSuccess(result));
             } catch (Exception e) {
-                main.post(() -> cb.onError("تعذر الاتصال بـ OpenSubtitles: " + e.getMessage()));
+                main.post(() -> cb.onError(T.tr("تعذر الاتصال بـ OpenSubtitles: ", "Could not connect to OpenSubtitles: ") + e.getMessage()));
             } finally {
                 if (conn != null) conn.disconnect();
             }

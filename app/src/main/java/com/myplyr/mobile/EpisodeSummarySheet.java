@@ -23,6 +23,7 @@ import androidx.core.content.ContextCompat;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * يعرض ملخص الحلقة (عربي + إنجليزي اختياري) مع نسخ ومشاركة.
@@ -109,7 +110,7 @@ public class EpisodeSummarySheet extends BottomSheetDialogFragment {
         String raw = a != null ? a.getString(ARG_RAW) : title;
 
         if (season > 0 && episode > 0) {
-            tvEpisode.setText(String.format(java.util.Locale.US, "%s — الموسم %d • الحلقة %d",
+            tvEpisode.setText(String.format(java.util.Locale.US, T.tr("%s — الموسم %d • الحلقة %d", "%s — Season %d • Episode %d"),
                     title, season, episode));
             tvEpisode.setVisibility(View.VISIBLE);
         }

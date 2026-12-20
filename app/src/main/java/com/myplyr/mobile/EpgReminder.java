@@ -27,6 +27,7 @@ import java.util.List;
 import java.util.Locale;
 import androidx.annotation.OptIn;
 import androidx.media3.common.util.UnstableApi;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * تذكيرات دليل البرامج (EPG) — ملف جديد بالكامل (v7.9).
@@ -65,8 +66,8 @@ public class EpgReminder {
     private static final String KEY_ITEMS = "items";
 
     private static final String CHANNEL_ID = "epg_reminders";
-    private static final String CHANNEL_NAME = "تذكيرات دليل البرامج";
-    private static final String CHANNEL_DESC = "تنبيه قبل بداية البرنامج بخمس دقائق";
+    private static final String CHANNEL_NAME = T.tr("تذكيرات دليل البرامج", "EPG reminders");
+    private static final String CHANNEL_DESC = T.tr("تنبيه قبل بداية البرنامج بخمس دقائق", "Alert 5 minutes before a program starts");
 
     private static final int NOTIF_ID_BASE = 5100;
     private static final String GROUP_KEY = "com.myplyr.mobile.EPG_REMINDERS";
@@ -123,7 +124,7 @@ public class EpgReminder {
             r.key = keyOf(channelId, startMs);
             r.channelId = safe(channelId);
             r.channelName = safe(channelName);
-            r.title = safe(title).isEmpty() ? "برنامج" : safe(title);
+            r.title = safe(title).isEmpty() ? T.tr("برنامج", "Program") : safe(title);
             r.streamUrl = safe(streamUrl);
             r.startMs = startMs;
             r.endMs = endMs > startMs ? endMs : (startMs + 60L * 60L * 1000L);
@@ -416,12 +417,12 @@ public class EpgReminder {
             NotificationManager nm = (NotificationManager) app.getSystemService(Context.NOTIFICATION_SERVICE);
             if (nm == null) return;
 
-            String head = title.isEmpty() ? "برنامج" : title;
-            String body = (channelName.isEmpty() ? "قناة" : channelName) + " • يبدأ " + fmtTime(startMs);
+            String head = title.isEmpty() ? T.tr("برنامج", "Program") : title;
+            String body = (channelName.isEmpty() ? T.tr("قناة", "Channel") : channelName) + T.tr(" • يبدأ ", " • starts ") + fmtTime(startMs);
 
             int id = NOTIF_ID_BASE + (((key == null ? "" : key).hashCode() & 0x7fffffff) % 400);
             Notification n = new NotificationCompat.Builder(app, CHANNEL_ID)
-                    .setContentTitle("بعد 5 دقائق: " + head)
+                    .setContentTitle(T.tr("بعد 5 دقائق: ", "In 5 minutes: ") + head)
                     .setContentText(body)
                     .setSmallIcon(android.R.drawable.ic_dialog_info)
                     .setAutoCancel(true)

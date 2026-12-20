@@ -14,6 +14,7 @@ import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * يجلب ملخص الحلقة:
@@ -113,10 +114,10 @@ public class EpisodeSummaryClient {
                 if (english != null && !english.isEmpty()) {
                     String f = english;
                     String n = note;
-                    main(() -> cb.onResult(null, f, n + " (بدون ترجمة)"));
+                    main(() -> cb.onResult(null, f, n + T.tr(" (بدون ترجمة)", " (no translation)")));
                     return;
                 }
-                main(() -> cb.onError("ما لقيت ملخص لهالحلقة، وأضف مفتاح DeepSeek بالإعدادات للملخص بالذكاء الاصطناعي"));
+                main(() -> cb.onError(T.tr("ما لقيت ملخص لهالحلقة، وأضف مفتاح DeepSeek بالإعدادات للملخص بالذكاء الاصطناعي", "No summary found for this episode — add a DeepSeek key in Settings for AI summaries")));
                 return;
             }
 
@@ -133,7 +134,7 @@ public class EpisodeSummaryClient {
                     // بدل ما نسأل الـ AI يخترع ملخصاً من معرفته
                     if (arabic == null || arabic.trim().isEmpty()) {
                         String f = english;
-                        String n2 = "TVmaze (تعذّرت الترجمة)";
+                        String n2 = T.tr("TVmaze (تعذّرت الترجمة)", "TVmaze (translation failed)");
                         main(() -> cb.onResult(null, f, n2));
                         return;
                     }
@@ -141,7 +142,7 @@ public class EpisodeSummaryClient {
                     arabic = generate(apiKey, title, season, episode, rawName);
                 }
                 if (arabic == null || arabic.trim().isEmpty()) {
-                    main(() -> cb.onError("ما لقيت ملخص لهالحلقة — جرّب مرة ثانية"));
+                    main(() -> cb.onError(T.tr("ما لقيت ملخص لهالحلقة — جرّب مرة ثانية", "No summary found for this episode — try again")));
                     return;
                 }
                 final String arabicFinal = arabic;
@@ -152,9 +153,9 @@ public class EpisodeSummaryClient {
                 String msg = e.getMessage();
                 if (english != null && !english.isEmpty()) {
                     String f = english;
-                    main(() -> cb.onResult(null, f, "TVmaze (فشلت الترجمة)"));
+                    main(() -> cb.onResult(null, f, T.tr("TVmaze (فشلت الترجمة)", "TVmaze (translation failed)")));
                 } else {
-                    main(() -> cb.onError("فشل الاتصال: " + msg));
+                    main(() -> cb.onError(T.tr("فشل الاتصال: ", "Connection failed: ") + msg));
                 }
             }
         }).start();

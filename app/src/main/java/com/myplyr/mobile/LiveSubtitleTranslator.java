@@ -41,6 +41,7 @@ import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * مترجم فوري للترجمات المدمجة (Embedded Subtitles) عبر DeepSeek بوضع السرعة الفائقة (بدون تفكير مطوّل).
@@ -849,7 +850,7 @@ public final class LiveSubtitleTranslator {
 
         final String apiKey = readDeepSeekKey();
         if (apiKey.isEmpty()) {
-            notifyWaitersError(key, entry, "أضف مفتاح DeepSeek API في الإعدادات أولاً", true);
+            notifyWaitersError(key, entry, T.tr("أضف مفتاح DeepSeek API في الإعدادات أولاً", "Add your DeepSeek API key in Settings first"), true);
             return;
         }
 
@@ -881,13 +882,13 @@ public final class LiveSubtitleTranslator {
                 boolean fatal = (hse.statusCode == 401 || hse.statusCode == 402);
                 String msg;
                 if (hse.statusCode == 401) {
-                    msg = "مفتاح DeepSeek غير صحيح (401)";
+                    msg = T.tr("مفتاح DeepSeek غير صحيح (401)", "DeepSeek API key is incorrect (401)");
                 } else if (hse.statusCode == 402) {
-                    msg = "رصيد DeepSeek منتهٍ (402)";
+                    msg = T.tr("رصيد DeepSeek منتهٍ (402)", "DeepSeek balance is exhausted (402)");
                 } else if (hse.statusCode == 429) {
-                    msg = "ضغط مؤقت على DeepSeek (429)";
+                    msg = T.tr("ضغط مؤقت على DeepSeek (429)", "Temporary load on DeepSeek (429)");
                 } else {
-                    msg = "تعذرت الترجمة الفورية (" + hse.statusCode + ")";
+                    msg = T.tr("تعذرت الترجمة الفورية (", "Live translation failed (") + hse.statusCode + ")";
                 }
                 notifyWaitersError(key, entry, msg, fatal);
             } catch (Exception e) {
@@ -895,7 +896,7 @@ public final class LiveSubtitleTranslator {
                     return;
                 }
                 Log.w(TAG, "translate failed: " + e.getMessage());
-                notifyWaitersError(key, entry, "تعذر الاتصال بـ DeepSeek", false);
+                notifyWaitersError(key, entry, T.tr("تعذر الاتصال بـ DeepSeek", "Could not reach DeepSeek"), false);
             }
         });
     }

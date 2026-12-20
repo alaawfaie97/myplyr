@@ -28,6 +28,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.atomic.AtomicBoolean;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * v7.12.13: حوار «حضّر القوائم» — يعرض حالة كل قسم (عدد العناصر + وقت آخر
@@ -57,13 +58,13 @@ public final class IptvPrepDialog {
     }
 
     private static String ageText(long builtAt) {
-        if (builtAt <= 0) return "غير محضّرة";
+        if (builtAt <= 0) return T.tr("غير محضّرة", "Not prepared");
         long mins = Math.max(0L, (System.currentTimeMillis() - builtAt) / 60000L);
-        if (mins < 1) return "قبل ثوانٍ";
-        if (mins < 60) return "قبل " + mins + " دقيقة";
+        if (mins < 1) return T.tr("قبل ثوانٍ", "Moments ago");
+        if (mins < 60) return T.tr("قبل ", "") + mins + T.tr(" دقيقة", " min ago");
         long hours = mins / 60;
-        if (hours < 24) return "قبل " + hours + " ساعة";
-        return "قبل " + (hours / 24) + " يوم";
+        if (hours < 24) return T.tr("قبل ", "") + hours + T.tr(" ساعة", " hr ago");
+        return T.tr("قبل ", "") + (hours / 24) + T.tr(" يوم", " days ago");
     }
 
     private static GradientDrawable roundedCardBg(int fillColor, int strokeColor, int radiusPx, int strokePx) {
@@ -117,8 +118,10 @@ public final class IptvPrepDialog {
         explain.setLetterSpacing(0f);
         explain.setTextColor(textSecondary);
         explain.setLineSpacing(dp(context, 3), 1f);
-        explain.setText("تُنزَّل قوائم الاشتراك مرة واحدة وتُخزَّن في الجهاز، فيصير البحث والقوائم فوريين بلا انتظار شبكة.\n"
-                + "المزوّد يرسل الكتالوج كاملاً (96MB للمسلسلات) في كل طلب، فالتنزيل لمرة واحدة أسرع بكثير من التحديث المستمر.");
+        explain.setText(T.tr("تُنزَّل قوائم الاشتراك مرة واحدة وتُخزَّن في الجهاز، فيصير البحث والقوائم فوريين بلا انتظار شبكة.\n"
+                + "المزوّد يرسل الكتالوج كاملاً (96MB للمسلسلات) في كل طلب، فالتنزيل لمرة واحدة أسرع بكثير من التحديث المستمر.",
+                "Subscription lists are downloaded once and stored on the device, so search and lists become instant with no network wait.\n"
+                + "The provider sends the whole catalog (96MB for series) on every request, so a one-time download is far faster than constant refreshing."));
         explainCard.addView(explain);
         root.addView(explainCard);
 
@@ -176,7 +179,7 @@ public final class IptvPrepDialog {
         note.setLetterSpacing(0f);
         note.setPadding(dp(context, 2), dp(context, 10), dp(context, 2), 0);
         note.setTextColor(textSecondary);
-        note.setText("بعد التحضير: افتح تبويب «مسلسلات» أو ابحث بأي اسم — النتيجة تطلع من الجهاز فوراً. زر «حمّل المزيد» يكمل من الفهرس نفسه.");
+        note.setText(T.tr("بعد التحضير: افتح تبويب «مسلسلات» أو ابحث بأي اسم — النتيجة تطلع من الجهاز فوراً. زر «حمّل المزيد» يكمل من الفهرس نفسه.", "After preparing: open the «Series» tab or search any name — results come straight from the device. The «Load more» button continues from the same index."));
         root.addView(note);
 
         final ScrollView scroll = new ScrollView(context);
@@ -185,9 +188,9 @@ public final class IptvPrepDialog {
         final MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(context)
                 .setTitle(context.getString(R.string.iptv_prep_dialog_title))
                 .setView(scroll)
-                .setPositiveButton("حضّر الآن", null)
-                .setNeutralButton("مسح الفهرس", null)
-                .setNegativeButton("إغلاق", (d, w) -> d.dismiss());
+                .setPositiveButton(T.tr("حضّر الآن", "Prepare now"), null)
+                .setNeutralButton(T.tr("مسح الفهرس", "Clear index"), null)
+                .setNegativeButton(T.tr("إغلاق", "Close"), (d, w) -> d.dismiss());
 
         final AlertDialog dialog = builder.create();
         dialog.show();
@@ -248,9 +251,9 @@ public final class IptvPrepDialog {
 
                 TextView subTv = new TextView(context);
                 if (s.count > 0) {
-                    subTv.setText(countText(s.count) + " عنصر · " + ageText(s.builtAt));
+                    subTv.setText(countText(s.count) + T.tr(" عنصر · ", " items · ") + ageText(s.builtAt));
                 } else {
-                    subTv.setText("غير محضّرة");
+                    subTv.setText(T.tr("غير محضّرة", "Not prepared"));
                 }
                 subTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
                 subTv.setLetterSpacing(0f);
@@ -265,15 +268,15 @@ public final class IptvPrepDialog {
                 badge.setLetterSpacing(0f);
                 badge.setPadding(dp(context, 10), dp(context, 4), dp(context, 10), dp(context, 4));
                 if (s.count > 0 && !s.partial) {
-                    badge.setText("جاهز");
+                    badge.setText(T.tr("جاهز", "Ready"));
                     badge.setTextColor(okText);
                     badge.setBackground(roundedCardBg(okBg, ColorUtils.setAlphaComponent(okText, 70), dp(context, 12), dp(context, 1)));
                 } else if (s.count > 0) {
-                    badge.setText("ناقص");
+                    badge.setText(T.tr("ناقص", "Partial"));
                     badge.setTextColor(warnText);
                     badge.setBackground(roundedCardBg(warnBg, ColorUtils.setAlphaComponent(warnText, 70), dp(context, 12), dp(context, 1)));
                 } else {
-                    badge.setText("فارغ");
+                    badge.setText(T.tr("فارغ", "Empty"));
                     badge.setTextColor(textSecondary);
                     badge.setBackground(roundedCardBg(surfaceCard, outlineColor, dp(context, 12), dp(context, 1)));
                 }
@@ -281,9 +284,9 @@ public final class IptvPrepDialog {
                 cardsContainer.addView(row, rLp);
             }
             int tot = IptvCatalogPrep.totalItems(context, subId);
-            totalSummary.setText("المجموع الكلي: " + countText(tot) + " عنصر");
+            totalSummary.setText(T.tr("المجموع الكلي: ", "Grand total: ") + countText(tot) + T.tr(" عنصر", " items"));
             if (runBtn != null) {
-                runBtn.setText(tot > 0 ? "تحديث/إعادة التحضير كاملاً" : "حضّر الآن");
+                runBtn.setText(tot > 0 ? T.tr("تحديث/إعادة التحضير كاملاً", "Refresh / re-prepare everything") : T.tr("حضّر الآن", "Prepare now"));
             }
         };
 
@@ -292,7 +295,7 @@ public final class IptvPrepDialog {
                 IptvCatalogPrep.clearAll(context, subId);
                 status.setVisibility(View.GONE);
                 refreshStatus.run();
-                note.setText("تم مسح الفهارس المحلية بنجاح. اضغط «حضّر الآن» لتنزيل الكتالوج كاملاً.");
+                note.setText(T.tr("تم مسح الفهارس المحلية بنجاح. اضغط «حضّر الآن» لتنزيل الكتالوج كاملاً.", "Local indexes cleared successfully. Tap «Prepare now» to download the full catalog."));
             });
         }
         refreshStatus.run();
@@ -308,7 +311,7 @@ public final class IptvPrepDialog {
                 return;
             }
             long secs = Math.max(0L, System.currentTimeMillis() / 1000L - startSec[0]);
-            running.setText("جاري تحضير " + labelOf(context, lastSection[0]) + "… (" + secs + " ثانية)");
+            running.setText(T.tr("جاري تحضير ", "Preparing ") + labelOf(context, lastSection[0]) + "… (" + secs + T.tr(" ثانية)", "s)"));
             ticker.postDelayed(tick[0], 1000L);
         };
         dialog.setOnDismissListener(d -> {
@@ -340,22 +343,22 @@ public final class IptvPrepDialog {
                     if (!isUiActive()) return;
                     startSec[0] = System.currentTimeMillis() / 1000L;
                     lastSection[0] = section;
-                    running.setText("جاري تحضير " + labelOf(context, section) + "… (" + (index + 1) + "/" + totalSections + ")");
+                    running.setText(T.tr("جاري تحضير ", "Preparing ") + labelOf(context, section) + "… (" + (index + 1) + "/" + totalSections + ")");
                 }
 
                 @Override
                 public void onProgress(String section, int loaded, int pages) {
                     if (!isUiActive()) return;
                     lastSection[0] = section;
-                    running.setText("جاري تحضير " + labelOf(context, section) + "… " + countText(loaded) + " عنصر");
+                    running.setText(T.tr("جاري تحضير ", "Preparing ") + labelOf(context, section) + "… " + countText(loaded) + T.tr(" عنصر", " items"));
                 }
 
                 @Override
                 public void onSectionDone(String section, int count, String error) {
                     if (error == null && count > 0) {
-                        doneLines.add("✓ " + labelOf(context, section) + ": " + countText(count) + " عنصر");
+                        doneLines.add("✓ " + labelOf(context, section) + ": " + countText(count) + T.tr(" عنصر", " items"));
                     } else {
-                        doneLines.add("• " + labelOf(context, section) + ": " + (error == null ? "لا عناصر" : error));
+                        doneLines.add("• " + labelOf(context, section) + ": " + (error == null ? T.tr("لا عناصر", "No items") : error));
                     }
                 }
 
@@ -369,14 +372,14 @@ public final class IptvPrepDialog {
                     StringBuilder sb = new StringBuilder();
                     for (String l : doneLines) sb.append(l).append("\n");
                     sb.append("\n").append(failedSections > 0
-                            ? "انتهى مع " + failedSections + " قسم غير مكتمل — المجموع " + countText(totalItems)
-                            : "اكتمل التحضير · المجموع " + countText(totalItems) + " عنصر");
-                    sb.append("\nآخر تحضير: ").append(new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US)
+                            ? T.tr("انتهى مع ", "Finished with ") + failedSections + T.tr(" قسم غير مكتمل — المجموع ", " incomplete section(s) — total ") + countText(totalItems)
+                            : T.tr("اكتمل التحضير · المجموع ", "Preparation complete · total ") + countText(totalItems) + T.tr(" عنصر", " items"));
+                    sb.append(T.tr("\nآخر تحضير: ", "\nLast prepared: ")).append(new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US)
                             .format(new Date()));
                     status.setText(sb.toString().trim());
                     status.setTextColor(failedSections > 0 ? warnText : okText);
                     status.setVisibility(View.VISIBLE);
-                    note.setText("جرّب الآن: ابحث بأي اسم مسلسل أو افتح تبويب مسلسلات.");
+                    note.setText(T.tr("جرّب الآن: ابحث بأي اسم مسلسل أو افتح تبويب مسلسلات.", "Try it now: search any series name or open the series tab."));
                     refreshStatus.run();
                 }
             });

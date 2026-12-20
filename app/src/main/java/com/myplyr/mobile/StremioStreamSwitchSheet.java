@@ -46,6 +46,7 @@ import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * In-player Stremio Stream Switcher sheet for {@link PlayerActivity} (v7.21.0).
@@ -201,15 +202,15 @@ public final class StremioStreamSwitchSheet {
 
     @NonNull
     public static String formatSourceTypeBadge(@NonNull StremioModels.StreamItem stream) {
-        if (stream.isExternalOnly()) return "خارجي";
+        if (stream.isExternalOnly()) return T.tr("خارجي", "External");
         if (stream.isDirectPlayable()) {
             return stream.isDebridOrDirect() && stream.extractQualityBadge().contains("Cached")
                     ? "⚡ Debrid"
-                    : "⚡ مباشر";
+                    : T.tr("⚡ مباشر", "⚡ Direct");
         }
         if (stream.isYoutube()) return "YouTube";
         if (stream.isTorrent()) return "🧲 P2P";
-        return "بث";
+        return T.tr("بث", "Stream");
     }
 
     // =========================================================================

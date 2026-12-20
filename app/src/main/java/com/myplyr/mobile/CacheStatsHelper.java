@@ -7,6 +7,7 @@ import org.json.JSONObject;
 import java.io.File;
 import java.util.List;
 import java.util.Locale;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * Pure helper for calculating app viewing statistics and disk cache footprint,
@@ -206,17 +207,17 @@ public final class CacheStatsHelper {
     }
 
     public static String formatWatchTime(long totalMs) {
-        if (totalMs <= 0L) return "0 د";
+        if (totalMs <= 0L) return T.tr("0 د", "0m");
         long totalMin = totalMs / 60_000L;
-        if (totalMin <= 0L) return "أقل من دقيقة";
+        if (totalMin <= 0L) return T.tr("أقل من دقيقة", "Less than a minute");
         long hours = totalMin / 60L;
         long mins = totalMin % 60L;
         if (hours == 0L) {
-            return mins + " د";
+            return mins + T.tr(" د", "m");
         }
         if (mins == 0L) {
-            return hours + " س";
+            return hours + T.tr(" س", "h");
         }
-        return hours + " س " + mins + " د";
+        return hours + T.tr(" س ", "h ") + mins + T.tr(" د", "m");
     }
 }

@@ -22,6 +22,7 @@ import java.io.File;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * شاشة التشخيص الذاتي (v7.9) — مستضافة الآن عبر Jetpack Compose + Material 3.
@@ -128,27 +129,27 @@ public class DiagnosticsActivity extends AppCompatActivity {
             isChecking = false;
             progressText = null;
             refreshUi();
-            toast("تعذّر بدء الفحص");
+            toast(T.tr("تعذّر بدء الفحص", "Couldn't start the check"));
         }
     }
 
     private void copyReport() {
         try {
             if (lastRows == null) {
-                toast("انتظر انتهاء الفحص ثم أعد النسخ");
+                toast(T.tr("انتظر انتهاء الفحص ثم أعد النسخ", "Wait for the check to finish, then copy again"));
                 return;
             }
             String text = HealthCheck.asText(lastRows);
             ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
             if (cm == null) {
-                toast("تعذّر الوصول إلى الحافظة");
+                toast(T.tr("تعذّر الوصول إلى الحافظة", "Couldn't access the clipboard"));
                 return;
             }
             cm.setPrimaryClip(ClipData.newPlainText("MyPlyr Diagnostics", text));
-            toast("تم نسخ التقرير");
+            toast(T.tr("تم نسخ التقرير", "Report copied"));
         } catch (Throwable t) {
             Log.e(TAG, "نسخ التقرير فشل", t);
-            toast("تعذّر نسخ التقرير");
+            toast(T.tr("تعذّر نسخ التقرير", "Couldn't copy the report"));
         }
     }
 
@@ -174,7 +175,7 @@ public class DiagnosticsActivity extends AppCompatActivity {
             });
         } catch (Throwable t) {
             Log.e(TAG, "جدولة إرسال التقرير فشلت", t);
-            toast("تعذّر فتح تطبيق المشاركة");
+            toast(T.tr("تعذّر فتح تطبيق المشاركة", "Couldn't open the share app"));
         }
     }
 
@@ -183,13 +184,13 @@ public class DiagnosticsActivity extends AppCompatActivity {
             IO.execute(() -> {
                 CrashReporter.clearLog(this);
                 runOnUiThread(() -> {
-                    toast("تم مسح سجل الأعطال ✓");
+                    toast(T.tr("تم مسح سجل الأعطال ✓", "Crash log cleared ✓"));
                     startCheck();
                 });
             });
         } catch (Throwable t) {
             Log.e(TAG, "مسح سجل الأعطال فشل", t);
-            toast("تعذّر مسح سجل الأعطال");
+            toast(T.tr("تعذّر مسح سجل الأعطال", "Couldn't clear the crash log"));
         }
     }
 
@@ -200,11 +201,11 @@ public class DiagnosticsActivity extends AppCompatActivity {
                     Uri uri = FileProvider.getUriForFile(this, getPackageName() + ".fileprovider", crashLog);
                     Intent intent = new Intent(Intent.ACTION_SEND);
                     intent.setType("text/plain");
-                    intent.putExtra(Intent.EXTRA_SUBJECT, "MyPlyr — تقرير الأعطال");
+                    intent.putExtra(Intent.EXTRA_SUBJECT, T.tr("MyPlyr — تقرير الأعطال", "MyPlyr — crash report"));
                     intent.putExtra(Intent.EXTRA_STREAM, uri);
                     intent.putExtra(Intent.EXTRA_TEXT, HealthCheck.asText(lastRows));
                     intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                    startActivity(Intent.createChooser(intent, "أرسل تقرير الأعطال"));
+                    startActivity(Intent.createChooser(intent, T.tr("أرسل تقرير الأعطال", "Send crash report")));
                     return;
                 } catch (Throwable t) {
                     Log.w(TAG, "مشاركة ملف الأعطال فشلت — سيُرسل النص فقط", t);
@@ -213,14 +214,14 @@ public class DiagnosticsActivity extends AppCompatActivity {
 
             Intent textIntent = new Intent(Intent.ACTION_SEND);
             textIntent.setType("text/plain");
-            textIntent.putExtra(Intent.EXTRA_SUBJECT, "MyPlyr — تقرير التشخيص");
+            textIntent.putExtra(Intent.EXTRA_SUBJECT, T.tr("MyPlyr — تقرير التشخيص", "MyPlyr — diagnostics report"));
             textIntent.putExtra(Intent.EXTRA_TEXT,
                     HealthCheck.asText(lastRows)
-                            + (crashLog == null ? "\n(لا يوجد ملف أعطال محفوظ)" : ""));
-            startActivity(Intent.createChooser(textIntent, "أرسل تقرير الأعطال"));
+                            + (crashLog == null ? T.tr("\n(لا يوجد ملف أعطال محفوظ)", "\n(no saved crash log)") : ""));
+            startActivity(Intent.createChooser(textIntent, T.tr("أرسل تقرير الأعطال", "Send crash report")));
         } catch (Throwable t) {
             Log.e(TAG, "إرسال التقرير فشل", t);
-            toast("تعذّر فتح تطبيق المشاركة");
+            toast(T.tr("تعذّر فتح تطبيق المشاركة", "Couldn't open the share app"));
         }
     }
 

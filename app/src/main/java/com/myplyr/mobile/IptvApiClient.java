@@ -33,6 +33,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * ⚠️ ملاحظة صيانة (2026-11-06): أُعيد بناء أجزاء من هذا الملف من البايتكود المترجَم بعد
@@ -611,7 +612,7 @@ public class IptvApiClient {
 
             if (done.compareAndSet(false, true)) {
                 final String finalErrorMsg = (candidates.size() > 1)
-                        ? "كل السيرفرات محجوبة أو غير متاحة على هذه الشبكة (حُرّك كل المضيفات خلال ثوانٍ). الحل: بدّل لشبكة الجوال أو فعّل VPN مجاني (WARP) — وستكمل التحميل تلقائياً بعد تفعيله."
+                        ? com.myplyr.mobile.i18n.T.tr("كل السيرفرات محجوبة أو غير متاحة على هذه الشبكة (حُرّك كل المضيفات خلال ثوانٍ). الحل: بدّل لشبكة الجوال أو فعّل VPN مجاني (WARP) — وستكمل التحميل تلقائياً بعد تفعيله.", "All servers are blocked or unreachable on this network (every host was tried within seconds). Fix: switch to mobile data or turn on a free VPN (WARP) — the download resumes automatically once it's on.")
                         : defaultErrorMessage;
                 mainHandler.post(() -> callback.onError(finalErrorMsg));
             }
@@ -735,9 +736,9 @@ public class IptvApiClient {
             if (finalAuthError != null) {
                 mainHandler.post(() -> callback.onError(finalAuthError));
             } else if (candidates.size() > 1) {
-                mainHandler.post(() -> callback.onError("كل السيرفرات محجوبة على هذه الشبكة. الحل: بدّل لشبكة الجوال أو فعّل VPN مجاني (WARP - تطبيق 1.1.1.1)"));
+                mainHandler.post(() -> callback.onError(T.tr("كل السيرفرات محجوبة على هذه الشبكة. الحل: بدّل لشبكة الجوال أو فعّل VPN مجاني (WARP - تطبيق 1.1.1.1)", "All servers are blocked on this network. Fix: switch to mobile data or turn on a free VPN (WARP - the 1.1.1.1 app)")));
             } else {
-                String msg = "تعذر الاتصال بالسيرفر: " + (finalException != null && finalException.getMessage() != null ? finalException.getMessage() : "خطأ غير معروف");
+                String msg = T.tr("تعذر الاتصال بالسيرفر: ", "Couldn't connect to the server: ") + (finalException != null && finalException.getMessage() != null ? finalException.getMessage() : T.tr("خطأ غير معروف", "Unknown error"));
                 mainHandler.post(() -> callback.onError(msg));
             }
         });
@@ -781,7 +782,7 @@ public class IptvApiClient {
                 },
                 (workingServer, jsonStr) -> {
                     List<IptvModels.Category> list = new ArrayList<>();
-                    list.add(new IptvModels.Category("all", "الكل"));
+                    list.add(new IptvModels.Category("all", T.tr("الكل", "All")));
 
                     JSONArray arr = new JSONArray(jsonStr);
                     for (int i = 0; i < arr.length(); i++) {
@@ -797,7 +798,7 @@ public class IptvApiClient {
                 },
                 serverListener,
                 callback,
-                "تعذر تحميل الأقسام"
+                T.tr("تعذر تحميل الأقسام", "Couldn't load the categories")
         );
     }
 
@@ -864,7 +865,7 @@ public class IptvApiClient {
                         urlStr, workingServer, timeoutMs, section, categoryId, limit, start, full, username, password),
                 serverListener,
                 callback,
-                "تعذر تحميل المحتوى",
+                T.tr("تعذر تحميل المحتوى", "Couldn't load the content"),
                 // v7.12.6: كان limit/start يُسقطان هنا فيُنادي المُحمّل بـ(0,0)،
                 // وشرط `if (lim > 0)` لا يتحقق فلا يُضاف &limit/&start للرابط إطلاقاً
                 // ⇒ الترقيم معطّل: «حمّل المزيد» يُلحق نفس أول صفحة مكرّرة، وأي عنصر
@@ -909,7 +910,7 @@ public class IptvApiClient {
                 },
                 serverListener,
                 callback,
-                "تعذر تحميل تفاصيل الفيلم"
+                T.tr("تعذر تحميل تفاصيل الفيلم", "Couldn't load the movie details")
         );
     }
 
@@ -991,14 +992,14 @@ public class IptvApiClient {
                     // فيُستبعد هذا المضيف ويتابع السباق إلى مضيف شغّال.
                     // ملاحظة: episodes موجود بقيمة {} يعني فعلاً صفر حلقات ⇒ لا نرمي.
                     if (seasonMap.isEmpty() && !root.has("episodes")) {
-                        throw new Exception("رد المزوّد بلا حقل episodes (مضيف غير مكتمل)");
+                        throw new Exception(T.tr("رد المزوّد بلا حقل episodes (مضيف غير مكتمل)", "Provider response has no episodes field (incomplete host)"));
                     }
 
                     return new ArrayList<>(seasonMap.values());
                 },
                 serverListener,
                 callback,
-                "تعذر تحميل حلقات المسلسل"
+                T.tr("تعذر تحميل حلقات المسلسل", "Couldn't load the series episodes")
         );
     }
 
@@ -1096,7 +1097,7 @@ public class IptvApiClient {
 
                 int responseCode = conn.getResponseCode();
                 if (responseCode != HttpURLConnection.HTTP_OK) {
-                    mainHandler.post(() -> callback.onError("تعذر جلب القائمة: كود الاستجابة " + responseCode));
+                    mainHandler.post(() -> callback.onError(T.tr("تعذر جلب القائمة: كود الاستجابة ", "Couldn't fetch the playlist: response code ") + responseCode));
                     return;
                 }
 
@@ -1114,7 +1115,7 @@ public class IptvApiClient {
                 Map<String, IptvModels.Category> categoryMap = new LinkedHashMap<>();
                 Map<String, List<IptvModels.Item>> itemsByCategory = new LinkedHashMap<>();
 
-                IptvModels.Category allCat = new IptvModels.Category("all", "الكل");
+                IptvModels.Category allCat = new IptvModels.Category("all", T.tr("الكل", "All"));
                 categoryMap.put("all", allCat);
                 itemsByCategory.put("all", new ArrayList<>());
 
@@ -1188,7 +1189,7 @@ public class IptvApiClient {
                 }
 
                 if (channelCount == 0) {
-                    mainHandler.post(() -> callback.onError("لم يتم العثور على أي قنوات في رابط القائمة"));
+                    mainHandler.post(() -> callback.onError(T.tr("لم يتم العثور على أي قنوات في رابط القائمة", "No channels found in the playlist link")));
                     return;
                 }
 
@@ -1208,7 +1209,7 @@ public class IptvApiClient {
 
                 mainHandler.post(() -> callback.onSuccess(result));
             } catch (Exception e) {
-                mainHandler.post(() -> callback.onError("تعذر قراءة قائمة M3U: " + (e.getMessage() != null ? e.getMessage() : "")));
+                mainHandler.post(() -> callback.onError(T.tr("تعذر قراءة قائمة M3U: ", "Couldn't read the M3U playlist: ") + (e.getMessage() != null ? e.getMessage() : "")));
             } finally {
                 try {
                     if (reader != null) reader.close();
@@ -1246,7 +1247,7 @@ public class IptvApiClient {
             if (code == 403 || code == 451 || code == 405 || code == 401) {
                 throw new HttpHostBlockedException("كود الاستجابة " + code);
             }
-            throw new Exception("كود الاستجابة " + code);
+            throw new Exception(T.tr("كود الاستجابة ", "Response code ") + code);
         }
         return conn;
     }
@@ -1270,11 +1271,11 @@ public class IptvApiClient {
         }
         int first = pr.read();
         if (first == -1) {
-            throw new IOException("رد فارغ من السيرفر");
+            throw new IOException(T.tr("رد فارغ من السيرفر", "Empty response from the server"));
         }
         pr.unread(first);
         if (first != '{' && first != '[') {
-            throw new IOException("رد غير JSON من السيرفر (أول حرف: " + (char) first + ")");
+            throw new IOException(T.tr("رد غير JSON من السيرفر (أول حرف: ", "Non-JSON response from the server (first character: ") + (char) first + ")");
         }
         return pr;
     }
@@ -1292,7 +1293,7 @@ public class IptvApiClient {
         @Override
         public int read(char[] buf, int off, int len) throws IOException {
             if (remaining <= 0) {
-                throw new IOException("رد المزوّد أكبر من الحد المسموح");
+                throw new IOException(T.tr("رد المزوّد أكبر من الحد المسموح", "Provider response exceeds the allowed size"));
             }
             int n = in.read(buf, off, (int) Math.min(len, remaining));
             if (n > 0) {
@@ -1304,7 +1305,7 @@ public class IptvApiClient {
         @Override
         public int read() throws IOException {
             if (remaining <= 0) {
-                throw new IOException("رد المزوّد أكبر من الحد المسموح");
+                throw new IOException(T.tr("رد المزوّد أكبر من الحد المسموح", "Provider response exceeds the allowed size"));
             }
             int c = in.read();
             if (c >= 0) {
@@ -1388,8 +1389,8 @@ public class IptvApiClient {
                 }
                 if (!found) {
                     String msg = errBuf.length() > 0
-                            ? ("رد المزوّد: " + errBuf)
-                            : "لم يتم العثور على قائمة عناصر في استجابة المزوّد";
+                            ? (T.tr("رد المزوّد: ", "Provider response: ") + errBuf)
+                            : T.tr("لم يتم العثور على قائمة عناصر في استجابة المزوّد", "No item list found in the provider response");
                     throw new IOException(msg);
                 }
             }

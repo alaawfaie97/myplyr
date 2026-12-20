@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * v7.9: «حمّل كل القوائم الآن» — يبني كاش الكتالوج كاملاً بطلب واحد لكل قسم،
@@ -147,7 +148,7 @@ public class IptvBulkLoader {
         } catch (Throwable t) {
             main.post(() -> {
                 runningId = -1;
-                if (listener != null) listener.onFailed("خطأ أثناء التحميل: " + t.getMessage());
+                if (listener != null) listener.onFailed(T.tr("خطأ أثناء التحميل: ", "Error while loading: ") + t.getMessage());
             });
         }
     }
@@ -161,7 +162,7 @@ public class IptvBulkLoader {
                 if (entries > 0) {
                     listener.onFinished(entries, bytes);
                 } else {
-                    listener.onFailed("ما نجح تحميل أي قائمة. تأكّد أن VPN مفعّل ثم أعد المحاولة.");
+                    listener.onFailed(T.tr("ما نجح تحميل أي قائمة. تأكّد أن VPN مفعّل ثم أعد المحاولة.", "No list could be loaded. Make sure your VPN is on, then try again."));
                 }
             }
         });

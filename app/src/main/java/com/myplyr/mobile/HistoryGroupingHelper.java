@@ -8,6 +8,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * Pure-Java helper for grouping watch-history items by series ("وين وصلت؟"),
@@ -54,29 +55,29 @@ public final class HistoryGroupingHelper {
         }
 
         public String badgeText() {
-            if (isLive) return "مباشر";
+            if (isLive) return T.tr("مباشر", "Live");
             if (isSeries && latestEpisode != null) {
                 String badge = latestEpisode.arabicBadge();
                 if (!badge.isEmpty()) return badge;
-                return "مسلسل";
+                return T.tr("مسلسل", "Series");
             }
             return "";
         }
 
         public String progressText() {
-            if (isLive) return "بث مباشر";
+            if (isLive) return T.tr("بث مباشر", "Live stream");
             if (isCompleted) {
                 if (isSeries && latestEpisode != null) {
                     String badge = latestEpisode.arabicBadge();
                     if (!badge.isEmpty()) {
-                        return "✓ خلّصت " + badge;
+                        return T.tr("✓ خلّصت ", "✓ Finished ") + badge;
                     }
                 }
-                return "✓ تمت المشاهدة";
+                return T.tr("✓ تمت المشاهدة", "✓ Watched");
             }
             String summary = EpisodeTitleHelper.formatProgressSummary(pos, dur);
             if (!summary.isEmpty()) {
-                return "وصلت " + summary;
+                return T.tr("وصلت ", "Reached ") + summary;
             }
             return "";
         }
@@ -132,7 +133,7 @@ public final class HistoryGroupingHelper {
                 bucketLatestDisp.put(key, disp);
                 String title = isSeries
                         ? disp.seriesName
-                        : (!disp.playerTitle().isEmpty() ? disp.playerTitle() : item.optString("title", "فيديو"));
+                        : (!disp.playerTitle().isEmpty() ? disp.playerTitle() : item.optString("title", T.tr("فيديو", "Video")));
                 bucketTitle.put(key, title);
             }
             list.add(item);
@@ -169,7 +170,7 @@ public final class HistoryGroupingHelper {
             boolean isSeries = !isLive && disp.isEpisode && !disp.seriesName.isEmpty();
             String displayTitle = isSeries
                     ? disp.seriesName
-                    : (!disp.playerTitle().isEmpty() ? disp.playerTitle() : item.optString("title", "فيديو"));
+                    : (!disp.playerTitle().isEmpty() ? disp.playerTitle() : item.optString("title", T.tr("فيديو", "Video")));
             out.add(buildGroup(
                     "flat:" + (idx++),
                     isSeries,

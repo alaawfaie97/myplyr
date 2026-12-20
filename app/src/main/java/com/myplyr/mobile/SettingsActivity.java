@@ -28,6 +28,7 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import com.myplyr.mobile.i18n.T;
 
 public class SettingsActivity extends AppCompatActivity {
 
@@ -455,7 +456,7 @@ public class SettingsActivity extends AppCompatActivity {
                 });
             } catch (Exception e) {
                 runOnUiThread(() -> {
-                    String err = e.getMessage() != null ? e.getMessage() : "خطأ غير معروف";
+                    String err = e.getMessage() != null ? e.getMessage() : T.tr("خطأ غير معروف", "Unknown error");
                     Toast.makeText(this, getString(R.string.settings_ytdlp_error, err), Toast.LENGTH_LONG).show();
                 });
             }

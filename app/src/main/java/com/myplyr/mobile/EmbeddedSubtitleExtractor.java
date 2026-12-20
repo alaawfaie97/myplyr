@@ -34,6 +34,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * يستخرج مسارات الترجمة النصية المدمجة (SRT/ASS/WebVTT) من ملفات الفيديو المحلية/المحمّلة
@@ -527,7 +528,7 @@ public final class EmbeddedSubtitleExtractor {
         task.setCallback(cb);
 
         if (!inputVideo.exists() || !inputVideo.isFile()) {
-            notifyError(task, cb, "ملف الفيديو المحلي غير موجود");
+            notifyError(task, cb, T.tr("ملف الفيديو المحلي غير موجود", "Local video file not found"));
             return task;
         }
 
@@ -548,12 +549,12 @@ public final class EmbeddedSubtitleExtractor {
 
                 String nativeDir = app.getApplicationInfo().nativeLibraryDir;
                 if (nativeDir == null) {
-                    notifyError(task, cb, "مكتبة FFmpeg غير متاحة");
+                    notifyError(task, cb, T.tr("مكتبة FFmpeg غير متاحة", "FFmpeg library unavailable"));
                     return;
                 }
                 File ffmpegBin = new File(nativeDir, "libffmpeg.so");
                 if (!ffmpegBin.exists()) {
-                    notifyError(task, cb, "مكتبة FFmpeg غير متوفرة للاستخراج");
+                    notifyError(task, cb, T.tr("مكتبة FFmpeg غير متوفرة للاستخراج", "FFmpeg library not available for extraction"));
                     return;
                 }
 
@@ -587,7 +588,7 @@ public final class EmbeddedSubtitleExtractor {
                     }
                 } else {
                     deleteQuietly(outputSrt);
-                    notifyError(task, cb, "تعذر استخراج مسار نصي للترجمة من هذا الملف");
+                    notifyError(task, cb, T.tr("تعذر استخراج مسار نصي للترجمة من هذا الملف", "Couldn't extract a text subtitle track from this file"));
                 }
             } catch (Throwable t) {
                 Log.e(TAG, "extractToSrt failed: " + t.getMessage(), t);
@@ -595,7 +596,7 @@ public final class EmbeddedSubtitleExtractor {
                 if (task.isCancelled()) {
                     task.notifyCancelledOnce();
                 } else {
-                    notifyError(task, cb, "تعذر استخراج الترجمة: " + t.getMessage());
+                    notifyError(task, cb, T.tr("تعذر استخراج الترجمة: ", "Couldn't extract the subtitle: ") + t.getMessage());
                 }
             }
         });
@@ -616,7 +617,7 @@ public final class EmbeddedSubtitleExtractor {
         ExtractionTask task = new ExtractionTask();
         task.setCallback(cb);
         if (!isExtractableMediaUrl(mediaUrl, false)) {
-            notifyError(task, cb, "هذا الرابط لا يدعم استخراج الترجمة المدمجة");
+            notifyError(task, cb, T.tr("هذا الرابط لا يدعم استخراج الترجمة المدمجة", "This link doesn't support embedded subtitle extraction"));
             return task;
         }
 
@@ -639,12 +640,12 @@ public final class EmbeddedSubtitleExtractor {
 
                 String nativeDir = app.getApplicationInfo().nativeLibraryDir;
                 if (nativeDir == null) {
-                    notifyError(task, cb, "مكتبة FFmpeg غير متاحة");
+                    notifyError(task, cb, T.tr("مكتبة FFmpeg غير متاحة", "FFmpeg library unavailable"));
                     return;
                 }
                 File ffmpegBin = new File(nativeDir, "libffmpeg.so");
                 if (!ffmpegBin.exists()) {
-                    notifyError(task, cb, "مكتبة FFmpeg غير متوفرة للاستخراج");
+                    notifyError(task, cb, T.tr("مكتبة FFmpeg غير متوفرة للاستخراج", "FFmpeg library not available for extraction"));
                     return;
                 }
 
@@ -665,7 +666,7 @@ public final class EmbeddedSubtitleExtractor {
                         return;
                     }
                     if (stagedContentVideo == null || !stagedContentVideo.exists()) {
-                        notifyError(task, cb, "تعذر فتح ملف الفيديو المحلي للاستخراج");
+                        notifyError(task, cb, T.tr("تعذر فتح ملف الفيديو المحلي للاستخراج", "Couldn't open the local video file for extraction"));
                         return;
                     }
                     ok = runFfmpegExtract(app, ffmpegBin, stagedContentVideo, requestedIdx, outputSrt, task, probeLines);
@@ -701,7 +702,7 @@ public final class EmbeddedSubtitleExtractor {
                     }
                 } else {
                     deleteQuietly(outputSrt);
-                    notifyError(task, cb, "تعذر استخراج مسار الترجمة المدمج من البث");
+                    notifyError(task, cb, T.tr("تعذر استخراج مسار الترجمة المدمج من البث", "Couldn't extract the embedded subtitle track from the stream"));
                 }
             } catch (Throwable t) {
                 Log.e(TAG, "extractFromMediaUrlToSrt failed: " + t.getMessage(), t);
@@ -709,7 +710,7 @@ public final class EmbeddedSubtitleExtractor {
                 if (task.isCancelled()) {
                     task.notifyCancelledOnce();
                 } else {
-                    notifyError(task, cb, "تعذر استخراج الترجمة: " + t.getMessage());
+                    notifyError(task, cb, T.tr("تعذر استخراج الترجمة: ", "Couldn't extract the subtitle: ") + t.getMessage());
                 }
             } finally {
                 deleteQuietly(stagedContentVideo);

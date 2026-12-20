@@ -130,6 +130,7 @@ import java.net.URI
 import java.util.Collections
 import java.util.LinkedHashMap
 import java.util.Locale
+import com.myplyr.mobile.i18n.T
 
 data class HomeHeroModel(
     val raw: JSONObject,
@@ -679,7 +680,7 @@ fun buildHomeUiState(
             val epKey = episodeDedupKey(o)
             if (!epKey.isNullOrEmpty() && !seenKeys.add(epKey)) continue
 
-            val title = o.optString("title", "فيديو")
+            val title = o.optString("title", T.tr("فيديو", "Video"))
             val disp = EpisodeTitleHelper.resolve(
                 title,
                 o.optString("series", "").ifEmpty { null },

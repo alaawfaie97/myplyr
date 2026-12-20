@@ -52,6 +52,7 @@ import com.myplyr.mobile.SettingsStore
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import com.myplyr.mobile.i18n.T
 
 data class DiagnosticsRowUi(
     val label: String,
@@ -65,7 +66,7 @@ data class DiagnosticsUiState(
     val themeId: String = SettingsStore.THEME_DEFAULT,
     val isChecking: Boolean = true,
     val progressText: String? = null,
-    val summaryHeadline: String = "جارٍ الفحص…",
+    val summaryHeadline: String = T.tr("جارٍ الفحص…", "Running checks…"),
     val summaryStatsLine: String = "",
     val rows: List<DiagnosticsRowUi> = emptyList(),
     val okCount: Int = 0,
@@ -142,10 +143,10 @@ object DiagnosticsComposeHost {
         }
 
         val headline = when {
-            isChecking -> "جارٍ الفحص…"
+            isChecking -> T.tr("جارٍ الفحص…", "Running checks…")
             error > 0 -> "يوجد $error بند بحاجة إصلاح"
             warn > 0 -> "التطبيق يعمل مع $warn تنبيه"
-            else -> "كل الفحوص سليمة"
+            else -> T.tr("كل الفحوص سليمة", "All checks passed")
         }
         val ts = if (lastCheckAt > 0L) {
             try {

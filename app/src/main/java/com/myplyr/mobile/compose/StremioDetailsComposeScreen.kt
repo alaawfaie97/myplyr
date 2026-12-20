@@ -83,6 +83,7 @@ import com.myplyr.mobile.StremioModels
 import com.myplyr.mobile.TraktClient
 import com.myplyr.mobile.UiPolish
 import kotlinx.coroutines.launch
+import com.myplyr.mobile.i18n.T
 
 enum class ArabicSubStatus {
     CHECKING,
@@ -232,12 +233,12 @@ object StremioDetailsComposeHost {
         val description = meta?.description?.trim().orEmpty()
 
         val directorText = if (meta != null && meta.director.isNotEmpty()) {
-            context.getString(R.string.stremio_director_prefix, TextUtils.join("، ", meta.director))
+            context.getString(R.string.stremio_director_prefix, TextUtils.join(T.tr("، ", ", "), meta.director))
         } else ""
 
         val castText = if (meta != null && meta.cast.isNotEmpty()) {
             val cap = minOf(meta.cast.size, 6)
-            context.getString(R.string.stremio_cast_prefix, TextUtils.join("، ", meta.cast.subList(0, cap)))
+            context.getString(R.string.stremio_cast_prefix, TextUtils.join(T.tr("، ", ", "), meta.cast.subList(0, cap)))
         } else ""
 
         val seasons = if (isSeries && meta != null) meta.seasons else emptyList()

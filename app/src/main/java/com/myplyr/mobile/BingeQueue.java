@@ -9,6 +9,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * طابور المشاهدة المتسلسل لمسلسل واحد (v7.9).
@@ -50,7 +51,7 @@ public class BingeQueue {
                 if (season > 0 && episode > 0) {
                     return String.format(Locale.US, "S%02dE%02d", season, episode);
                 }
-                if (episode > 0) return "الحلقة " + episode;
+                if (episode > 0) return T.tr("الحلقة ", "Episode ") + episode;
                 return title;
             } catch (Exception e) {
                 return title != null ? title : "";

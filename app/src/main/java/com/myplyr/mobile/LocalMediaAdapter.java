@@ -18,6 +18,7 @@ import java.util.List;
 import java.util.Locale;
 import androidx.annotation.OptIn;
 import androidx.media3.common.util.UnstableApi;
+import com.myplyr.mobile.i18n.T;
 
 @OptIn(markerClass = UnstableApi.class)
 public class LocalMediaAdapter extends RecyclerView.Adapter<LocalMediaAdapter.ViewHolder> {
@@ -103,7 +104,7 @@ public class LocalMediaAdapter extends RecyclerView.Adapter<LocalMediaAdapter.Vi
             holder.tvFolderBadge.setText(folder);
             holder.tvFolderBadge.setVisibility(View.VISIBLE);
         } else {
-            holder.tvFolderBadge.setText(item.isVideo ? "فيديو" : "صوت");
+            holder.tvFolderBadge.setText(item.isVideo ? T.tr("فيديو", "Video") : T.tr("صوت", "Audio"));
             holder.tvFolderBadge.setVisibility(View.VISIBLE);
         }
 

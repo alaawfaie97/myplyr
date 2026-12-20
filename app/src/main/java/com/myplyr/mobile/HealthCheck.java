@@ -22,6 +22,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * فحص ذاتي شامل لصحة التطبيق (v7.9) — يقرأ الحالة المحلية فقط بلا أي طلب شبكة.
@@ -88,7 +89,7 @@ public class HealthCheck {
             final Context app = (ctx != null) ? ctx.getApplicationContext() : null;
             if (app == null) {
                 List<Row> fallback = new ArrayList<>();
-                fallback.add(new Row("الفحص", "تعذّر قراءة سياق التطبيق", LEVEL_ERROR, "أعد فتح الشاشة"));
+                fallback.add(new Row(T.tr("الفحص", "Check"), T.tr("تعذّر قراءة سياق التطبيق", "Could not read the app context"), LEVEL_ERROR, T.tr("أعد فتح الشاشة", "Reopen the screen")));
                 deliver(cb, fallback, System.currentTimeMillis());
                 return;
             }
@@ -105,8 +106,8 @@ public class HealthCheck {
                     rows.add(checkMySeries(app));
                 } catch (Throwable t) {
                     Log.e(TAG, "فحص غير مكتمل", t);
-                    rows.add(new Row("الفحص", "تعذّر إكمال الفحص", LEVEL_ERROR,
-                            "أعد المحاولة، وإن تكرّر أرسل تقرير الأعطال"));
+                    rows.add(new Row(T.tr("الفحص", "Check"), T.tr("تعذّر إكمال الفحص", "Could not finish the check"), LEVEL_ERROR,
+                            T.tr("أعد المحاولة، وإن تكرّر أرسل تقرير الأعطال", "Try again, and if it repeats send the crash report")));
                 }
                 deliver(cb, rows, System.currentTimeMillis());
             });
@@ -114,7 +115,7 @@ public class HealthCheck {
             Log.e(TAG, "run فشل قبل جدولة الفحص", t);
             try {
                 List<Row> fallback = new ArrayList<>();
-                fallback.add(new Row("الفحص", "تعذّر بدء الفحص", LEVEL_ERROR, "أعد فتح الشاشة"));
+                fallback.add(new Row(T.tr("الفحص", "Check"), T.tr("تعذّر بدء الفحص", "Could not start the check"), LEVEL_ERROR, T.tr("أعد فتح الشاشة", "Reopen the screen")));
                 deliver(cb, fallback, System.currentTimeMillis());
             } catch (Throwable inner) {
                 Log.e(TAG, "تعذّر حتى تسليم صف الخطأ", inner);
@@ -151,76 +152,76 @@ public class HealthCheck {
 
     /** بند إضافي: حالة الاتصال (قراءة حالة فقط — بلا أي طلب شبكة). */
     private static Row checkNetwork(Context ctx) {
-        final String label = "الاتصال بالشبكة";
+        final String label = T.tr("الاتصال بالشبكة", "Network connection");
         try {
             ConnectivityManager cm = (ConnectivityManager) ctx.getSystemService(Context.CONNECTIVITY_SERVICE);
             if (cm == null) {
-                return new Row(label, "خدمة الشبكة غير متاحة", LEVEL_WARN, "أعد تشغيل الجهاز ثم التطبيق");
+                return new Row(label, T.tr("خدمة الشبكة غير متاحة", "Network service unavailable"), LEVEL_WARN, T.tr("أعد تشغيل الجهاز ثم التطبيق", "Restart the device, then the app"));
             }
             Network net = cm.getActiveNetwork();
             if (net == null) {
-                return new Row(label, "لا يوجد اتصال فعّال", LEVEL_ERROR, "شغّل الواي فاي أو بيانات الجوال");
+                return new Row(label, T.tr("لا يوجد اتصال فعّال", "No active connection"), LEVEL_ERROR, T.tr("شغّل الواي فاي أو بيانات الجوال", "Turn on Wi-Fi or mobile data"));
             }
             NetworkCapabilities caps = cm.getNetworkCapabilities(net);
             if (caps == null) {
-                return new Row(label, "حالة الشبكة غير معروفة", LEVEL_WARN, "أعد تشغيل الواي فاي ثم أعد الفحص");
+                return new Row(label, T.tr("حالة الشبكة غير معروفة", "Network state unknown"), LEVEL_WARN, T.tr("أعد تشغيل الواي فاي ثم أعد الفحص", "Turn Wi-Fi off and on, then check again"));
             }
             boolean wifi = caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI);
             boolean cell = caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR);
             boolean vpn = caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN);
             boolean internet = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
-            String kind = wifi ? "واي فاي" : (cell ? "بيانات الجوال" : (vpn ? "VPN" : "شبكة أخرى"));
+            String kind = wifi ? T.tr("واي فاي", "Wi-Fi") : (cell ? T.tr("بيانات الجوال", "Mobile data") : (vpn ? "VPN" : T.tr("شبكة أخرى", "Other network")));
             if (!internet) {
-                return new Row(label, kind + " — بلا إنترنت فعلي", LEVEL_WARN,
-                        "افحص الواي فاي أو VPN؛ معظم اشتراكات IPTV تحتاج اتصالاً مستقرًا");
+                return new Row(label, kind + T.tr(" — بلا إنترنت فعلي", " — no real internet"), LEVEL_WARN,
+                        T.tr("افحص الواي فاي أو VPN؛ معظم اشتراكات IPTV تحتاج اتصالاً مستقرًا", "Check Wi-Fi or VPN; most IPTV subscriptions need a stable connection"));
             }
-            return new Row(label, kind + (vpn ? " (عبر VPN)" : ""), LEVEL_OK, "");
+            return new Row(label, kind + (vpn ? T.tr(" (عبر VPN)", " (via VPN)") : ""), LEVEL_OK, "");
         } catch (Throwable t) {
             Log.w(TAG, "فحص الشبكة فشل", t);
-            return new Row(label, "تعذّر فحص الشبكة", LEVEL_WARN, "أعد الفحص");
+            return new Row(label, T.tr("تعذّر فحص الشبكة", "Could not check the network"), LEVEL_WARN, T.tr("أعد الفحص", "Check again"));
         }
     }
 
     /** بند 1: اشتراكات IPTV — عددها وأول اشتراك بسيرفر مقنّع (بلا يوزر/باس). */
     private static Row checkIptv(Context ctx) {
-        final String label = "اشتراكات IPTV";
+        final String label = T.tr("اشتراكات IPTV", "IPTV subscriptions");
         try {
             IptvStore store = new IptvStore(ctx);
             List<JSONObject> subs = store.getAll();
             if (subs == null || subs.isEmpty()) {
-                return new Row(label, "لا يوجد أي اشتراك محفوظ", LEVEL_ERROR,
-                        "افتح شاشة IPTV وأضف اشتراكاً (Xtream أو رابط m3u)");
+                return new Row(label, T.tr("لا يوجد أي اشتراك محفوظ", "No saved subscription"), LEVEL_ERROR,
+                        T.tr("افتح شاشة IPTV وأضف اشتراكاً (Xtream أو رابط m3u)", "Open IPTV and add a subscription (Xtream or m3u link)"));
             }
             JSONObject first = subs.get(0);
             String name = first != null ? first.optString("name", "").trim() : "";
-            if (name.isEmpty()) name = "بدون اسم";
+            if (name.isEmpty()) name = T.tr("بدون اسم", "Unnamed");
             boolean isM3u = first != null && IptvStore.TYPE_M3U.equals(first.optString("type", ""));
             String type = isM3u ? "m3u" : "Xtream";
             int mirrors = IptvStore.getMirrors(first).size();
             int favorites = store.getFavorites().size();
 
             StringBuilder sb = new StringBuilder();
-            sb.append(subs.size()).append(" اشتراك");
-            sb.append(" • الأول: ").append(name).append(" (").append(type).append(")");
+            sb.append(subs.size()).append(T.tr(" اشتراك", " subscription(s)"));
+            sb.append(T.tr(" • الأول: ", " • First: ")).append(name).append(" (").append(type).append(")");
             String endpoint = safeEndpoint(first);
-            if (!endpoint.isEmpty()) sb.append(" • السيرفر: ").append(endpoint);
-            if (mirrors > 0) sb.append(" • مرايا محفوظة: ").append(mirrors);
-            sb.append(" • المفضلة: ").append(favorites);
+            if (!endpoint.isEmpty()) sb.append(T.tr(" • السيرفر: ", " • Server: ")).append(endpoint);
+            if (mirrors > 0) sb.append(T.tr(" • مرايا محفوظة: ", " • Saved mirrors: ")).append(mirrors);
+            sb.append(T.tr(" • المفضلة: ", " • Favorites: ")).append(favorites);
 
             String hint = "";
             if (mirrors == 0) {
-                hint = "لا توجد سيرفرات بديلة محفوظة — من شاشة IPTV افتح «فحص المرايا» ليضيفها تلقائياً";
+                hint = T.tr("لا توجد سيرفرات بديلة محفوظة — من شاشة IPTV افتح «فحص المرايا» ليضيفها تلقائياً", "No saved fallback servers — open «Mirror check» in IPTV to add them automatically");
             }
             return new Row(label, sb.toString(), LEVEL_OK, hint);
         } catch (Throwable t) {
             Log.w(TAG, "فحص اشتراكات IPTV فشل", t);
-            return new Row(label, "تعذّر قراءة الاشتراكات", LEVEL_WARN, "أعد الفحص أو أعد فتح شاشة IPTV");
+            return new Row(label, T.tr("تعذّر قراءة الاشتراكات", "Could not read the subscriptions"), LEVEL_WARN, T.tr("أعد الفحص أو أعد فتح شاشة IPTV", "Check again or reopen IPTV"));
         }
     }
 
     /** بند 2: ما هو مخزّن محليًا فعلاً (عدّ محلي بحت، بلا شبكة). */
     private static Row checkStoredData(Context ctx) {
-        final String label = "المخزّن محلياً";
+        final String label = T.tr("المخزّن محلياً", "Stored locally");
         try {
             StringBuilder sb = new StringBuilder();
             int total = 0;
@@ -228,7 +229,7 @@ public class HealthCheck {
 
             try {
                 int n = new LinkStore(ctx).getAll().size();
-                sb.append("روابط: ").append(n);
+                sb.append(T.tr("روابط: ", "Links: ")).append(n);
                 total += n;
                 any = true;
             } catch (Throwable t) {
@@ -236,7 +237,7 @@ public class HealthCheck {
             }
             try {
                 int n = HistoryStore.getInstance(ctx).getAll().size();
-                sb.append(" • سجل المشاهدة: ").append(n);
+                sb.append(T.tr(" • سجل المشاهدة: ", " • Watch history: ")).append(n);
                 total += n;
                 any = true;
             } catch (Throwable t) {
@@ -244,78 +245,78 @@ public class HealthCheck {
             }
             try {
                 int n = DownloadStore.getInstance(ctx).getAll().size();
-                sb.append(" • التنزيلات: ").append(n);
+                sb.append(T.tr(" • التنزيلات: ", " • Downloads: ")).append(n);
                 total += n;
                 any = true;
             } catch (Throwable t) {
                 Log.w(TAG, "عدّ التنزيلات فشل", t);
             }
 
-            String tail = " • عدد القنوات/الأفلام/المسلسلات يُجلب من السيرفر عند فتح كل قسم (لا كاش محلي كامل)";
+            String tail = T.tr(" • عدد القنوات/الأفلام/المسلسلات يُجلب من السيرفر عند فتح كل قسم (لا كاش محلي كامل)", " • Channel/movie/series counts come from the server when each section opens (no full local cache)");
             if (!any) {
-                return new Row(label, "تعذّر قراءة المخازن المحلية", LEVEL_WARN, "أعد الفحص، وإن تكرّر أعد تشغيل التطبيق");
+                return new Row(label, T.tr("تعذّر قراءة المخازن المحلية", "Could not read local storage"), LEVEL_WARN, T.tr("أعد الفحص، وإن تكرّر أعد تشغيل التطبيق", "Check again, and restart the app if it repeats"));
             }
             if (total == 0) {
                 return new Row(label, sb + tail, LEVEL_WARN,
-                        "لا يوجد شيء محفوظ بعد — أضف رابطاً أو اشتراكاً ليبدأ التخزين المحلي");
+                        T.tr("لا يوجد شيء محفوظ بعد — أضف رابطاً أو اشتراكاً ليبدأ التخزين المحلي", "Nothing saved yet — add a link or a subscription to start local storage"));
             }
             return new Row(label, sb + tail, LEVEL_OK, "");
         } catch (Throwable t) {
             Log.w(TAG, "فحص المخزّن فشل", t);
-            return new Row(label, "تعذّر فحص المخزّن المحلي", LEVEL_WARN, "أعد الفحص");
+            return new Row(label, T.tr("تعذّر فحص المخزّن المحلي", "Could not check local storage"), LEVEL_WARN, T.tr("أعد الفحص", "Check again"));
         }
     }
 
     /** بند 3: محرّك yt-dlp — النسخة من المكتبة داخل try/catch (قد لا يكون مهيّأً بعد). */
     private static Row checkYtdlp(Context ctx) {
-        final String label = "محرّك yt-dlp";
-        final String notReady = "غير مهيّأ (يُهيّأ عند أول تشغيل)";
+        final String label = T.tr("محرّك yt-dlp", "yt-dlp engine");
+        final String notReady = T.tr("غير مهيّأ (يُهيّأ عند أول تشغيل)", "Not set up yet (set up on first launch)");
         try {
             String v = com.yausername.youtubedl_android.YoutubeDL.getInstance().version(ctx);
             String clean = (v != null) ? v.trim() : "";
             if (clean.isEmpty() || "unknown".equalsIgnoreCase(clean) || "none".equalsIgnoreCase(clean)) {
                 return new Row(label, notReady, LEVEL_WARN,
-                        "اترك التطبيق مفتوحاً دقيقة على اتصال بالإنترنت ليُهيّأ المحرّك، أو أعد تشغيله");
+                        T.tr("اترك التطبيق مفتوحاً دقيقة على اتصال بالإنترنت ليُهيّأ المحرّك، أو أعد تشغيله", "Leave the app open for a minute on the internet so the engine can be set up, or restart it"));
             }
-            return new Row(label, "النسخة: " + clean, LEVEL_OK, "");
+            return new Row(label, T.tr("النسخة: ", "Version: ") + clean, LEVEL_OK, "");
         } catch (Throwable t) {
             Log.w(TAG, "قراءة نسخة yt-dlp فشلت", t);
             return new Row(label, notReady, LEVEL_WARN,
-                    "أعد تشغيل التطبيق على اتصال بالإنترنت لتتم تهيئة المحرّك وتحديثه");
+                    T.tr("أعد تشغيل التطبيق على اتصال بالإنترنت لتتم تهيئة المحرّك وتحديثه", "Restart the app on the internet so the engine can be set up and updated"));
         }
     }
 
     /** بند 4: المساحة الفارغة في مجلد بيانات التطبيق. */
     private static Row checkStorage(Context ctx) {
-        final String label = "التخزين";
+        final String label = T.tr("التخزين", "Storage");
         try {
             File dir = ctx.getFilesDir();
             if (dir == null) dir = ctx.getCacheDir();
             if (dir == null) {
-                return new Row(label, "تعذّر قراءة مسار التخزين", LEVEL_WARN, "أعد تشغيل التطبيق");
+                return new Row(label, T.tr("تعذّر قراءة مسار التخزين", "Could not read the storage path"), LEVEL_WARN, T.tr("أعد تشغيل التطبيق", "Restart the app"));
             }
             StatFs sf = new StatFs(dir.getAbsolutePath());
             long freeMb = sf.getAvailableBytes() / (1024L * 1024L);
             long totalMb = sf.getTotalBytes() / (1024L * 1024L);
-            String value = "متاح " + freeMb + " ميجا من " + totalMb + " ميجا";
+            String value = T.tr("متاح ", "Free ") + freeMb + T.tr(" ميجا من ", " MB of ") + totalMb + T.tr(" ميجا", " MB");
             if (freeMb < 100) {
                 return new Row(label, value, LEVEL_ERROR,
-                        "المساحة شبه منتهية — احذف تنزيلات أو ملفات غير ضرورية الآن");
+                        T.tr("المساحة شبه منتهية — احذف تنزيلات أو ملفات غير ضرورية الآن", "Storage is almost full — delete downloads or unneeded files now"));
             }
             if (freeMb < 500) {
                 return new Row(label, value, LEVEL_WARN,
-                        "المساحة تقترب من النفاد — راجع شاشة التنزيلات");
+                        T.tr("المساحة تقترب من النفاد — راجع شاشة التنزيلات", "Storage is running low — check the Downloads screen"));
             }
             return new Row(label, value, LEVEL_OK, "");
         } catch (Throwable t) {
             Log.w(TAG, "فحص التخزين فشل", t);
-            return new Row(label, "تعذّر فحص المساحة", LEVEL_WARN, "أعد الفحص");
+            return new Row(label, T.tr("تعذّر فحص المساحة", "Could not check free space"), LEVEL_WARN, T.tr("أعد الفحص", "Check again"));
         }
     }
 
     /** بند 5: المزامنة — آخر وقت مزامنة + عدد مفاتيح «شوهد» (API عمومي فقط). */
     private static Row checkSync(Context ctx) {
-        final String label = "المزامنة";
+        final String label = T.tr("المزامنة", "Sync");
         try {
             SyncManager sm = new SyncManager(ctx);
             boolean on = sm.isOn();
@@ -336,41 +337,41 @@ public class HealthCheck {
             }
 
             StringBuilder sb = new StringBuilder();
-            sb.append("آخر مزامنة: ");
+            sb.append(T.tr("آخر مزامنة: ", "Last sync: "));
             if (last > 0) {
                 sb.append(formatTime(last)).append(" (").append(humanAgo(last)).append(")");
             } else {
-                sb.append("لا يوجد");
+                sb.append(T.tr("لا يوجد", "None"));
             }
-            sb.append(" • مفاتيح «شوهد»: ").append(watched);
+            sb.append(T.tr(" • مفاتيح «شوهد»: ", " • Watched keys: ")).append(watched);
 
             if (!on) {
-                return new Row(label, sb + " • المزامنة متوقّفة", LEVEL_WARN,
-                        "افتح الإعدادات وفعّل المزامنة بين الجوال والكمبيوتر");
+                return new Row(label, sb + T.tr(" • المزامنة متوقّفة", " • Sync is off"), LEVEL_WARN,
+                        T.tr("افتح الإعدادات وفعّل المزامنة بين الجوال والكمبيوتر", "Open Settings and enable sync between phone and computer"));
             }
             if (last <= 0) {
                 return new Row(label, sb.toString(), LEVEL_WARN,
-                        "افتح الإعدادات واضغط «زامن الآن» مرة واحدة");
+                        T.tr("افتح الإعدادات واضغط «زامن الآن» مرة واحدة", "Open Settings and tap «Sync now» once"));
             }
             long age = System.currentTimeMillis() - last;
             if (age > 7L * 24L * 60L * 60L * 1000L) {
                 return new Row(label, sb.toString(), LEVEL_WARN,
-                        "مرّ أكثر من أسبوع بلا مزامنة — افتح الإعدادات واضغط «زامن الآن»");
+                        T.tr("مرّ أكثر من أسبوع بلا مزامنة — افتح الإعدادات واضغط «زامن الآن»", "More than a week with no sync — open Settings and tap «Sync now»"));
             }
             return new Row(label, sb.toString(), LEVEL_OK, "");
         } catch (Throwable t) {
             Log.w(TAG, "فحص المزامنة فشل", t);
-            return new Row(label, "تعذّر فحص المزامنة", LEVEL_WARN, "أعد الفحص");
+            return new Row(label, T.tr("تعذّر فحص المزامنة", "Could not check sync"), LEVEL_WARN, T.tr("أعد الفحص", "Check again"));
         }
     }
 
     /** بند 6: سجل الأعطال — الحجم وآخر عطل وعدد الأعطال. */
     private static Row checkCrashes(Context ctx) {
-        final String label = "الأعطال الأخيرة";
+        final String label = T.tr("الأعطال الأخيرة", "Recent crashes");
         try {
             File log = CrashReporter.getLogFile(ctx);
             if (log == null || !log.exists() || log.length() == 0) {
-                return new Row(label, "لا يوجد سجل أعطال", LEVEL_OK, "");
+                return new Row(label, T.tr("لا يوجد سجل أعطال", "No crash log"), LEVEL_OK, "");
             }
             long sizeKb = Math.max(1L, log.length() / 1024L);
             String tail = readTail(log, CRASH_TAIL_BYTES);
@@ -378,29 +379,29 @@ public class HealthCheck {
             String lastTime = lastTimeStamp(tail);
 
             if (count <= 0) {
-                return new Row(label, "سجل موجود بلا أعطال مؤكّدة • الحجم: " + sizeKb + " كيلوبايت",
+                return new Row(label, T.tr("سجل موجود بلا أعطال مؤكّدة • الحجم: ", "Log present with no confirmed crashes • Size: ") + sizeKb + T.tr(" كيلوبايت", " KB"),
                         LEVEL_OK, "");
             }
 
-            String value = count + " عطل مسجّل • آخر عطل: "
-                    + (lastTime.isEmpty() ? "غير معروف" : lastTime)
-                    + " • حجم السجل: " + sizeKb + " كيلوبايت";
+            String value = count + T.tr(" عطل مسجّل • آخر عطل: ", " crash(es) recorded • Last crash: ")
+                    + (lastTime.isEmpty() ? T.tr("غير معروف", "Unknown") : lastTime)
+                    + T.tr(" • حجم السجل: ", " • Log size: ") + sizeKb + T.tr(" كيلوبايت", " KB");
 
             if (count >= 5) {
                 return new Row(label, value, LEVEL_ERROR,
-                        "أرسل تقرير الأعطال للمطوّر من زر «أرسل تقرير الأعطال» قبل أن يتكرّر");
+                        T.tr("أرسل تقرير الأعطال للمطوّر من زر «أرسل تقرير الأعطال» قبل أن يتكرّر", "Send the crash report to the developer from the «Send crash report» button before it happens again"));
             }
             return new Row(label, value, LEVEL_WARN,
-                    "إن تكرّر العطل أرسل التقرير من زر «أرسل تقرير الأعطال»");
+                    T.tr("إن تكرّر العطل أرسل التقرير من زر «أرسل تقرير الأعطال»", "If the crash repeats, send the report from the «Send crash report» button"));
         } catch (Throwable t) {
             Log.w(TAG, "فحص سجل الأعطال فشل", t);
-            return new Row(label, "تعذّر قراءة سجل الأعطال", LEVEL_WARN, "أعد الفحص");
+            return new Row(label, T.tr("تعذّر قراءة سجل الأعطال", "Could not read the crash log"), LEVEL_WARN, T.tr("أعد الفحص", "Check again"));
         }
     }
 
     /** بند 7: «مسلسلاتي» — عدد المسلسلات/الحلقات وحجم ملف myplyr_series. */
     private static Row checkMySeries(Context ctx) {
-        final String label = "مسلسلاتي";
+        final String label = T.tr("مسلسلاتي", "My Series");
         try {
             SeriesPrefs prefs = new SeriesPrefs(ctx);
             List<SeriesPrefs.ManualSeries> list = prefs.getManualSeries();
@@ -420,20 +421,20 @@ public class HealthCheck {
             }
 
             StringBuilder sb = new StringBuilder();
-            sb.append("مسلسلات مضافة: ").append(series);
-            sb.append(" • حلقات معلومة: ").append(episodes);
-            sb.append(" • حجم myplyr_series: ")
-                    .append(bytes < 0 ? "غير معروف" : (Math.max(1L, bytes / 1024L) + " كيلوبايت"));
-            sb.append(" • الترتيب: ").append(sortModeLabel(sortMode));
+            sb.append(T.tr("مسلسلات مضافة: ", "Added series: ")).append(series);
+            sb.append(T.tr(" • حلقات معلومة: ", " • Known episodes: ")).append(episodes);
+            sb.append(T.tr(" • حجم myplyr_series: ", " • myplyr_series size: "))
+                    .append(bytes < 0 ? T.tr("غير معروف", "Unknown") : (Math.max(1L, bytes / 1024L) + T.tr(" كيلوبايت", " KB")));
+            sb.append(T.tr(" • الترتيب: ", " • Sort: ")).append(sortModeLabel(sortMode));
 
             if (series == 0) {
                 return new Row(label, sb.toString(), LEVEL_WARN,
-                        "افتح «مسلسلاتي» وأضف مسلسلاً أو أنمِ القائمة الأولية");
+                        T.tr("افتح «مسلسلاتي» وأضف مسلسلاً أو أنمِ القائمة الأولية", "Open «My Series» and add a series or seed the starter list"));
             }
             return new Row(label, sb.toString(), LEVEL_OK, "");
         } catch (Throwable t) {
             Log.w(TAG, "فحص «مسلسلاتي» فشل", t);
-            return new Row(label, "تعذّر فحص «مسلسلاتي»", LEVEL_WARN, "أعد الفحص");
+            return new Row(label, T.tr("تعذّر فحص «مسلسلاتي»", "Could not check «My Series»"), LEVEL_WARN, T.tr("أعد الفحص", "Check again"));
         }
     }
 
@@ -443,11 +444,11 @@ public class HealthCheck {
     public static String asText(List<Row> rows) {
         StringBuilder sb = new StringBuilder();
         try {
-            sb.append("تقرير تشخيص MyPlyr\n");
-            sb.append("الوقت: ").append(formatTime(System.currentTimeMillis())).append("\n");
-            sb.append("أندرويد: ").append(Build.VERSION.RELEASE)
+            sb.append(T.tr("تقرير تشخيص MyPlyr\n", "MyPlyr diagnostics report\n"));
+            sb.append(T.tr("الوقت: ", "Time: ")).append(formatTime(System.currentTimeMillis())).append("\n");
+            sb.append(T.tr("أندرويد: ", "Android: ")).append(Build.VERSION.RELEASE)
                     .append(" (API ").append(Build.VERSION.SDK_INT).append(")\n");
-            sb.append("الجهاز: ").append(Build.MANUFACTURER).append(" ").append(Build.MODEL).append("\n");
+            sb.append(T.tr("الجهاز: ", "Device: ")).append(Build.MANUFACTURER).append(" ").append(Build.MODEL).append("\n");
             sb.append("--------------------------------\n");
             if (rows != null) {
                 for (Row r : rows) {
@@ -462,17 +463,17 @@ public class HealthCheck {
             sb.append("--------------------------------\n");
         } catch (Throwable t) {
             Log.e(TAG, "بناء التقرير النصي فشل", t);
-            return "تعذّر بناء التقرير";
+            return T.tr("تعذّر بناء التقرير", "Could not build the report");
         }
         return sb.toString();
     }
 
     /** وصف عربي لمستوى البند. */
     public static String levelLabel(int level) {
-        if (level == LEVEL_OK) return "سليم";
-        if (level == LEVEL_WARN) return "تحذير";
-        if (level == LEVEL_ERROR) return "خطأ";
-        return "غير معروف";
+        if (level == LEVEL_OK) return T.tr("سليم", "OK");
+        if (level == LEVEL_WARN) return T.tr("تحذير", "Warning");
+        if (level == LEVEL_ERROR) return T.tr("خطأ", "Error");
+        return T.tr("غير معروف", "Unknown");
     }
 
     // ==================== أدوات مساعدة ====================
@@ -486,7 +487,7 @@ public class HealthCheck {
         boolean isM3u = IptvStore.TYPE_M3U.equals(sub.optString("type", ""));
         if (isM3u) {
             String host = hostOf(sub.optString("url", ""));
-            return host.isEmpty() ? "رابط m3u محفوظ" : maskServer(host);
+            return host.isEmpty() ? T.tr("رابط m3u محفوظ", "Saved m3u link") : maskServer(host);
         }
         String host = hostOf(IptvStore.normalizeServerUrl(sub.optString("server", "")));
         return host.isEmpty() ? "" : maskServer(host);
@@ -584,13 +585,13 @@ public class HealthCheck {
     private static String sortModeLabel(int mode) {
         switch (mode) {
             case SeriesPrefs.SORT_PROGRESS:
-                return "حسب التقدّم";
+                return T.tr("حسب التقدّم", "By progress");
             case SeriesPrefs.SORT_NAME:
-                return "حسب الاسم";
+                return T.tr("حسب الاسم", "By name");
             case SeriesPrefs.SORT_EPISODES:
-                return "حسب عدد الحلقات";
+                return T.tr("حسب عدد الحلقات", "By episode count");
             default:
-                return "آخر مشاهدة";
+                return T.tr("آخر مشاهدة", "Last watched");
         }
     }
 
@@ -607,12 +608,12 @@ public class HealthCheck {
     private static String humanAgo(long ts) {
         try {
             long diff = System.currentTimeMillis() - ts;
-            if (diff < 60_000L) return "الآن";
+            if (diff < 60_000L) return T.tr("الآن", "Just now");
             long minutes = diff / 60_000L;
-            if (minutes < 60L) return "قبل " + minutes + " دقيقة";
+            if (minutes < 60L) return T.tr("قبل ", "") + minutes + T.tr(" دقيقة", " min ago");
             long hours = minutes / 60L;
-            if (hours < 24L) return "قبل " + hours + " ساعة";
-            return "قبل " + (hours / 24L) + " يوم";
+            if (hours < 24L) return T.tr("قبل ", "") + hours + T.tr(" ساعة", " hr ago");
+            return T.tr("قبل ", "") + (hours / 24L) + T.tr(" يوم", " days ago");
         } catch (Throwable t) {
             return "";
         }

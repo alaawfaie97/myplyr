@@ -80,6 +80,7 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
+import com.myplyr.mobile.i18n.T
 
 data class HistoryGroupUi(
     val group: HistoryGroupingHelper.HistoryGroup,
@@ -288,9 +289,9 @@ object HistoryFilterHelper {
 
     @JvmStatic
     fun formatWatchTimeArabic(totalWatchedMs: Long): String {
-        if (totalWatchedMs <= 0L) return "0 د"
+        if (totalWatchedMs <= 0L) return T.tr("0 د", "0m")
         val totalMin = totalWatchedMs / 60_000L
-        if (totalMin < 1L) return "أقل من دقيقة"
+        if (totalMin < 1L) return T.tr("أقل من دقيقة", "Less than a minute")
         val hours = totalMin / 60L
         val mins = totalMin % 60L
         return when {
@@ -352,7 +353,7 @@ object HistoryComposeHost {
 
         val items = filtered.map { g ->
             val latest = g.latestItem
-            val rawTitle = latest?.optString("title", "فيديو") ?: g.displayTitle
+            val rawTitle = latest?.optString("title", T.tr("فيديو", "Video")) ?: g.displayTitle
             val url = latest?.optString("url", "").orEmpty()
             val iconUrl = latest?.optString("iconUrl", "").orEmpty()
             val downloaded = MediaPlayResolver.isDownloaded(context, url, rawTitle) ||
@@ -366,7 +367,7 @@ object HistoryComposeHost {
             }
             val srcBadge = when {
                 HistoryFilterHelper.isStremioGroup(g) -> "Stremio"
-                HistoryFilterHelper.isLocalGroup(g) -> context.getString(R.string.history_chip_local) ?: "محلي"
+                HistoryFilterHelper.isLocalGroup(g) -> context.getString(R.string.history_chip_local) ?: T.tr("محلي", "Local")
                 else -> null
             }
             HistoryGroupUi(

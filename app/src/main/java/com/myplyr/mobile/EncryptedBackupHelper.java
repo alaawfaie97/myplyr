@@ -20,6 +20,7 @@ import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.GCMParameterSpec;
 import javax.crypto.spec.PBEKeySpec;
 import javax.crypto.spec.SecretKeySpec;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * أداة تشفير وفك تشفير النسخ الاحتياطية بكلمة مرور:
@@ -131,13 +132,13 @@ public final class EncryptedBackupHelper {
     /** يفكّ تشفير بيانات {@code MYPLYR_ENC_V1} بكلمة المرور. */
     public static byte[] decrypt(byte[] encryptedData, char[] password) throws GeneralSecurityException {
         if (!isEncryptedBackup(encryptedData)) {
-            throw new GeneralSecurityException("الملف ليس نسخة احتياطية مشفّرة صالحة (MYPLYR_ENC_V1)");
+            throw new GeneralSecurityException(T.tr("الملف ليس نسخة احتياطية مشفّرة صالحة (MYPLYR_ENC_V1)", "The file isn't a valid encrypted backup (MYPLYR_ENC_V1)"));
         }
         if (encryptedData.length < HEADER_LEN + GCM_TAG_BYTES) {
-            throw new GeneralSecurityException("بيانات النسخة المشفّرة ناقصة أو تالفة");
+            throw new GeneralSecurityException(T.tr("بيانات النسخة المشفّرة ناقصة أو تالفة", "Encrypted backup data is incomplete or corrupted"));
         }
         if (password == null || password.length == 0) {
-            throw new GeneralSecurityException("يرجى إدخال كلمة المرور");
+            throw new GeneralSecurityException(T.tr("يرجى إدخال كلمة المرور", "Please enter the password"));
         }
 
         int pos = MAGIC_BYTES.length;
@@ -155,7 +156,7 @@ public final class EncryptedBackupHelper {
             cipher.updateAAD(MAGIC_BYTES);
             return cipher.doFinal(cipherBytes);
         } catch (AEADBadTagException e) {
-            throw new GeneralSecurityException("كلمة المرور غير صحيحة أو تم التعديل على الملف", e);
+            throw new GeneralSecurityException(T.tr("كلمة المرور غير صحيحة أو تم التعديل على الملف", "Wrong password or the file has been modified"), e);
         } finally {
             Arrays.fill(keyBytes, (byte) 0);
         }
@@ -175,7 +176,7 @@ public final class EncryptedBackupHelper {
         }
         File parent = out.getParentFile();
         if (parent != null && !parent.isDirectory() && !parent.mkdirs()) {
-            throw new IOException("تعذّر إنشاء المجلد: " + parent.getAbsolutePath());
+            throw new IOException(T.tr("تعذّر إنشاء المجلد: ", "Couldn't create the folder: ") + parent.getAbsolutePath());
         }
         File tmp = new File(parent != null ? parent : new File("."), out.getName() + ".tmp");
         boolean replaced = false;
@@ -194,7 +195,7 @@ public final class EncryptedBackupHelper {
                 replaced = true;
             }
             if (!replaced) {
-                throw new IOException("تعذّر استبدال الملف المؤقت ذرياً: " + out.getAbsolutePath());
+                throw new IOException(T.tr("تعذّر استبدال الملف المؤقت ذرياً: ", "Couldn't atomically replace the temporary file: ") + out.getAbsolutePath());
             }
         } finally {
             if (!replaced && tmp.exists()) {

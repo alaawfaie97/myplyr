@@ -7,6 +7,7 @@ import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.content.ContextCompat;
 
 import java.util.Locale;
+import com.myplyr.mobile.i18n.T;
 
 public class SettingsStore {
 
@@ -58,18 +59,18 @@ public class SettingsStore {
             DL_QUALITY_ORIGINAL, DL_QUALITY_720, DL_QUALITY_480, DL_QUALITY_360
     };
     public static final String[] DL_QUALITY_LABELS = new String[]{
-            "الأصلية (بدون ضغط — الأسرع)",
-            "720p مضغوط (توفير ~50% مساحة)",
-            "480p مضغوط (توفير ~75% مساحة — موصى به)",
-            "360p اقتصادي (توفير ~85% مساحة)"
+            T.tr("الأصلية (بدون ضغط — الأسرع)", "Original (no compression — fastest)"),
+            T.tr("720p مضغوط (توفير ~50% مساحة)", "720p compressed (~50% space saved)"),
+            T.tr("480p مضغوط (توفير ~75% مساحة — موصى به)", "480p compressed (~75% space saved — recommended)"),
+            T.tr("360p اقتصادي (توفير ~85% مساحة)", "360p economy (~85% space saved)")
     };
 
     public static final int[] SUB_SIZE_OPTIONS = new int[]{15, 19, 23, 28};
-    public static final String[] SUB_SIZE_LABELS = new String[]{"صغير (15)", "متوسط (19)", "كبير (23)", "ضخم (28)"};
+    public static final String[] SUB_SIZE_LABELS = new String[]{T.tr("صغير (15)", "Small (15)"), T.tr("متوسط (19)", "Medium (19)"), T.tr("كبير (23)", "Large (23)"), T.tr("ضخم (28)", "Extra large (28)")};
     public static final int[] SUB_COLOR_OPTIONS = new int[]{0xFFFFFFFF, 0xFFFFE066, 0xFF7DD3FC, 0xFF86EFAC};
-    public static final String[] SUB_COLOR_LABELS = new String[]{"أبيض ناصع", "أصفر سينمائي", "سماوي هادئ", "أخضر نعناعي"};
+    public static final String[] SUB_COLOR_LABELS = new String[]{T.tr("أبيض ناصع", "Pure white"), T.tr("أصفر سينمائي", "Cinematic yellow"), T.tr("سماوي هادئ", "Soft sky blue"), T.tr("أخضر نعناعي", "Mint green")};
     public static final int[] SUB_BG_ALPHA_OPTIONS = new int[]{0, 128, 210};
-    public static final String[] SUB_BG_ALPHA_LABELS = new String[]{"بدون خلفية", "شفاف ناعم", "داكن عالي التباين"};
+    public static final String[] SUB_BG_ALPHA_LABELS = new String[]{T.tr("بدون خلفية", "No background"), T.tr("شفاف ناعم", "Soft translucent"), T.tr("داكن عالي التباين", "Dark high contrast")};
     /**
      * v7.18.0: السماح بإرسال بيانات الاشتراك إلى مرايا ACTION TV المدمجة.
      * كانت تُحقن تلقائياً عند فراغ قائمة المرايا — والأفضل أن تكون قراراً صريحاً منك.
@@ -129,10 +130,10 @@ public class SettingsStore {
     public static final String[] SPEED_LABELS = new String[]{"0.5×", "0.75×", "1×", "1.25×", "1.5×", "2×", "2.5×", "3×"};
 
     public static final int[] SEEK_SECONDS_OPTIONS = new int[]{3, 5, 10, 15, 20, 30};
-    public static final String[] SEEK_SECONDS_LABELS = new String[]{"3 ثوانٍ", "5 ثوانٍ", "10 ثوانٍ", "15 ثانية", "20 ثانية", "30 ثانية"};
+    public static final String[] SEEK_SECONDS_LABELS = new String[]{T.tr("3 ثوانٍ", "3 seconds"), T.tr("5 ثوانٍ", "5 seconds"), T.tr("10 ثوانٍ", "10 seconds"), T.tr("15 ثانية", "15 seconds"), T.tr("20 ثانية", "20 seconds"), T.tr("30 ثانية", "30 seconds")};
 
     public static final int[] SCRUB_WINDOW_OPTIONS = new int[]{30, 60, 120, 300, 600};
-    public static final String[] SCRUB_WINDOW_LABELS = new String[]{"30 ثانية", "60 ثانية (دقيقة)", "120 ثانية (دقيقتان)", "300 ثانية (5 دقائق)", "600 ثانية (10 دقائق)"};
+    public static final String[] SCRUB_WINDOW_LABELS = new String[]{T.tr("30 ثانية", "30 seconds"), T.tr("60 ثانية (دقيقة)", "60 seconds (1 minute)"), T.tr("120 ثانية (دقيقتان)", "120 seconds (2 minutes)"), T.tr("300 ثانية (5 دقائق)", "300 seconds (5 minutes)"), T.tr("600 ثانية (10 دقائق)", "600 seconds (10 minutes)")};
 
     private final SharedPreferences sp;
 
@@ -614,7 +615,7 @@ public class SettingsStore {
                 return SEEK_SECONDS_LABELS[i];
             }
         }
-        return seconds + " ثوانٍ";
+        return seconds + T.tr(" ثوانٍ", " seconds");
     }
 
     public static String formatScrubWindow(int seconds) {
@@ -623,7 +624,7 @@ public class SettingsStore {
                 return SCRUB_WINDOW_LABELS[i];
             }
         }
-        return seconds + " ثانية";
+        return seconds + T.tr(" ثانية", " seconds");
     }
 
     public static float getNextSpeed(float currentSpeed) {

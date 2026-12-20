@@ -14,6 +14,7 @@ import java.io.FileOutputStream;
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * Generates and shares cross-platform Web Player pages for iOS (Safari), macOS, Windows, and Android.
@@ -50,24 +51,24 @@ public class WatchPartyWebPlayer {
 
     public static String buildFullShareMessage(String roomId, String videoUrl, String videoTitle) {
         StringBuilder sb = new StringBuilder();
-        sb.append("🍿 انضم معي للمشاهدة الجماعية المتزامنة على MyPlyr!\n");
+        sb.append(T.tr("🍿 انضم معي للمشاهدة الجماعية المتزامنة على MyPlyr!\n", "🍿 Join me for a synchronized watch party on MyPlyr!\n"));
         if (videoTitle != null && !videoTitle.isEmpty()) {
             sb.append("🎬 ").append(videoTitle).append("\n");
         }
-        sb.append("🔑 رمز الغرفة: ").append(roomId).append("\n\n");
+        sb.append(T.tr("🔑 رمز الغرفة: ", "🔑 Room code: ")).append(roomId).append("\n\n");
 
         String webUrl = getShareableWebUrl(roomId, videoUrl, videoTitle);
         String lanUrl = LocalPartyServer.getLanUrl();
 
-        sb.append("👇 اضغط على الرابط للمشاهدة فوراً بالمتصفح (آيفون / أندرويد / كمبيوتر):\n")
+        sb.append(T.tr("👇 اضغط على الرابط للمشاهدة فوراً بالمتصفح (آيفون / أندرويد / كمبيوتر):\n", "👇 Tap the link to watch right away in the browser (iPhone / Android / desktop):\n"))
           .append(webUrl).append("\n\n");
 
         if (lanUrl != null) {
-            sb.append("📶 لأجهزة نفس شبكة الواي فاي:\n")
+            sb.append(T.tr("📶 لأجهزة نفس شبكة الواي فاي:\n", "📶 For devices on the same Wi-Fi network:\n"))
               .append(lanUrl).append("\n\n");
         }
 
-        sb.append("💡 افتح الرابط واضغط 'انضمام' للمشاهدة المتزامنة فوراً 🍿");
+        sb.append(T.tr("💡 افتح الرابط واضغط 'انضمام' للمشاهدة المتزامنة فوراً 🍿", "💡 Open the link and tap 'Join' to watch in sync right away 🍿"));
         return sb.toString();
     }
 
@@ -90,14 +91,14 @@ public class WatchPartyWebPlayer {
             );
 
             String webUrl = getShareableWebUrl(roomId, videoUrl, videoTitle);
-            String shareSubject = "مشغل المشاهدة الجماعية - " + (videoTitle != null ? videoTitle : "MyPlyr");
-            String shareBody = "🍿 دعوة للمشاهدة الجماعية على MyPlyr\n" +
+            String shareSubject = T.tr("مشغل المشاهدة الجماعية - ", "Watch party player - ") + (videoTitle != null ? videoTitle : "MyPlyr");
+            String shareBody = T.tr("🍿 دعوة للمشاهدة الجماعية على MyPlyr\n", "🍿 Watch party invite on MyPlyr\n") +
                     (videoTitle != null && !videoTitle.isEmpty() ? "🎬 " + videoTitle + "\n" : "") +
-                    "🔑 رمز الغرفة: " + roomId + "\n\n" +
-                    "🌐 الرابط المباشر للآيفون (انقر للفتح فوراً في Safari):\n" +
+                    T.tr("🔑 رمز الغرفة: ", "🔑 Room code: ") + roomId + "\n\n" +
+                    T.tr("🌐 الرابط المباشر للآيفون (انقر للفتح فوراً في Safari):\n", "🌐 Direct link for iPhone (tap to open right away in Safari):\n") +
                     webUrl + "\n\n" +
-                    "📁 إذا استلمت ملف HTML:\n" +
-                    "على الآيفون، اضغط زر المشاركة (📤) ثم اختر 'فتح في Safari' 🌐";
+                    T.tr("📁 إذا استلمت ملف HTML:\n", "📁 If you received an HTML file:\n") +
+                    T.tr("على الآيفون، اضغط زر المشاركة (📤) ثم اختر 'فتح في Safari' 🌐", "On the iPhone, tap the Share button (📤), then choose 'Open in Safari' 🌐");
 
             Intent intent = new Intent(Intent.ACTION_SEND);
             intent.setType("text/html");
@@ -107,7 +108,7 @@ public class WatchPartyWebPlayer {
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             intent.setClipData(android.content.ClipData.newRawUri("HTML", contentUri));
 
-            context.startActivity(Intent.createChooser(intent, "إرسال مشغل الويب للآيفون"));
+            context.startActivity(Intent.createChooser(intent, T.tr("إرسال مشغل الويب للآيفون", "Send the web player to iPhone")));
         } catch (Exception e) {
             Toast.makeText(context, context.getString(R.string.ui_failed_create_player, String.valueOf(e.getMessage())), Toast.LENGTH_SHORT).show();
         }
@@ -143,7 +144,7 @@ public class WatchPartyWebPlayer {
     public static String getSelfContainedHtml(String roomId, String videoUrl, String videoTitle) {
         String rawRoom = (roomId != null && !roomId.trim().isEmpty()) ? roomId.trim() : "WP-1001";
         String rawUrl = (videoUrl != null) ? videoUrl.trim() : "";
-        String rawTitle = (videoTitle != null && !videoTitle.trim().isEmpty()) ? videoTitle.trim() : "مشاهدة متزامنة";
+        String rawTitle = (videoTitle != null && !videoTitle.trim().isEmpty()) ? videoTitle.trim() : T.tr("مشاهدة متزامنة", "Synchronized playback");
         String safeTitleHtml = escapeHtml(rawTitle);
         String safeRoomHtml = escapeHtml(rawRoom);
         String safeRoomJs = escapeJsString(rawRoom);
@@ -199,16 +200,16 @@ public class WatchPartyWebPlayer {
                 "        <div class=\"room-badge\"><div class=\"status-dot\" id=\"statusDot\"></div><span id=\"roomCodeText\">" + safeRoomHtml + "</span></div>\n" +
                 "    </header>\n" +
                 "    <div class=\"player-wrap\" id=\"playerWrap\">\n" +
-                "        <div class=\"sync-badge\" id=\"syncStatus\"><span id=\"syncIcon\">🟡</span> <span id=\"syncText\">جاري الاتصال...</span></div>\n" +
-                "        <div class=\"drift-indicator\" id=\"driftIndicator\">مزامنة السرعة ⚡</div>\n" +
+                T.tr("        <div class=\"sync-badge\" id=\"syncStatus\"><span id=\"syncIcon\">🟡</span> <span id=\"syncText\">جاري الاتصال...</span></div>\n", "        <div class=\"sync-badge\" id=\"syncStatus\"><span id=\"syncIcon\">🟡</span> <span id=\"syncText\">Connecting...</span></div>\n") +
+                T.tr("        <div class=\"drift-indicator\" id=\"driftIndicator\">مزامنة السرعة ⚡</div>\n", "        <div class=\"drift-indicator\" id=\"driftIndicator\">Speed sync ⚡</div>\n") +
                 "        <div class=\"chat-toast\" id=\"chatToast\"></div>\n" +
-                "        <div class=\"resume-banner\" id=\"resumeBanner\" onclick=\"unlockAndResume()\">▶ انقر للاستئناف</div>\n" +
+                T.tr("        <div class=\"resume-banner\" id=\"resumeBanner\" onclick=\"unlockAndResume()\">▶ انقر للاستئناف</div>\n", "        <div class=\"resume-banner\" id=\"resumeBanner\" onclick=\"unlockAndResume()\">▶ Tap to resume</div>\n") +
                 "        <div class=\"join-overlay\" id=\"joinOverlay\">\n" +
                 "            <div class=\"join-card\">\n" +
                 "                <div style=\"font-size: 48px;\">🍿</div>\n" +
-                "                <h2>مشاهدة جماعية متزامنة</h2>\n" +
-                "                <p>انقر للانضمام وتفعيل الصوت والمشاهدة المتزامنة لحظياً مع المضيف.</p>\n" +
-                "                <button class=\"btn-unlock\" id=\"btnJoin\" onclick=\"unlockPlayback()\">🚀 انضمام وتفعيل التشغيل</button>\n" +
+                T.tr("                <h2>مشاهدة جماعية متزامنة</h2>\n", "                <h2>Synchronized watch party</h2>\n") +
+                T.tr("                <p>انقر للانضمام وتفعيل الصوت والمشاهدة المتزامنة لحظياً مع المضيف.</p>\n", "                <p>Tap to join, enable sound and watch in sync with the host instantly.</p>\n") +
+                T.tr("                <button class=\"btn-unlock\" id=\"btnJoin\" onclick=\"unlockPlayback()\">🚀 انضمام وتفعيل التشغيل</button>\n", "                <button class=\"btn-unlock\" id=\"btnJoin\" onclick=\"unlockPlayback()\">🚀 Join and start playback</button>\n") +
                 "            </div>\n" +
                 "        </div>\n" +
                 "        <video id=\"videoPlayer\" controls playsinline webkit-playsinline preload=\"metadata\"></video>\n" +
@@ -336,7 +337,7 @@ public class WatchPartyWebPlayer {
                 "        \n" +
                 "        video.addEventListener('error', () => {\n" +
                 "            log('Video error event:', video.error);\n" +
-                "            updateConnectionStatus('error', 'تعذر تشغيل الفيديو، تأكد من صحة الرابط');\n" +
+                T.tr("            updateConnectionStatus('error', 'تعذر تشغيل الفيديو، تأكد من صحة الرابط');\n", "            updateConnectionStatus('error', 'Could not play the video, check that the link is valid');\n") +
                 "        });\n" +
                 "        \n" +
                 "        video.addEventListener('pause', () => {\n" +
@@ -379,14 +380,14 @@ public class WatchPartyWebPlayer {
                 "            \n" +
                 "            const sseUrl = 'https://ntfy.sh/' + topic + '/sse';\n" +
                 "            log('Connecting SSE to:', sseUrl);\n" +
-                "            updateConnectionStatus('connecting', 'جاري الاتصال...');\n" +
+                T.tr("            updateConnectionStatus('connecting', 'جاري الاتصال...');\n", "            updateConnectionStatus('connecting', 'Connecting...');\n") +
                 "            \n" +
                 "            try {\n" +
                 "                eventSource = new EventSource(sseUrl);\n" +
                 "                \n" +
                 "                eventSource.onopen = () => {\n" +
                 "                    log('SSE connection open');\n" +
-                "                    updateConnectionStatus('connected', 'متصل ومتزامن مع المضيف ✓');\n" +
+                T.tr("                    updateConnectionStatus('connected', 'متصل ومتزامن مع المضيف ✓');\n", "                    updateConnectionStatus('connected', 'Connected and in sync with the host ✓');\n") +
                 "                    publish({ action: 'join', sender: 'Safari/Web' });\n" +
                 "                    requestResync();\n" +
                 "                };\n" +
@@ -400,7 +401,7 @@ public class WatchPartyWebPlayer {
                 "                \n" +
                 "                eventSource.onerror = (err) => {\n" +
                 "                    log('SSE error:', err);\n" +
-                "                    updateConnectionStatus('reconnecting', 'جاري إعادة الاتصال...');\n" +
+                T.tr("                    updateConnectionStatus('reconnecting', 'جاري إعادة الاتصال...');\n", "                    updateConnectionStatus('reconnecting', 'Reconnecting...');\n") +
                 "                    eventSource.close();\n" +
                 "                    eventSource = null;\n" +
                 "                    reconnectTimer = setTimeout(connectRealtime, 2500);\n" +
@@ -440,7 +441,7 @@ public class WatchPartyWebPlayer {
                 "            } else if (data.action === 'emoji') {\n" +
                 "                spawnFloatingEmoji(data.emoji || '🔥');\n" +
                 "            } else if (data.action === 'chat') {\n" +
-                "                showChatToast((data.sender || 'صديق') + ': ' + (data.message || ''));\n" +
+                T.tr("                showChatToast((data.sender || 'صديق') + ': ' + (data.message || ''));\n", "                showChatToast((data.sender || 'Friend') + ': ' + (data.message || ''));\n") +
                 "            } else if (data.action === 'join') {\n" +
                 "                spawnFloatingEmoji('🎉');\n" +
                 "            }\n" +

@@ -17,6 +17,7 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.List;
+import com.myplyr.mobile.i18n.T;
 
 public class DownloadAdapter extends RecyclerView.Adapter<DownloadAdapter.ViewHolder> {
 
@@ -57,7 +58,7 @@ public class DownloadAdapter extends RecyclerView.Adapter<DownloadAdapter.ViewHo
         JSONObject item = items.get(position);
         Context ctx = holder.itemView.getContext();
 
-        String title = item.optString("title", "فيديو محمل");
+        String title = item.optString("title", T.tr("فيديو محمل", "Downloaded video"));
         int status = item.optInt("status", DownloadStore.STATUS_PENDING);
         long downloaded = item.optLong("downloadedBytes", 0);
         long total = item.optLong("totalBytes", 0);

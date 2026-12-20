@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * Pure-Java helper for cleaning noisy IPTV episode/series titles and formatting
@@ -37,30 +38,30 @@ public final class EpisodeTitleHelper {
                 return String.format(Locale.US, "S%02dE%02d", seasonNum, episodeNum);
             }
             if (episodeNum > 0) {
-                return "الحلقة " + episodeNum;
+                return T.tr("الحلقة ", "Episode ") + episodeNum;
             }
             if (seasonNum > 0) {
-                return "الموسم " + seasonNum;
+                return T.tr("الموسم ", "Season ") + seasonNum;
             }
             return "";
         }
 
         public String arabicBadge() {
             if (seasonNum > 0 && episodeNum > 0) {
-                return "الموسم " + seasonNum + " · الحلقة " + episodeNum;
+                return T.tr("الموسم ", "Season ") + seasonNum + T.tr(" · الحلقة ", " · Episode ") + episodeNum;
             }
             if (episodeNum > 0) {
-                return "الحلقة " + episodeNum;
+                return T.tr("الحلقة ", "Episode ") + episodeNum;
             }
             if (seasonNum > 0) {
-                return "الموسم " + seasonNum;
+                return T.tr("الموسم ", "Season ") + seasonNum;
             }
             return "";
         }
 
         public String arabicBadgeWithCode() {
             if (seasonNum > 0 && episodeNum > 0) {
-                return "الموسم " + seasonNum + " · الحلقة " + episodeNum + " (" + shortCode() + ")";
+                return T.tr("الموسم ", "Season ") + seasonNum + T.tr(" · الحلقة ", " · Episode ") + episodeNum + " (" + shortCode() + ")";
             }
             return arabicBadge();
         }
@@ -437,29 +438,29 @@ public final class EpisodeTitleHelper {
     }
 
     public static String formatRemainingArabic(long remainingMs) {
-        if (remainingMs <= 0L) return "أقل من دقيقة";
+        if (remainingMs <= 0L) return T.tr("أقل من دقيقة", "Less than a minute");
         long totalMin = remainingMs / 60000L;
-        if (totalMin < 1L) return "أقل من دقيقة";
+        if (totalMin < 1L) return T.tr("أقل من دقيقة", "Less than a minute");
         long hours = totalMin / 60L;
         long mins = totalMin % 60L;
         if (hours > 0L) {
-            if (mins > 0L) return hours + " س " + mins + " د";
-            return hours + " س";
+            if (mins > 0L) return hours + T.tr(" س ", " h ") + mins + T.tr(" د", " min");
+            return hours + T.tr(" س", " h");
         }
-        return totalMin + " د";
+        return totalMin + T.tr(" د", " min");
     }
 
     public static String formatProgressSummary(long posMs, long durMs) {
         if (durMs > 0L && posMs >= (long) (durMs * 0.90)) {
-            return "✓ مكتمل";
+            return T.tr("✓ مكتمل", "✓ Completed");
         }
         if (durMs > 0L && posMs > 0L) {
             long rem = Math.max(0L, durMs - posMs);
             return formatTimeCompact(posMs) + " / " + formatTimeCompact(durMs)
-                    + " · متبقي " + formatRemainingArabic(rem);
+                    + T.tr(" · متبقي ", " · remaining ") + formatRemainingArabic(rem);
         }
         if (posMs > 0L) {
-            return "عند " + formatTimeCompact(posMs);
+            return T.tr("عند ", "At ") + formatTimeCompact(posMs);
         }
         return "";
     }

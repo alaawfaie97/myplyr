@@ -34,6 +34,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * Optional Trakt.tv OAuth Device Code & Watched History Sync bottom-sheet dialog:
@@ -259,7 +260,7 @@ public final class TraktDialog {
             if (isUiGone() || session != pollToken.get()) return;
             if (SystemClock.elapsedRealtime() >= deadlineMs) {
                 pbPoll.setVisibility(View.GONE);
-                tvPollStatus.setText(activity.getString(R.string.stremio_trakt_error, "انتهت صلاحية الرمز"));
+                tvPollStatus.setText(activity.getString(R.string.stremio_trakt_error, T.tr("انتهت صلاحية الرمز", "The code expired")));
                 return;
             }
             executor.execute(() -> {
@@ -287,7 +288,7 @@ public final class TraktDialog {
                         return;
                     }
                     pbPoll.setVisibility(View.GONE);
-                    String err = !res.error.isEmpty() ? res.error : "فشل الربط";
+                    String err = !res.error.isEmpty() ? res.error : T.tr("فشل الربط", "Linking failed");
                     tvPollStatus.setText(activity.getString(R.string.stremio_trakt_error, err));
                     Toast.makeText(activity,
                             activity.getString(R.string.stremio_trakt_error, err),

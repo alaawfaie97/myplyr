@@ -50,6 +50,7 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function3;
 import androidx.annotation.OptIn;
 import androidx.media3.common.util.UnstableApi;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * Universal background download service powered by yt-dlp & bundled FFmpeg.
@@ -221,7 +222,7 @@ public class DownloadService extends Service {
             return;
         }
 
-        String displayTitle = (title != null && !title.trim().isEmpty()) ? title.trim() : "فيديو";
+        String displayTitle = (title != null && !title.trim().isEmpty()) ? title.trim() : T.tr("فيديو", "Video");
         File dir = getDownloadsDir();
 
         DownloadStore.getInstance(this).addOrUpdate(
@@ -341,7 +342,7 @@ public class DownloadService extends Service {
             return;
         }
 
-        String title = obj.optString("title", "فيديو محمل");
+        String title = obj.optString("title", T.tr("فيديو محمل", "Downloaded video"));
         String format = obj.optString("format", null);
         boolean audioOnly = "true".equalsIgnoreCase(obj.optString("audioOnly", "false"));
         String iconUrl = obj.optString("iconUrl");
@@ -376,7 +377,7 @@ public class DownloadService extends Service {
             checkStopService();
             return;
         }
-        String title = obj.optString("title", "فيديو محمل");
+        String title = obj.optString("title", T.tr("فيديو محمل", "Downloaded video"));
         String url = obj.optString("url", "");
         String iconUrl = obj.optString("iconUrl", "");
         String targetQuality = intent.getStringExtra(EXTRA_TARGET_QUALITY);
@@ -390,7 +391,7 @@ public class DownloadService extends Service {
         DownloadStore.getInstance(this).setMeta(id, "stage", "compressing");
         DownloadStore.getInstance(this).setMeta(id, "pct", "0");
 
-        ensureForeground(title, "جاري الضغط إلى " + targetQuality + "p...");
+        ensureForeground(title, T.tr("جاري الضغط إلى ", "Compressing to ") + targetQuality + "p...");
 
         DownloadTask task = new DownloadTask(id, title, url, null, false, iconUrl, targetQuality, Collections.emptyMap(), f, getDownloadsDir());
         synchronized (serviceStateLock) {
@@ -747,7 +748,7 @@ public class DownloadService extends Service {
                     Log.i(TAG, "Download completed successfully: " + finalPath + " (" + size + " bytes)");
                     return true;
                 } else if (isRetry) {
-                    fail("تعذر العثور على الملف المحمل");
+                    fail(T.tr("تعذر العثور على الملف المحمل", "Couldn't find the downloaded file"));
                 }
                 return false;
 
@@ -757,9 +758,9 @@ public class DownloadService extends Service {
             } catch (Exception e) {
                 Log.e(TAG, "Download failed (retry=" + isRetry + "): " + e.getMessage(), e);
                 if (isRetry) {
-                    String msg = e.getMessage() != null ? e.getMessage() : "خطأ غير معروف";
+                    String msg = e.getMessage() != null ? e.getMessage() : T.tr("خطأ غير معروف", "Unknown error");
                     if (msg.contains("Sign in")) {
-                        msg = "الفيديو يتطلب تسجيل الدخول أو تأكيد العمر";
+                        msg = T.tr("الفيديو يتطلب تسجيل الدخول أو تأكيد العمر", "The video requires signing in or age verification");
                     }
                     fail(msg);
                 }
@@ -936,7 +937,7 @@ public class DownloadService extends Service {
                 }
 
                 if (rawSubText != null && !rawSubText.trim().isEmpty() && !isCancelled) {
-                    updateNotificationMessage(title, "جاري دمج الترجمة المتزامنة مع الحلقة...");
+                    updateNotificationMessage(title, T.tr("جاري دمج الترجمة المتزامنة مع الحلقة...", "Muxing the synced subtitle into the episode..."));
                     SubtitleSyncEngine.SyncMuxOutcome muxOut = SubtitleSyncEngine.muxSyncedSubtitleIntoFileSync(
                             DownloadService.this,
                             outputFile,
@@ -1325,7 +1326,7 @@ public class DownloadService extends Service {
 
         NotificationCompat.Builder builder = new NotificationCompat.Builder(this, CHANNEL_ID)
                 .setContentTitle(title)
-                .setContentText(progress > 0 ? getString(R.string.download_status_downloading, progress) : "جاري التحميل...")
+                .setContentText(progress > 0 ? getString(R.string.download_status_downloading, progress) : T.tr("جاري التحميل...", "Downloading..."))
                 .setSmallIcon(R.drawable.ic_download)
                 .setContentIntent(pi)
                 .setOngoing(true)
@@ -1347,7 +1348,7 @@ public class DownloadService extends Service {
 
         NotificationCompat.Builder builder = new NotificationCompat.Builder(this, CHANNEL_ID)
                 .setContentTitle(title)
-                .setContentText("جاري الضغط إلى " + targetH + "p... " + Math.max(0, progress) + "%")
+                .setContentText(T.tr("جاري الضغط إلى ", "Compressing to ") + targetH + "p... " + Math.max(0, progress) + "%")
                 .setSmallIcon(R.drawable.ic_download)
                 .setContentIntent(pi)
                 .setOngoing(true)

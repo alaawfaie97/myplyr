@@ -89,12 +89,13 @@ import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import com.myplyr.mobile.i18n.T
 
 data class SettingsUiState(
     val themeId: String = SettingsStore.THEME_DEFAULT,
     val isArabicEdition: Boolean = ArabicContent.enabled(),
     val statsWatchedText: String = "",
-    val statsWatchTimeText: String = "0 د",
+    val statsWatchTimeText: String = T.tr("0 د", "0m"),
     val cacheSummaryText: String = "",
     val isCleaningCache: Boolean = false,
     val defaultSpeed: Float = 1.0f,
@@ -254,7 +255,7 @@ object SettingsComposeHost {
                 if (rem >= 0 && allowed > 0) {
                     append(" · ").append(rem).append('/').append(allowed)
                 } else if (allowed > 0) {
-                    append(" · ").append(allowed).append("/يوم")
+                    append(" · ").append(allowed).append(T.tr("/يوم", "/day"))
                 }
             }
         } else {
@@ -264,7 +265,7 @@ object SettingsComposeHost {
         val sm = SyncManager(context)
         val lastSync = sm.lastSyncTime
         val lastSyncText = if (lastSync > 0L) {
-            "آخر مزامنة: " + SimpleDateFormat("yyyy/MM/dd • HH:mm", Locale.getDefault()).format(Date(lastSync))
+            T.tr("آخر مزامنة: ", "Last sync: ") + SimpleDateFormat("yyyy/MM/dd • HH:mm", Locale.getDefault()).format(Date(lastSync))
         } else {
             context.getString(R.string.ui_sync)
         }
@@ -323,7 +324,7 @@ object SettingsComposeHost {
         } else "..."
         val watchTimeText = if (statsSnapshot != null) {
             CacheStatsHelper.formatWatchTime(statsSnapshot.totalWatchMs)
-        } else "0 د"
+        } else T.tr("0 د", "0m")
         val cacheText = if (statsSnapshot != null) {
             context.getString(
                 R.string.settings_cache_summary_val,
@@ -1320,15 +1321,15 @@ fun SettingsComposeScreen(
 
     activeRestoreConfirm?.let { (root, c) ->
         val summary = buildString {
-            append("محتوى النسخة (صيغة ").append(root.optInt("format", 2)).append("):\n")
-            append("• الاشتراكات: ").append(c.subscriptions).append('\n')
-            append("• المفضلة: ").append(c.favorites + c.favoritesBySub).append('\n')
-            append("• السجل: ").append(c.history).append('\n')
-            append("• الباقات المخصصة: ").append(c.bouquets).append('\n')
-            append("• الروابط: ").append(c.links)
+            append(T.tr("محتوى النسخة (صيغة ", "Backup content (format ")).append(root.optInt("format", 2)).append("):\n")
+            append(T.tr("• الاشتراكات: ", "• Subscriptions: ")).append(c.subscriptions).append('\n')
+            append(T.tr("• المفضلة: ", "• Favorites: ")).append(c.favorites + c.favoritesBySub).append('\n')
+            append(T.tr("• السجل: ", "• History: ")).append(c.history).append('\n')
+            append(T.tr("• الباقات المخصصة: ", "• Custom bouquets: ")).append(c.bouquets).append('\n')
+            append(T.tr("• الروابط: ", "• Links: ")).append(c.links)
             if (c.stremioAddons > 0 || c.stremioLibrary > 0) {
-                append("\n• Stremio: ").append(c.stremioAddons).append(" إضافات / ")
-                    .append(c.stremioLibrary).append(" مكتبة")
+                append("\n• Stremio: ").append(c.stremioAddons).append(T.tr(" إضافات / ", " addons / "))
+                    .append(c.stremioLibrary).append(T.tr(" مكتبة", " library"))
             }
         }
         AlertDialog(

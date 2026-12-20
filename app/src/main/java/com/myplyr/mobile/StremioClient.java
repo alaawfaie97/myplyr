@@ -43,6 +43,7 @@ import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * OkHttp-based Stremio Addon Protocol v3 client supporting manifest loading, catalogs,
@@ -319,18 +320,18 @@ public final class StremioClient {
     public static StremioModels.AddonManifest fetchManifest(@NonNull String url) throws IOException {
         String normalized = normalizeManifestUrl(url);
         if (normalized.isEmpty()) {
-            throw new IOException("رابط الإضافة فارغ أو غير صالح");
+            throw new IOException(T.tr("رابط الإضافة فارغ أو غير صالح", "Add-on URL is empty or invalid"));
         }
         String body = httpGetString(HTTP_CLIENT, normalized);
         try {
             JSONObject obj = new JSONObject(body);
             StremioModels.AddonManifest manifest = StremioModels.AddonManifest.fromJson(obj, normalized, true);
             if (manifest == null) {
-                throw new IOException("ملف manifest.json غير صالح");
+                throw new IOException(T.tr("ملف manifest.json غير صالح", "manifest.json is invalid"));
             }
             return manifest;
         } catch (JSONException e) {
-            throw new IOException("تعذر قراءة manifest.json: " + e.getMessage(), e);
+            throw new IOException(T.tr("تعذر قراءة manifest.json: ", "Couldn't read manifest.json: ") + e.getMessage(), e);
         }
     }
 
@@ -494,11 +495,11 @@ public final class StremioClient {
             } catch (IOException e) {
                 lastErr = e;
             } catch (JSONException e) {
-                lastErr = new IOException("تعذر قراءة بيانات المحتوى", e);
+                lastErr = new IOException(T.tr("تعذر قراءة بيانات المحتوى", "Couldn't read the content data"), e);
             }
         }
         if (lastErr != null) throw lastErr;
-        throw new IOException("لم يتم العثور على تفاصيل لهذا المحتوى");
+        throw new IOException(T.tr("لم يتم العثور على تفاصيل لهذا المحتوى", "No details found for this content"));
     }
 
     // =========================================================================
@@ -1045,7 +1046,7 @@ public final class StremioClient {
                                                @NonNull StremioModels.StremioSubtitle sub,
                                                long entryId) throws IOException {
         if (sub.url.isEmpty()) {
-            throw new IOException("رابط الترجمة فارغ");
+            throw new IOException(T.tr("رابط الترجمة فارغ", "Subtitle URL is empty"));
         }
         Request req = new Request.Builder()
                 .url(sub.url)
@@ -1056,17 +1057,17 @@ public final class StremioClient {
         byte[] rawBytes;
         try (Response response = HTTP_CLIENT.newCall(req).execute()) {
             if (!response.isSuccessful()) {
-                throw new IOException("فشل تحميل الترجمة (HTTP " + response.code() + ")");
+                throw new IOException(T.tr("فشل تحميل الترجمة (HTTP ", "Subtitle download failed (HTTP ") + response.code() + ")");
             }
             ResponseBody body = response.body();
             if (body == null) {
-                throw new IOException("محتوى الترجمة فارغ");
+                throw new IOException(T.tr("محتوى الترجمة فارغ", "Subtitle content is empty"));
             }
             rawBytes = readLimitedBytes(body.byteStream(), MAX_SUBTITLE_BYTES);
         }
 
         if (rawBytes.length == 0) {
-            throw new IOException("ملف الترجمة فارغ");
+            throw new IOException(T.tr("ملف الترجمة فارغ", "Subtitle file is empty"));
         }
 
         // Decompress raw .gz payload if server did not send Content-Encoding: gzip
@@ -1076,7 +1077,7 @@ public final class StremioClient {
 
         String decoded = SubtitleTextUtil.decode(rawBytes);
         if (!isValidSubtitleContent(decoded)) {
-            throw new IOException("الملف المحمّل ليس ترجمة صالحة");
+            throw new IOException(T.tr("الملف المحمّل ليس ترجمة صالحة", "The downloaded file isn't a valid subtitle"));
         }
 
         String ext = detectSubtitleExtension(sub.url, sub.label, decoded);
@@ -1163,7 +1164,7 @@ public final class StremioClient {
             @NonNull String password) throws IOException {
         String cleanEmail = email.trim();
         if (cleanEmail.isEmpty() || password.isEmpty()) {
-            throw new IOException("أدخل البريد الإلكتروني وكلمة المرور");
+            throw new IOException(T.tr("أدخل البريد الإلكتروني وكلمة المرور", "Enter the email and password"));
         }
 
         // 1. Login
@@ -1187,10 +1188,10 @@ public final class StremioClient {
             JSONObject result = loginRoot.optJSONObject("result");
             authKey = result != null ? StremioModels.safeStr(result.optString("authKey", "")) : "";
             if (authKey.isEmpty()) {
-                throw new IOException("فشل تسجيل الدخول إلى حساب Stremio");
+                throw new IOException(T.tr("فشل تسجيل الدخول إلى حساب Stremio", "Couldn't sign in to the Stremio account"));
             }
         } catch (JSONException e) {
-            throw new IOException("استجابة غير صالحة من خادم Stremio", e);
+            throw new IOException(T.tr("استجابة غير صالحة من خادم Stremio", "Invalid response from the Stremio server"), e);
         }
 
         // 2. Fetch Addon Collection
@@ -1211,7 +1212,7 @@ public final class StremioClient {
     public static List<StremioModels.AddonManifest> parseAddonCollectionResponse(@Nullable String json)
             throws IOException {
         if (json == null || json.trim().isEmpty()) {
-            throw new IOException("استجابة فارغة من خادم Stremio");
+            throw new IOException(T.tr("استجابة فارغة من خادم Stremio", "Empty response from the Stremio server"));
         }
         try {
             JSONObject root = new JSONObject(json);
@@ -1237,7 +1238,7 @@ public final class StremioClient {
             }
             return out;
         } catch (JSONException e) {
-            throw new IOException("تعذر قراءة قائمة إضافات Stremio: " + e.getMessage(), e);
+            throw new IOException(T.tr("تعذر قراءة قائمة إضافات Stremio: ", "Couldn't read the Stremio add-on list: ") + e.getMessage(), e);
         }
     }
 
@@ -1316,7 +1317,7 @@ public final class StremioClient {
             if (n == 0) continue;
             total += n;
             if (total > maxBytes) {
-                throw new IOException("حجم ملف الترجمة يتجاوز الحد المسموح");
+                throw new IOException(T.tr("حجم ملف الترجمة يتجاوز الحد المسموح", "Subtitle file size exceeds the allowed limit"));
             }
             bos.write(buf, 0, n);
         }

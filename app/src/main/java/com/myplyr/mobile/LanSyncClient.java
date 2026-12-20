@@ -27,6 +27,7 @@ import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * Cross-device LAN Sync client implementing {@code MYPLYR_SYNC_V1} (PC &lt;-&gt; Android):
@@ -255,7 +256,7 @@ public final class LanSyncClient {
         JSONObject payload = getJson(target.baseUrl + "/sync/v1/export", target.pin);
         String fmt = payload.optString("format", "");
         if (!fmt.isEmpty() && !LanSyncServer.FORMAT_V1.equals(fmt)) {
-            throw new IOException("صيغة مزامنة غير مدعومة: " + fmt);
+            throw new IOException(T.tr("صيغة مزامنة غير مدعومة: ", "Unsupported sync format: ") + fmt);
         }
         return payload;
     }
@@ -266,7 +267,7 @@ public final class LanSyncClient {
         JSONObject resp = postJson(target.baseUrl + "/sync/v1/import", target.pin, payload);
         if (!resp.optBoolean("ok", false)) {
             String err = StremioModels.safeStr(resp.optString("error", ""));
-            throw new IOException(!err.isEmpty() ? err : "فشل إرسال البيانات للجهاز الآخر");
+            throw new IOException(!err.isEmpty() ? err : T.tr("فشل إرسال البيانات للجهاز الآخر", "Failed to send data to the other device"));
         }
         return SyncCounts.fromJson(resp.optJSONObject("merged"));
     }
@@ -674,7 +675,7 @@ public final class LanSyncClient {
         ResponseBody rb = resp.body();
         String text = rb != null ? rb.string() : "";
         if (code == 401) {
-            throw new IOException("رمز PIN غير صحيح (401)");
+            throw new IOException(T.tr("رمز PIN غير صحيح (401)", "Incorrect PIN (401)"));
         }
         if (!resp.isSuccessful()) {
             String errMsg = "";
@@ -689,7 +690,7 @@ public final class LanSyncClient {
         try {
             return new JSONObject(text);
         } catch (JSONException e) {
-            throw new IOException("استجابة JSON غير صالحة من الجهاز الآخر", e);
+            throw new IOException(T.tr("استجابة JSON غير صالحة من الجهاز الآخر", "Invalid JSON response from the other device"), e);
         }
     }
 

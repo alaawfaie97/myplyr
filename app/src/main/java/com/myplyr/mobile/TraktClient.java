@@ -28,6 +28,7 @@ import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * Optional Trakt.tv API v2 client supporting Device Code OAuth, token refresh,
@@ -188,7 +189,7 @@ public final class TraktClient {
         String cleanId = StremioModels.safeStr(clientId);
         String cleanSecret = StremioModels.safeStr(clientSecret);
         if (cleanId.isEmpty()) {
-            return new DeviceAuthCode(false, "", "", "", 0, 5, "أدخل Trakt Client ID");
+            return new DeviceAuthCode(false, "", "", "", 0, 5, T.tr("أدخل Trakt Client ID", "Enter the Trakt Client ID"));
         }
         synchronized (lock) {
             prefs.edit()
@@ -216,7 +217,7 @@ public final class TraktClient {
             String text = rb != null ? rb.string() : "";
             if (!resp.isSuccessful()) {
                 return new DeviceAuthCode(false, "", "", "", 0, 5,
-                        "تعذر بدء ربط Trakt (HTTP " + resp.code() + ")");
+                        T.tr("تعذر بدء ربط Trakt (HTTP ", "Could not start Trakt linking (HTTP ") + resp.code() + ")");
             }
             JSONObject obj = new JSONObject(text);
             String deviceCode = StremioModels.safeStr(obj.optString("device_code", ""));
@@ -225,12 +226,12 @@ public final class TraktClient {
             int expiresIn = obj.optInt("expires_in", 600);
             int interval = obj.optInt("interval", 5);
             if (deviceCode.isEmpty() || userCode.isEmpty()) {
-                return new DeviceAuthCode(false, "", "", "", 0, 5, "استجابة غير صالحة من Trakt");
+                return new DeviceAuthCode(false, "", "", "", 0, 5, T.tr("استجابة غير صالحة من Trakt", "Invalid response from Trakt"));
             }
             return new DeviceAuthCode(true, deviceCode, userCode, verificationUrl, expiresIn, interval, "");
         } catch (Throwable t) {
             return new DeviceAuthCode(false, "", "", "", 0, 5,
-                    t.getMessage() != null ? t.getMessage() : "خطأ في الاتصال بـ Trakt");
+                    t.getMessage() != null ? t.getMessage() : T.tr("خطأ في الاتصال بـ Trakt", "Error connecting to Trakt"));
         }
     }
 
@@ -240,7 +241,7 @@ public final class TraktClient {
         String clientId = getClientId();
         String clientSecret = getClientSecret();
         if (code.isEmpty() || clientId.isEmpty()) {
-            return new TokenPollResult(false, false, false, false, false, "", "بيانات الربط ناقصة");
+            return new TokenPollResult(false, false, false, false, false, "", T.tr("بيانات الربط ناقصة", "Linking details are incomplete"));
         }
 
         JSONObject body = new JSONObject();
@@ -271,16 +272,16 @@ public final class TraktClient {
                 return new TokenPollResult(false, true, false, false, true, "", "");
             }
             if (httpCode == 410) {
-                return new TokenPollResult(false, false, true, false, false, "", "انتهت صلاحية رمز التفعيل");
+                return new TokenPollResult(false, false, true, false, false, "", T.tr("انتهت صلاحية رمز التفعيل", "The activation code has expired"));
             }
             if (httpCode == 418) {
-                return new TokenPollResult(false, false, false, true, false, "", "تم رفض الربط من حساب Trakt");
+                return new TokenPollResult(false, false, false, true, false, "", T.tr("تم رفض الربط من حساب Trakt", "Linking was denied by the Trakt account"));
             }
             if (httpCode == 404) {
-                return new TokenPollResult(false, false, false, false, false, "", "رمز التفعيل غير صالح");
+                return new TokenPollResult(false, false, false, false, false, "", T.tr("رمز التفعيل غير صالح", "Invalid activation code"));
             }
             if (httpCode == 409) {
-                return new TokenPollResult(false, false, false, false, false, "", "تم استخدام الرمز مسبقاً");
+                return new TokenPollResult(false, false, false, false, false, "", T.tr("تم استخدام الرمز مسبقاً", "The code has already been used"));
             }
             if (!resp.isSuccessful()) {
                 return new TokenPollResult(false, false, false, false, false, "", "HTTP " + httpCode);
@@ -292,7 +293,7 @@ public final class TraktClient {
             long expiresIn = obj.optLong("expires_in", 0L);
             long createdAt = obj.optLong("created_at", System.currentTimeMillis() / 1000L);
             if (accessToken.isEmpty()) {
-                return new TokenPollResult(false, false, false, false, false, "", "لم يتم استلام رمز الوصول");
+                return new TokenPollResult(false, false, false, false, false, "", T.tr("لم يتم استلام رمز الوصول", "No access token was received"));
             }
             long expiresAtSec = expiresIn > 0L ? (createdAt + expiresIn) : 0L;
 
@@ -308,7 +309,7 @@ public final class TraktClient {
             return new TokenPollResult(true, false, false, false, false, username, "");
         } catch (Throwable t) {
             return new TokenPollResult(false, false, false, false, false, "",
-                    t.getMessage() != null ? t.getMessage() : "خطأ أثناء التحقق من التفعيل");
+                    t.getMessage() != null ? t.getMessage() : T.tr("خطأ أثناء التحقق من التفعيل", "Error while checking activation"));
         }
     }
 
@@ -398,13 +399,13 @@ public final class TraktClient {
     @NonNull
     public SyncResult syncWatched() {
         if (!isConnected()) {
-            return new SyncResult(false, 0, 0, 0L, "حساب Trakt غير مرتبط");
+            return new SyncResult(false, 0, 0, 0L, T.tr("حساب Trakt غير مرتبط", "Trakt account is not connected"));
         }
         refreshTokenIfNeeded();
         String clientId = getClientId();
         String accessToken = getAccessToken();
         if (clientId.isEmpty() || accessToken.isEmpty()) {
-            return new SyncResult(false, 0, 0, 0L, "حساب Trakt غير مرتبط");
+            return new SyncResult(false, 0, 0, 0L, T.tr("حساب Trakt غير مرتبط", "Trakt account is not connected"));
         }
 
         try {
@@ -427,7 +428,7 @@ public final class TraktClient {
             return new SyncResult(true, movies.size(), episodes.size(), now, "");
         } catch (Throwable t) {
             return new SyncResult(false, 0, 0, 0L,
-                    t.getMessage() != null ? t.getMessage() : "فشل مزامنة سجل Trakt");
+                    t.getMessage() != null ? t.getMessage() : T.tr("فشل مزامنة سجل Trakt", "Failed to sync the Trakt history"));
         }
     }
 

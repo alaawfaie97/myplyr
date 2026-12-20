@@ -22,6 +22,7 @@ import org.json.JSONObject;
 
 import java.util.List;
 import java.util.WeakHashMap;
+import com.myplyr.mobile.i18n.T;
 
 public class ContinueWatchingAdapter extends RecyclerView.Adapter<ContinueWatchingAdapter.VH> {
 
@@ -50,7 +51,7 @@ public class ContinueWatchingAdapter extends RecyclerView.Adapter<ContinueWatchi
         JSONObject item = items.get(position);
         Context ctx = h.itemView.getContext();
 
-        String title = item.optString("title", "فيديو");
+        String title = item.optString("title", T.tr("فيديو", "Video"));
         String url = item.optString("url", "");
         long pos = item.optLong("pos", 0);
         long dur = item.optLong("dur", 0);

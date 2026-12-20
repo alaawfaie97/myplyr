@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import org.json.JSONObject;
 
 import java.util.List;
+import com.myplyr.mobile.i18n.T;
 
 public class IptvSubscriptionAdapter extends RecyclerView.Adapter<IptvSubscriptionAdapter.ViewHolder> {
 
@@ -48,7 +49,7 @@ public class IptvSubscriptionAdapter extends RecyclerView.Adapter<IptvSubscripti
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         JSONObject item = items.get(position);
-        String name = item.optString("name", "اشتراك");
+        String name = item.optString("name", T.tr("اشتراك", "Subscription"));
         String type = item.optString("type", IptvStore.TYPE_XTREAM);
         String server = item.optString("server", "");
         String url = item.optString("url", "");

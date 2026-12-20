@@ -28,6 +28,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
+import com.myplyr.mobile.i18n.T;
 
 @OptIn(markerClass = UnstableApi.class)
 public class IptvDirectLinkHelper {
@@ -35,7 +36,7 @@ public class IptvDirectLinkHelper {
     static final int MAX_DIRECT_LINK_PREVIEW_CHARS = 2000;
     static final int MAX_BATCH_PREVIEW_CHARS = 8000;
     static final int MAX_BATCH_COPY_CHARS = 100000;
-    static final String BATCH_TRUNCATED_FOOTER = "\n\n… (تم اختصار العرض — استخدم «نسخ الكل» أو «مشاركة الكل» لكامل القائمة)";
+    static final String BATCH_TRUNCATED_FOOTER = T.tr("\n\n… (تم اختصار العرض — استخدم «نسخ الكل» أو «مشاركة الكل» لكامل القائمة)", "\n\n… (Preview truncated — use “Copy all” or “Share all” for the full list)");
 
     static String capBatchPreviewText(@Nullable String fullText, int maxChars) {
         return PlayerActivity.capDialogDisplayText(fullText, maxChars, BATCH_TRUNCATED_FOOTER);

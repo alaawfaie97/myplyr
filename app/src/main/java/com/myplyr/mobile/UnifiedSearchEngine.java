@@ -21,6 +21,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.regex.Pattern;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * Unified local & indexed global search engine for the Home screen.
@@ -750,7 +751,7 @@ public final class UnifiedSearchEngine {
             String idKey = id > 0L ? String.valueOf(id) : ("idx_" + i);
             String badge = (quality != null && !quality.isEmpty())
                     ? quality
-                    : (disp.isEpisode ? "مسلسل" : "");
+                    : (disp.isEpisode ? T.tr("مسلسل", "Series") : "");
 
             out.add(new SearchResult.Builder("link_" + idKey, SearchSource.LINKS, displayName)
                     .subtitle(subtitle)
@@ -803,7 +804,7 @@ public final class UnifiedSearchEngine {
 
             String subtitle;
             if ("live".equalsIgnoreCase(type)) {
-                subtitle = "بث مباشر";
+                subtitle = T.tr("بث مباشر", "Live stream");
             } else {
                 String epBadge = disp.arabicBadge();
                 String progSub = buildProgressSubtitle(pos, dur, pct, "");
@@ -819,9 +820,9 @@ public final class UnifiedSearchEngine {
             long id = o.optLong("id", -1L);
             String idKey = id > 0L ? String.valueOf(id) : ("idx_" + i);
             String badge = "";
-            if ("live".equalsIgnoreCase(type)) badge = "مباشر";
-            else if ("series".equalsIgnoreCase(type) || disp.isEpisode) badge = "مسلسل";
-            else if ("vod".equalsIgnoreCase(type)) badge = "فيلم";
+            if ("live".equalsIgnoreCase(type)) badge = T.tr("مباشر", "Live");
+            else if ("series".equalsIgnoreCase(type) || disp.isEpisode) badge = T.tr("مسلسل", "Series");
+            else if ("vod".equalsIgnoreCase(type)) badge = T.tr("فيلم", "Movie");
 
             out.add(new SearchResult.Builder("hist_" + idKey, SearchSource.HISTORY, cleanTitle)
                     .subtitle(subtitle)
@@ -868,28 +869,28 @@ public final class UnifiedSearchEngine {
             String statusText;
             String badge;
             if (status == DownloadStore.STATUS_SUCCESSFUL) {
-                badge = "مكتمل";
-                statusText = totalBytes > 0L ? formatBytes(totalBytes) : "جاهز أوفلاين";
+                badge = T.tr("مكتمل", "Complete");
+                statusText = totalBytes > 0L ? formatBytes(totalBytes) : T.tr("جاهز أوفلاين", "Ready offline");
             } else if (status == DownloadStore.STATUS_PAUSED) {
-                badge = "متوقف";
-                statusText = "متوقف مؤقتاً";
+                badge = T.tr("متوقف", "Paused");
+                statusText = T.tr("متوقف مؤقتاً", "Temporarily paused");
             } else if (status == DownloadStore.STATUS_FAILED) {
-                badge = "فشل";
-                statusText = "فشل التحميل";
+                badge = T.tr("فشل", "Failed");
+                statusText = T.tr("فشل التحميل", "Download failed");
             } else {
-                badge = "نشط";
+                badge = T.tr("نشط", "Active");
                 int dlPct = o.optInt("pct", -1);
                 if (dlPct < 0 && totalBytes > 0L && downloadedBytes > 0L) {
                     dlPct = (int) Math.min(100L, (downloadedBytes * 100L) / totalBytes);
                 }
-                statusText = dlPct >= 0 ? ("جاري التحميل " + dlPct + "%") : "جاري التحميل";
+                statusText = dlPct >= 0 ? (T.tr("جاري التحميل ", "Downloading ") + dlPct + "%") : T.tr("جاري التحميل", "Downloading");
             }
 
             HistoryProgressRef prog = findDownloadHistoryProgress(historyProgressMap, url, localUri, filePath);
             int watchPct = (status == DownloadStore.STATUS_SUCCESSFUL && prog != null) ? prog.progressPct : 0;
             long resumePos = (status == DownloadStore.STATUS_SUCCESSFUL && prog != null) ? prog.resumePosMs : 0L;
 
-            String subtitle = joinNonEmpty(statusText, watchPct > 0 ? (watchPct + "% مشاهدة") : "");
+            String subtitle = joinNonEmpty(statusText, watchPct > 0 ? (watchPct + T.tr("% مشاهدة", "% watched")) : "");
             int rank = computeMatchRank(title, title, joinNonEmpty(series, subtitle), url, query);
             if (rank == RANK_NO_MATCH) continue;
 
@@ -936,7 +937,7 @@ public final class UnifiedSearchEngine {
                 String progText = pct > 0 ? (pct + "%") : "";
                 String subtitle = joinNonEmpty(epCode, progText, cw.streamName);
                 if (subtitle.isEmpty()) {
-                    subtitle = "series".equalsIgnoreCase(cw.type) ? "مسلسل" : "فيلم";
+                    subtitle = "series".equalsIgnoreCase(cw.type) ? T.tr("مسلسل", "Series") : T.tr("فيلم", "Movie");
                 }
 
                 int rank = computeMatchRank(title, title, subtitle, "", query);
@@ -946,7 +947,7 @@ public final class UnifiedSearchEngine {
                         ? cw.imdbId
                         : StremioModels.parseContentId(cw.stremioId).baseId;
                 String metaType = !cw.type.isEmpty() ? cw.type : "movie";
-                String badge = "series".equalsIgnoreCase(metaType) ? "مسلسل" : "فيلم";
+                String badge = "series".equalsIgnoreCase(metaType) ? T.tr("مسلسل", "Series") : T.tr("فيلم", "Movie");
 
                 out.add(new SearchResult.Builder(
                         "stremio_" + metaType + "_" + metaId,
@@ -980,14 +981,14 @@ public final class UnifiedSearchEngine {
                 String genrePart = meta.genres.isEmpty() ? "" : meta.genres.get(0);
                 String subtitle = joinNonEmpty(year, ratingPart, genrePart);
                 if (subtitle.isEmpty()) {
-                    subtitle = "في المكتبة";
+                    subtitle = T.tr("في المكتبة", "In library");
                 }
 
                 int rank = computeMatchRank(title, title, joinNonEmpty(subtitle, joinTokens(meta.genres)), "", query);
                 if (rank == RANK_NO_MATCH) continue;
 
                 String metaType = !meta.type.isEmpty() ? meta.type : "movie";
-                String badge = "series".equalsIgnoreCase(metaType) ? "مسلسل" : "فيلم";
+                String badge = "series".equalsIgnoreCase(metaType) ? T.tr("مسلسل", "Series") : T.tr("فيلم", "Movie");
 
                 out.add(new SearchResult.Builder(
                         "stremio_" + metaType + "_" + meta.id,
@@ -1103,11 +1104,11 @@ public final class UnifiedSearchEngine {
 
             String typeLabel;
             if ("series".equals(section)) {
-                typeLabel = "مسلسل";
+                typeLabel = T.tr("مسلسل", "Series");
             } else if ("vod".equals(section)) {
-                typeLabel = "فيلم";
+                typeLabel = T.tr("فيلم", "Movie");
             } else {
-                typeLabel = "مباشر";
+                typeLabel = T.tr("مباشر", "Live");
             }
 
             String ratingPart = !fmt.formattedRating.isEmpty() ? ("★ " + fmt.formattedRating) : "";

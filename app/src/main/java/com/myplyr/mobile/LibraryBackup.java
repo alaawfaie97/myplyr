@@ -28,6 +28,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.zip.CRC32;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * نسخ احتياطي/استعادة لمكتبة التطبيق كاملة في ملف JSON واحد + نسخة أسبوعية تلقائية.
@@ -235,17 +236,17 @@ public final class LibraryBackup {
 
         @Override
         public String toString() {
-            return "اشتراكات " + subscriptions
-                    + " | روابط " + links + " | سجل " + history + " | مفضلة " + (favorites + favoritesBySub)
-                    + " | باقات " + bouquets
-                    + " | أقسام مقفلة " + lockedCategories
-                    + " | أنوي مشاهدته " + watchlist + " | مكتمل " + completed
-                    + " | شوهد(مزامنة) " + watched + " | مواضع " + positions
+            return T.tr("اشتراكات ", "Subscriptions ") + subscriptions
+                    + T.tr(" | روابط ", " | Links ") + links + T.tr(" | سجل ", " | History ") + history + T.tr(" | مفضلة ", " | Favorites ") + (favorites + favoritesBySub)
+                    + T.tr(" | باقات ", " | Bouquets ") + bouquets
+                    + T.tr(" | أقسام مقفلة ", " | Locked categories ") + lockedCategories
+                    + T.tr(" | أنوي مشاهدته ", " | Watchlist ") + watchlist + T.tr(" | مكتمل ", " | Completed ") + completed
+                    + T.tr(" | شوهد(مزامنة) ", " | Watched (sync) ") + watched + T.tr(" | مواضع ", " | Positions ") + positions
                     + (stremioAddons > 0 || stremioLibrary > 0
                             ? " | Stremio " + stremioAddons + "/" + stremioLibrary : "")
-                    + (bookmarks > 0 ? " | إشارات " + bookmarks : "")
-                    + (skipped > 0 ? " | متجاهَل " + skipped : "")
-                    + (bytes > 0 ? " | " + bytes + " بايت" : "");
+                    + (bookmarks > 0 ? T.tr(" | إشارات ", " | Bookmarks ") + bookmarks : "")
+                    + (skipped > 0 ? T.tr(" | متجاهَل ", " | Skipped ") + skipped : "")
+                    + (bytes > 0 ? " | " + bytes + T.tr(" بايت", " bytes") : "");
         }
     }
 
@@ -335,8 +336,8 @@ public final class LibraryBackup {
      */
     public Counts exportEncryptedTo(File out, String password) throws IOException {
         guardWorkerThread("exportEncryptedTo");
-        if (out == null) throw new IOException("مسار الملف فارغ");
-        if (password == null || password.isEmpty()) throw new IOException("كلمة المرور مطلوبة");
+        if (out == null) throw new IOException(T.tr("مسار الملف فارغ", "File path is empty"));
+        if (password == null || password.isEmpty()) throw new IOException(T.tr("كلمة المرور مطلوبة", "Password is required"));
         long started = System.currentTimeMillis();
 
         JSONObject root = buildSnapshot();
@@ -345,12 +346,12 @@ public final class LibraryBackup {
         try {
             encrypted = EncryptedBackupHelper.encrypt(root.toString(), password);
         } catch (Exception e) {
-            throw new IOException("فشل التشفير: " + e.getMessage(), e);
+            throw new IOException(T.tr("فشل التشفير: ", "Encryption failed: ") + e.getMessage(), e);
         }
 
         File dir = out.getParentFile();
         if (dir != null && !dir.isDirectory() && !dir.mkdirs()) {
-            throw new IOException("تعذّر إنشاء المجلد: " + dir.getAbsolutePath());
+            throw new IOException(T.tr("تعذّر إنشاء المجلد: ", "Could not create the folder: ") + dir.getAbsolutePath());
         }
         File tmp = new File(dir, out.getName() + ".tmp");
         try (FileOutputStream fos = new FileOutputStream(tmp, false)) {
@@ -362,12 +363,12 @@ public final class LibraryBackup {
             }
         } catch (IOException e) {
             deleteQuietly(tmp);
-            throw new IOException("فشل كتابة النسخة المشفّرة: " + e.getMessage(), e);
+            throw new IOException(T.tr("فشل كتابة النسخة المشفّرة: ", "Failed to write the encrypted backup: ") + e.getMessage(), e);
         }
 
         if (!moveIntoPlace(tmp, out)) {
             deleteQuietly(tmp);
-            throw new IOException("تعذّر استبدال الملف الهدف: " + out.getAbsolutePath());
+            throw new IOException(T.tr("تعذّر استبدال الملف الهدف: ", "Could not replace the target file: ") + out.getAbsolutePath());
         }
         counts.bytes = out.length();
 
@@ -399,7 +400,7 @@ public final class LibraryBackup {
     public Counts exportEncryptedToStream(OutputStream out, String password) throws IOException {
         guardWorkerThread("exportEncryptedToStream");
         if (out == null) throw new IOException("OutputStream is null");
-        if (password == null || password.isEmpty()) throw new IOException("كلمة المرور مطلوبة");
+        if (password == null || password.isEmpty()) throw new IOException(T.tr("كلمة المرور مطلوبة", "Password is required"));
         long started = System.currentTimeMillis();
 
         JSONObject root = buildSnapshot();
@@ -408,7 +409,7 @@ public final class LibraryBackup {
         try {
             encrypted = EncryptedBackupHelper.encrypt(root.toString(), password);
         } catch (Exception e) {
-            throw new IOException("فشل التشفير: " + e.getMessage(), e);
+            throw new IOException(T.tr("فشل التشفير: ", "Encryption failed: ") + e.getMessage(), e);
         }
 
         out.write(encrypted);
@@ -445,7 +446,7 @@ public final class LibraryBackup {
     }
 
     private Counts writeSnapshot(File out, boolean recordAsExport) throws IOException {
-        if (out == null) throw new IOException("مسار الملف فارغ");
+        if (out == null) throw new IOException(T.tr("مسار الملف فارغ", "File path is empty"));
         long started = System.currentTimeMillis();
 
         JSONObject root = buildSnapshot();
@@ -453,7 +454,7 @@ public final class LibraryBackup {
 
         File dir = out.getParentFile();
         if (dir != null && !dir.isDirectory() && !dir.mkdirs()) {
-            throw new IOException("تعذّر إنشاء المجلد: " + dir.getAbsolutePath());
+            throw new IOException(T.tr("تعذّر إنشاء المجلد: ", "Could not create the folder: ") + dir.getAbsolutePath());
         }
 
         byte[] bytes = root.toString().getBytes(StandardCharsets.UTF_8);
@@ -470,7 +471,7 @@ public final class LibraryBackup {
             }
         } catch (IOException e) {
             deleteQuietly(tmp);
-            throw new IOException("فشل كتابة النسخة المؤقتة: " + e.getMessage(), e);
+            throw new IOException(T.tr("فشل كتابة النسخة المؤقتة: ", "Failed to write the temporary backup: ") + e.getMessage(), e);
         } finally {
             if (fos != null) {
                 try {
@@ -484,11 +485,11 @@ public final class LibraryBackup {
         try {
             JSONObject check = new JSONObject(readAll(tmp));
             if (!validateBackupIntegrity(check)) {
-                throw new IOException("فشل التحقق من صحة النسخة المكتوبة (CRC32)");
+                throw new IOException(T.tr("فشل التحقق من صحة النسخة المكتوبة (CRC32)", "Verification of the written backup failed (CRC32)"));
             }
         } catch (JSONException e) {
             deleteQuietly(tmp);
-            throw new IOException("فشل التحقق من النسخة المكتوبة: " + e.getMessage(), e);
+            throw new IOException(T.tr("فشل التحقق من النسخة المكتوبة: ", "Failed to verify the written backup: ") + e.getMessage(), e);
         } catch (IOException e) {
             deleteQuietly(tmp);
             throw e;
@@ -496,7 +497,7 @@ public final class LibraryBackup {
 
         if (!moveIntoPlace(tmp, out)) {
             deleteQuietly(tmp);
-            throw new IOException("تعذّر استبدال الملف الهدف: " + out.getAbsolutePath());
+            throw new IOException(T.tr("تعذّر استبدال الملف الهدف: ", "Could not replace the target file: ") + out.getAbsolutePath());
         }
 
         counts.bytes = out.length();
@@ -596,7 +597,7 @@ public final class LibraryBackup {
             root.put("counts", countsOf(root).toJson());
             root.put("checksum", checksumOf(data));
         } catch (JSONException e) {
-            throw new IOException("فشل قراءة المكتبة: " + e.getMessage(), e);
+            throw new IOException(T.tr("فشل قراءة المكتبة: ", "Failed to read the library: ") + e.getMessage(), e);
         }
         return root;
     }
@@ -792,7 +793,7 @@ public final class LibraryBackup {
             JSONObject root = new JSONObject(raw);
             return importFromJson(root, merge);
         } catch (JSONException e) {
-            throw new IOException("JSON غير صالح: " + e.getMessage(), e);
+            throw new IOException(T.tr("JSON غير صالح: ", "Invalid JSON: ") + e.getMessage(), e);
         }
     }
 
@@ -834,9 +835,9 @@ public final class LibraryBackup {
     /** يفكّ تشفير بايتات نسخة {@code MYPLYR_ENC_V1} ويتحقق من سلامة JSON وبصمة CRC32. */
     public JSONObject decryptEncryptedBytes(byte[] rawBytes, String password) throws IOException {
         guardWorkerThread("decryptEncryptedBytes");
-        if (rawBytes == null || rawBytes.length == 0) throw new IOException("ملف النسخة فارغ");
-        if (rawBytes.length > MAX_FILE_BYTES) throw new IOException("ملف النسخة أكبر من الحد المسموح (64MB)");
-        if (password == null || password.isEmpty()) throw new IOException("كلمة المرور مطلوبة");
+        if (rawBytes == null || rawBytes.length == 0) throw new IOException(T.tr("ملف النسخة فارغ", "Backup file is empty"));
+        if (rawBytes.length > MAX_FILE_BYTES) throw new IOException(T.tr("ملف النسخة أكبر من الحد المسموح (64MB)", "Backup file exceeds the allowed limit (64MB)"));
+        if (password == null || password.isEmpty()) throw new IOException(T.tr("كلمة المرور مطلوبة", "Password is required"));
         try {
             String jsonStr = EncryptedBackupHelper.decryptToString(rawBytes, password);
             if (!jsonStr.isEmpty() && jsonStr.charAt(0) == '\uFEFF') {
@@ -844,15 +845,15 @@ public final class LibraryBackup {
             }
             JSONObject root = new JSONObject(jsonStr);
             if (!validateBackupIntegrity(root)) {
-                throw new IOException("بصمة الملف (CRC32) لا تطابق المحتوى — النسخة تالفة");
+                throw new IOException(T.tr("بصمة الملف (CRC32) لا تطابق المحتوى — النسخة تالفة", "File checksum (CRC32) does not match the content — the backup is corrupt"));
             }
             return root;
         } catch (IOException e) {
             throw e;
         } catch (JSONException e) {
-            throw new IOException("JSON غير صالح بعد فك التشفير: " + e.getMessage(), e);
+            throw new IOException(T.tr("JSON غير صالح بعد فك التشفير: ", "Invalid JSON after decryption: ") + e.getMessage(), e);
         } catch (Exception e) {
-            throw new IOException(e.getMessage() != null ? e.getMessage() : "فشل فك التشفير", e);
+            throw new IOException(e.getMessage() != null ? e.getMessage() : T.tr("فشل فك التشفير", "Decryption failed"), e);
         }
     }
 
@@ -866,9 +867,9 @@ public final class LibraryBackup {
 
     public Counts importEncryptedFrom(File in, String password, boolean merge) throws IOException {
         guardWorkerThread("importEncryptedFrom");
-        if (in == null || !in.exists() || !in.isFile()) throw new IOException("ملف النسخة غير موجود");
-        if (in.length() <= 0) throw new IOException("ملف النسخة فارغ");
-        if (in.length() > MAX_FILE_BYTES) throw new IOException("ملف النسخة أكبر من الحد المسموح (64MB)");
+        if (in == null || !in.exists() || !in.isFile()) throw new IOException(T.tr("ملف النسخة غير موجود", "Backup file not found"));
+        if (in.length() <= 0) throw new IOException(T.tr("ملف النسخة فارغ", "Backup file is empty"));
+        if (in.length() > MAX_FILE_BYTES) throw new IOException(T.tr("ملف النسخة أكبر من الحد المسموح (64MB)", "Backup file exceeds the allowed limit (64MB)"));
         byte[] bytes;
         try (FileInputStream fis = new FileInputStream(in)) {
             bytes = readAllBytes(fis);
@@ -917,34 +918,34 @@ public final class LibraryBackup {
     }
 
     private Plan plan(File in) throws IOException {
-        if (in == null || !in.exists() || !in.isFile()) throw new IOException("ملف النسخة غير موجود");
-        if (in.length() <= 0) throw new IOException("ملف النسخة فارغ");
-        if (in.length() > MAX_FILE_BYTES) throw new IOException("ملف النسخة أكبر من الحد المسموح (64MB)");
+        if (in == null || !in.exists() || !in.isFile()) throw new IOException(T.tr("ملف النسخة غير موجود", "Backup file not found"));
+        if (in.length() <= 0) throw new IOException(T.tr("ملف النسخة فارغ", "Backup file is empty"));
+        if (in.length() > MAX_FILE_BYTES) throw new IOException(T.tr("ملف النسخة أكبر من الحد المسموح (64MB)", "Backup file exceeds the allowed limit (64MB)"));
 
         String raw = readAll(in);
         JSONObject root;
         try {
             root = new JSONObject(raw);
         } catch (JSONException e) {
-            throw new IOException("JSON غير صالح: " + e.getMessage(), e);
+            throw new IOException(T.tr("JSON غير صالح: ", "Invalid JSON: ") + e.getMessage(), e);
         }
         return planFromJson(root);
     }
 
     private Plan planFromJson(JSONObject root) throws IOException {
-        if (root == null) throw new IOException("بنية فارغة");
+        if (root == null) throw new IOException(T.tr("بنية فارغة", "Empty structure"));
 
         int fmt = root.optInt("format", -1);
-        if (fmt < 1) throw new IOException("الملف لا يحتوي على رقم صيغة صالح — ليس نسخة مكتبة");
+        if (fmt < 1) throw new IOException(T.tr("الملف لا يحتوي على رقم صيغة صالح — ليس نسخة مكتبة", "The file has no valid format number — it is not a library backup"));
         if (fmt > FORMAT) {
-            throw new IOException("النسخة بصيغة أحدث (" + fmt + ") من المدعوم في هذا الإصدار (" + FORMAT + ") — حدّث التطبيق أولًا");
+            throw new IOException(T.tr("النسخة بصيغة أحدث (", "The backup uses a newer format (") + fmt + T.tr(") من المدعوم في هذا الإصدار (", ") than supported in this version (") + FORMAT + T.tr(") — حدّث التطبيق أولًا", ") — update the app first"));
         }
         JSONObject data = root.optJSONObject("data");
-        if (data == null) throw new IOException("بنية غير صالحة: لا توجد كتلة data");
+        if (data == null) throw new IOException(T.tr("بنية غير صالحة: لا توجد كتلة data", "Invalid structure: no data block"));
 
         // التحقق من البصمة CRC32
         if (!validateBackupIntegrity(root)) {
-            throw new IOException("بصمة الملف (CRC32) لا تطابق المحتوى — النسخة الاحتياطية تالفة أو تم التعديل عليها");
+            throw new IOException(T.tr("بصمة الملف (CRC32) لا تطابق المحتوى — النسخة الاحتياطية تالفة أو تم التعديل عليها", "File checksum (CRC32) does not match the content — the backup is corrupt or was modified"));
         }
 
         Plan p = new Plan();
@@ -971,7 +972,7 @@ public final class LibraryBackup {
         }
         if (data.has(K_FAVORITES_BY_SUB)) {
             JSONObject bySub = data.optJSONObject(K_FAVORITES_BY_SUB);
-            if (bySub == null) throw new IOException("بنية غير صالحة: favorites_by_sub ليست كائنًا");
+            if (bySub == null) throw new IOException(T.tr("بنية غير صالحة: favorites_by_sub ليست كائنًا", "Invalid structure: favorites_by_sub is not an object"));
             JSONObject out = new JSONObject();
             Iterator<String> subIt = bySub.keys();
             while (subIt.hasNext()) {
@@ -993,7 +994,7 @@ public final class LibraryBackup {
         // 4. تفضيلات المسلسلات
         if (data.has("series")) {
             JSONObject series = data.optJSONObject("series");
-            if (series == null) throw new IOException("بنية غير صالحة: series ليست كائنًا");
+            if (series == null) throw new IOException(T.tr("بنية غير صالحة: series ليست كائنًا", "Invalid structure: series is not an object"));
             if (series.has("watchlist")) p.watchlist = readStringArray(series, "watchlist");
             if (series.has("completed")) p.completed = readStringArray(series, "completed");
             if (series.has("ep_watched")) p.epWatched = readStringArray(series, "ep_watched");
@@ -1028,7 +1029,7 @@ public final class LibraryBackup {
         // المزامنة القديمة
         if (data.has("sync")) {
             JSONObject sync = data.optJSONObject("sync");
-            if (sync == null) throw new IOException("بنية غير صالحة: sync ليست كائنًا");
+            if (sync == null) throw new IOException(T.tr("بنية غير صالحة: sync ليست كائنًا", "Invalid structure: sync is not an object"));
             if (sync.has("watched")) p.watched = sanitizeTsMap(sync, "watched", p.c);
             if (sync.has("pos")) p.positions = sanitizePosMap(sync, "pos", p.c);
             if (sync.has("fav")) p.fav = sanitizeTsMap(sync, "fav", p.c);
@@ -1065,7 +1066,7 @@ public final class LibraryBackup {
                 if (!merge) renumberIds(out, Collections.emptySet());
                 writeLinks(out, failed);
             } catch (Exception e) {
-                failed.add("روابط: " + e.getMessage());
+                failed.add(T.tr("روابط: ", "Links: ") + e.getMessage());
             }
         }
 
@@ -1078,7 +1079,7 @@ public final class LibraryBackup {
                 out = capByTs(out, HISTORY_MAX);
                 writeHistory(out, failed);
             } catch (Exception e) {
-                failed.add("سجل: " + e.getMessage());
+                failed.add(T.tr("سجل: ", "History: ") + e.getMessage());
             }
         }
 
@@ -1087,9 +1088,9 @@ public final class LibraryBackup {
             try {
                 List<JSONObject> cur = merge ? parseObjects(prefString(P_IPTV, K_FAVORITES, "[]")) : Collections.emptyList();
                 List<JSONObject> out = merge ? mergeByUrl(cur, p.favorites, false) : capByTs(p.favorites, Integer.MAX_VALUE);
-                putPref(P_IPTV, new JSONArray(out).toString(), K_FAVORITES, failed, "مفضلة IPTV");
+                putPref(P_IPTV, new JSONArray(out).toString(), K_FAVORITES, failed, T.tr("مفضلة IPTV", "IPTV favorites"));
             } catch (Exception e) {
-                failed.add("مفضلة IPTV: " + e.getMessage());
+                failed.add(T.tr("مفضلة IPTV: ", "IPTV favorites: ") + e.getMessage());
             }
         }
         if (p.favoritesBySub != null) {
@@ -1108,18 +1109,18 @@ public final class LibraryBackup {
                     String prefKey = K_FAVORITES_SUB_PREFIX + subId;
                     List<JSONObject> cur = merge ? parseObjects(prefString(P_IPTV, prefKey, "[]")) : Collections.emptyList();
                     List<JSONObject> out = merge ? mergeByUrl(cur, incoming, false) : capByTs(incoming, Integer.MAX_VALUE);
-                    putPref(P_IPTV, new JSONArray(out).toString(), prefKey, failed, "مفضلة IPTV");
+                    putPref(P_IPTV, new JSONArray(out).toString(), prefKey, failed, T.tr("مفضلة IPTV", "IPTV favorites"));
                 }
             } catch (Exception e) {
-                failed.add("مفضلة IPTV (لكل اشتراك): " + e.getMessage());
+                failed.add(T.tr("مفضلة IPTV (لكل اشتراك): ", "IPTV favorites (per subscription): ") + e.getMessage());
             }
         }
 
         // 4. المسلسلات
-        writeSet(P_SERIES, K_WATCHLIST, p.watchlist, merge, failed, "أنوي مشاهدته");
-        writeSet(P_SERIES, K_COMPLETED, p.completed, merge, failed, "مكتمل");
-        writeSet(P_SERIES, K_EP_WATCHED, p.epWatched, merge, failed, "حلقات شوهد");
-        writeSet(P_SERIES, K_EP_UNWATCHED, p.epUnwatched, merge, failed, "حلقات غير مشاهد");
+        writeSet(P_SERIES, K_WATCHLIST, p.watchlist, merge, failed, T.tr("أنوي مشاهدته", "Watchlist"));
+        writeSet(P_SERIES, K_COMPLETED, p.completed, merge, failed, T.tr("مكتمل", "Completed"));
+        writeSet(P_SERIES, K_EP_WATCHED, p.epWatched, merge, failed, T.tr("حلقات شوهد", "Watched episodes"));
+        writeSet(P_SERIES, K_EP_UNWATCHED, p.epUnwatched, merge, failed, T.tr("حلقات غير مشاهد", "Unwatched episodes"));
 
         if (p.manual != null) {
             try {
@@ -1136,9 +1137,9 @@ public final class LibraryBackup {
                         out.add(o);
                     }
                 }
-                putPref(P_SERIES, new JSONArray(out).toString(), K_MANUAL, failed, "مسلسلات يدوية");
+                putPref(P_SERIES, new JSONArray(out).toString(), K_MANUAL, failed, T.tr("مسلسلات يدوية", "Manual series"));
             } catch (Exception e) {
-                failed.add("مسلسلات يدوية: " + e.getMessage());
+                failed.add(T.tr("مسلسلات يدوية: ", "Manual series: ") + e.getMessage());
             }
         }
         try {
@@ -1151,7 +1152,7 @@ public final class LibraryBackup {
                 app.getSharedPreferences(P_SERIES, Context.MODE_PRIVATE).edit().putInt(K_SEED, val).apply();
             }
         } catch (Exception e) {
-            failed.add("تفضيلات المسلسلات: " + e.getMessage());
+            failed.add(T.tr("تفضيلات المسلسلات: ", "Series preferences: ") + e.getMessage());
         }
 
         // 5. اشتراكات IPTV (جديد)
@@ -1159,7 +1160,7 @@ public final class LibraryBackup {
             try {
                 List<JSONObject> cur = merge ? parseObjects(prefString(P_IPTV, K_SUBSCRIPTIONS, "[]")) : Collections.emptyList();
                 List<JSONObject> out = merge ? mergeSubscriptions(cur, p.subscriptions) : p.subscriptions;
-                putPref(P_IPTV, new JSONArray(out).toString(), K_SUBSCRIPTIONS, failed, "الاشتراكات");
+                putPref(P_IPTV, new JSONArray(out).toString(), K_SUBSCRIPTIONS, failed, T.tr("الاشتراكات", "Subscriptions"));
                 if (!out.isEmpty()) {
                     long curId = IptvStore.currentSubId();
                     if (curId <= 0) {
@@ -1167,7 +1168,7 @@ public final class LibraryBackup {
                     }
                 }
             } catch (Exception e) {
-                failed.add("الاشتراكات: " + e.getMessage());
+                failed.add(T.tr("الاشتراكات: ", "Subscriptions: ") + e.getMessage());
             }
         }
 
@@ -1187,7 +1188,7 @@ public final class LibraryBackup {
                 }
                 ed.apply();
             } catch (Exception e) {
-                failed.add("الإعدادات: " + e.getMessage());
+                failed.add(T.tr("الإعدادات: ", "Settings: ") + e.getMessage());
             }
         }
 
@@ -1198,9 +1199,9 @@ public final class LibraryBackup {
                 List<JSONObject> out = merge ? mergeBouquets(cur, p.customBouquets) : p.customBouquets;
                 JSONArray outArr = new JSONArray(out);
                 BouquetStore.importAllBouquetsJson(app, outArr);
-                putPref(P_BOUQUETS, outArr.toString(), K_BOUQUETS, failed, "الباقات المخصصة");
+                putPref(P_BOUQUETS, outArr.toString(), K_BOUQUETS, failed, T.tr("الباقات المخصصة", "Custom bouquets"));
             } catch (Exception e) {
-                failed.add("الباقات المخصصة: " + e.getMessage());
+                failed.add(T.tr("الباقات المخصصة: ", "Custom bouquets: ") + e.getMessage());
             }
         }
 
@@ -1209,7 +1210,7 @@ public final class LibraryBackup {
             try {
                 CategoryPrivacyStore.getInstance(app).importPrivacyConfigJson(p.categoryPrivacy, merge);
             } catch (Exception e) {
-                failed.add("خصوصية الفئات: " + e.getMessage());
+                failed.add(T.tr("خصوصية الفئات: ", "Category privacy: ") + e.getMessage());
             }
             try {
                 String pin = p.categoryPrivacy.optString("pin", "");
@@ -1241,7 +1242,7 @@ public final class LibraryBackup {
                             .putStringSet(K_HIDDEN_CATS, set).apply();
                 }
             } catch (Exception e) {
-                failed.add("خصوصية الفئات (البالغين): " + e.getMessage());
+                failed.add(T.tr("خصوصية الفئات (البالغين): ", "Category privacy (adult): ") + e.getMessage());
             }
         }
 
@@ -1249,18 +1250,18 @@ public final class LibraryBackup {
         try {
             if (p.watched != null) {
                 JSONObject out = merge ? mergeByTs(prefObj(P_SYNC, K_WATCHED), p.watched, true) : capMap(p.watched, MAP_MAX);
-                putPref(P_SYNC, out.toString(), K_WATCHED, failed, "شوهد");
+                putPref(P_SYNC, out.toString(), K_WATCHED, failed, T.tr("شوهد", "Watched"));
             }
             if (p.positions != null) {
                 JSONObject out = merge ? mergeByTs(prefObj(P_SYNC, K_POS), p.positions, false) : capMap(p.positions, MAP_MAX);
-                putPref(P_SYNC, out.toString(), K_POS, failed, "مواضع التوقف");
+                putPref(P_SYNC, out.toString(), K_POS, failed, T.tr("مواضع التوقف", "Resume positions"));
             }
             if (p.fav != null) {
                 JSONObject out = merge ? mergeByTs(prefObj(P_SYNC, K_FAV), p.fav, false) : capMap(p.fav, MAP_MAX);
-                putPref(P_SYNC, out.toString(), K_FAV, failed, "مفضلة المزامنة");
+                putPref(P_SYNC, out.toString(), K_FAV, failed, T.tr("مفضلة المزامنة", "Sync favorites"));
             }
         } catch (Exception e) {
-            failed.add("المزامنة: " + e.getMessage());
+            failed.add(T.tr("المزامنة: ", "Sync: ") + e.getMessage());
         }
 
         // 9. بيانات Stremio (اختياري)
@@ -1282,7 +1283,7 @@ public final class LibraryBackup {
         }
 
         if (!failed.isEmpty()) {
-            String msg = "اكتمل الاستيراد جزئيًا — أقسام فشلت: " + failed;
+            String msg = T.tr("اكتمل الاستيراد جزئيًا — أقسام فشلت: ", "Import completed partially — failed sections: ") + failed;
             self().edit().putString(S_LAST_ERROR, msg).apply();
             throw new IOException(msg);
         }
@@ -1376,7 +1377,7 @@ public final class LibraryBackup {
 
         File dir = backupsDir(app);
         if (dir == null || (!dir.isDirectory() && !dir.mkdirs())) {
-            sp.edit().putString(S_LAST_ERROR, "تعذّر إنشاء مجلد النسخ").apply();
+            sp.edit().putString(S_LAST_ERROR, T.tr("تعذّر إنشاء مجلد النسخ", "Could not create the backup folder")).apply();
             Log.w(TAG, "auto backup: no backups dir");
             return false;
         }
@@ -1456,38 +1457,38 @@ public final class LibraryBackup {
         StringBuilder b = new StringBuilder();
         Counts c = currentCounts();
         SharedPreferences sp = self();
-        b.append("LibraryBackup (format ").append(FORMAT).append("، إصدار التطبيق ").append(appVersion()).append(")\n");
-        b.append("المكتبة الآن: ").append(c).append('\n');
+        b.append("LibraryBackup (format ").append(FORMAT).append(T.tr("، إصدار التطبيق ", ", app version ")).append(appVersion()).append(")\n");
+        b.append(T.tr("المكتبة الآن: ", "Library now: ")).append(c).append('\n');
 
         long ok = sp.getLong(S_LAST_OK, 0);
         long tryTs = sp.getLong(S_LAST_ATTEMPT, 0);
         String file = sp.getString(S_LAST_FILE, "");
-        b.append("آخر نسخة أسبوعية: ").append(ok > 0 ? fmt(ok) : "لا توجد")
+        b.append(T.tr("آخر نسخة أسبوعية: ", "Last weekly backup: ")).append(ok > 0 ? fmt(ok) : T.tr("لا توجد", "None"))
                 .append(file != null && !file.isEmpty() ? " (" + file + ")" : "").append('\n');
-        b.append("آخر محاولة: ").append(tryTs > 0 ? fmt(tryTs) : "لا توجد")
-                .append(" — مستحقة الآن: ").append(isBackupDue(app) ? "نعم" : "لا").append('\n');
+        b.append(T.tr("آخر محاولة: ", "Last attempt: ")).append(tryTs > 0 ? fmt(tryTs) : T.tr("لا توجد", "None"))
+                .append(T.tr(" — مستحقة الآن: ", " — due now: ")).append(isBackupDue(app) ? T.tr("نعم", "Yes") : T.tr("لا", "No")).append('\n');
 
         long expTs = sp.getLong(S_LAST_EXPORT_TS, 0);
-        b.append("آخر تصدير يدوي: ").append(expTs > 0 ? fmt(expTs) + " — " + sp.getString(S_LAST_EXPORT_FILE, "") : "لا يوجد").append('\n');
+        b.append(T.tr("آخر تصدير يدوي: ", "Last manual export: ")).append(expTs > 0 ? fmt(expTs) + " — " + sp.getString(S_LAST_EXPORT_FILE, "") : T.tr("لا يوجد", "None")).append('\n');
         long impTs = sp.getLong(S_LAST_IMPORT_TS, 0);
-        b.append("آخر استيراد: ").append(impTs > 0
+        b.append(T.tr("آخر استيراد: ", "Last import: ")).append(impTs > 0
                 ? fmt(impTs) + " [" + sp.getString(S_LAST_IMPORT_MODE, "") + "] " + sp.getString(S_LAST_IMPORT_SRC, "")
                 + " — " + sp.getString(S_LAST_IMPORT_COUNTS, "")
-                : "لا يوجد").append('\n');
+                : T.tr("لا يوجد", "None")).append('\n');
         String warn = sp.getString(S_LAST_IMPORT_WARN, "");
-        if (warn != null && !warn.isEmpty()) b.append("تحذير الاستيراد: ").append(warn).append('\n');
+        if (warn != null && !warn.isEmpty()) b.append(T.tr("تحذير الاستيراد: ", "Import warning: ")).append(warn).append('\n');
 
         File dir = backupsDir(app);
-        b.append("مجلد النسخ: ").append(dir == null ? "غير متاح" : dir.getAbsolutePath()).append('\n');
+        b.append(T.tr("مجلد النسخ: ", "Backup folder: ")).append(dir == null ? T.tr("غير متاح", "Unavailable") : dir.getAbsolutePath()).append('\n');
         File[] auto = listAutoBackups(app);
-        b.append("النسخ المحفوظة (").append(auto.length).append("/").append(KEEP_AUTO).append("): ");
+        b.append(T.tr("النسخ المحفوظة (", "Saved backups (")).append(auto.length).append("/").append(KEEP_AUTO).append("): ");
         for (int i = 0; i < auto.length; i++) {
             b.append(auto[i].getName());
             if (i < auto.length - 1) b.append(", ");
         }
         b.append('\n');
         String err = sp.getString(S_LAST_ERROR, "");
-        if (err != null && !err.isEmpty()) b.append("آخر خطأ: ").append(err).append('\n');
+        if (err != null && !err.isEmpty()) b.append(T.tr("آخر خطأ: ", "Last error: ")).append(err).append('\n');
         return b.toString();
     }
 
@@ -1606,7 +1607,7 @@ public final class LibraryBackup {
     private static List<JSONObject> readObjectArray(JSONObject parent, String key, Counts counter, Keys validator)
             throws IOException {
         JSONArray arr = parent.optJSONArray(key);
-        if (arr == null) throw new IOException("بنية غير صالحة: " + key + " ليست مصفوفة");
+        if (arr == null) throw new IOException(T.tr("بنية غير صالحة: ", "Invalid structure: ") + key + T.tr(" ليست مصفوفة", " is not an array"));
         List<JSONObject> out = new ArrayList<>();
         Set<String> seen = new HashSet<>();
         for (int i = 0; i < arr.length(); i++) {
@@ -1627,7 +1628,7 @@ public final class LibraryBackup {
 
     private static List<String> readStringArray(JSONObject parent, String key) throws IOException {
         JSONArray arr = parent.optJSONArray(key);
-        if (arr == null) throw new IOException("بنية غير صالحة: " + key + " ليست مصفوفة");
+        if (arr == null) throw new IOException(T.tr("بنية غير صالحة: ", "Invalid structure: ") + key + T.tr(" ليست مصفوفة", " is not an array"));
         List<String> out = new ArrayList<>();
         Set<String> seen = new HashSet<>();
         for (int i = 0; i < arr.length(); i++) {
@@ -1640,7 +1641,7 @@ public final class LibraryBackup {
 
     private static JSONObject sanitizeTsMap(JSONObject parent, String key, Counts counter) throws IOException {
         JSONObject src = parent.optJSONObject(key);
-        if (src == null) throw new IOException("بنية غير صالحة: sync/" + key + " ليست كائنًا");
+        if (src == null) throw new IOException(T.tr("بنية غير صالحة: sync/", "Invalid structure: sync/") + key + T.tr(" ليست كائنًا", " is not an object"));
         JSONObject out = new JSONObject();
         Iterator<String> it = src.keys();
         while (it.hasNext()) {
@@ -1681,7 +1682,7 @@ public final class LibraryBackup {
 
     private static JSONObject sanitizePosMap(JSONObject parent, String key, Counts counter) throws IOException {
         JSONObject src = parent.optJSONObject(key);
-        if (src == null) throw new IOException("بنية غير صالحة: sync/" + key + " ليست كائنًا");
+        if (src == null) throw new IOException(T.tr("بنية غير صالحة: sync/", "Invalid structure: sync/") + key + T.tr(" ليست كائنًا", " is not an object"));
         JSONObject out = new JSONObject();
         Iterator<String> it = src.keys();
         while (it.hasNext()) {
@@ -1899,7 +1900,7 @@ public final class LibraryBackup {
         JSONArray arr = new JSONArray();
         for (JSONObject o : readRows(app, history, prefs, key)) arr.put(o);
         if (hasLegacyBlob(app, prefs, key)) {
-            issues.add((history ? "سجل" : "روابط") + ": قُرئت من التخزين الجديد + الصيغة القديمة معًا");
+            issues.add((history ? T.tr("سجل", "History") : T.tr("روابط", "Links")) + T.tr(": قُرئت من التخزين الجديد + الصيغة القديمة معًا", ": read from both the new store and the legacy format"));
         }
         return arr;
     }
@@ -1911,7 +1912,7 @@ public final class LibraryBackup {
 
     private void writeLinks(List<JSONObject> desired, List<String> failed) {
         if (!storeIsWriteTarget(false, P_LINKS, K_LINKS)) {
-            putPref(P_LINKS, new JSONArray(desired).toString(), K_LINKS, failed, "روابط");
+            putPref(P_LINKS, new JSONArray(desired).toString(), K_LINKS, failed, T.tr("روابط", "Links"));
             return;
         }
         try {
@@ -1952,13 +1953,13 @@ public final class LibraryBackup {
                 if (!url.isEmpty() && !wanted.contains(url)) ls.delete(c.optLong("id", 0L));
             }
         } catch (Throwable t) {
-            failed.add("روابط: " + t.getMessage());
+            failed.add(T.tr("روابط: ", "Links: ") + t.getMessage());
         }
     }
 
     private void writeHistory(List<JSONObject> desired, List<String> failed) {
         if (!storeIsWriteTarget(true, P_HISTORY, K_HISTORY)) {
-            putPref(P_HISTORY, new JSONArray(desired).toString(), K_HISTORY, failed, "سجل");
+            putPref(P_HISTORY, new JSONArray(desired).toString(), K_HISTORY, failed, T.tr("سجل", "History"));
             return;
         }
         try {
@@ -1980,7 +1981,7 @@ public final class LibraryBackup {
                 if (!url.isEmpty() && !wanted.contains(url)) hs.delete(c.optLong("id", 0L));
             }
         } catch (Throwable t) {
-            failed.add("سجل: " + t.getMessage());
+            failed.add(T.tr("سجل: ", "History: ") + t.getMessage());
         }
     }
 
@@ -2241,7 +2242,7 @@ public final class LibraryBackup {
         while ((n = in.read(buf)) > 0) {
             total += n;
             if (total > MAX_FILE_BYTES) {
-                throw new IOException("ملف النسخة أكبر من الحد المسموح (64MB)");
+                throw new IOException(T.tr("ملف النسخة أكبر من الحد المسموح (64MB)", "Backup file exceeds the allowed limit (64MB)"));
             }
             bos.write(buf, 0, n);
         }
@@ -2304,7 +2305,7 @@ public final class LibraryBackup {
 
     private static void guardWorkerThread(String what) {
         if (isMainThread()) {
-            throw new IllegalStateException(what + ": لا I/O على خيط الواجهة — استخدم الخيط الخلفي أو النسخة *Async");
+            throw new IllegalStateException(what + T.tr(": لا I/O على خيط الواجهة — استخدم الخيط الخلفي أو النسخة *Async", ": no I/O on the main thread — use a background thread or the *Async variant"));
         }
     }
 

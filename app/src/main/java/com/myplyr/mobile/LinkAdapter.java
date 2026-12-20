@@ -28,6 +28,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import com.myplyr.mobile.i18n.T;
 
 public class LinkAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
@@ -241,7 +242,7 @@ public class LinkAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             int pct = (dur > 0) ? (int) Math.min(100, Math.round((pos * 100.0) / dur)) : 0;
 
             SeriesUtil.ExtractedInfo info = SeriesUtil.extract(epToPlay.optString("name"));
-            String epLabel = (info != null && info.episodeNum > 0) ? ("الحلقة " + info.episodeNum) : epToPlay.optString("name");
+            String epLabel = (info != null && info.episodeNum > 0) ? (T.tr("الحلقة ", "Episode ") + info.episodeNum) : epToPlay.optString("name");
             if (h.tvLastWatched != null) {
                 h.tvLastWatched.setText(ctx.getString(R.string.series_last_watched_fmt, epLabel, pct));
             }
@@ -319,9 +320,9 @@ public class LinkAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         SeriesUtil.ExtractedInfo info = SeriesUtil.extract(name);
         String titleStr;
         if (info != null && info.episodeNum > 0) {
-            titleStr = "الحلقة " + info.episodeNum;
+            titleStr = T.tr("الحلقة ", "Episode ") + info.episodeNum;
         } else {
-            titleStr = !name.isEmpty() ? name : ("الحلقة " + fallbackIndex);
+            titleStr = !name.isEmpty() ? name : (T.tr("الحلقة ", "Episode ") + fallbackIndex);
         }
         if (h.tvTitle != null) h.tvTitle.setText(titleStr);
 

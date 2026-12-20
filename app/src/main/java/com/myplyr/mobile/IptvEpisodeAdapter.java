@@ -19,6 +19,7 @@ import org.json.JSONObject;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import com.myplyr.mobile.i18n.T;
 
 public class IptvEpisodeAdapter extends RecyclerView.Adapter<IptvEpisodeAdapter.ViewHolder> {
 
@@ -148,7 +149,7 @@ public class IptvEpisodeAdapter extends RecyclerView.Adapter<IptvEpisodeAdapter.
         boolean watched = historyCompleted || (!historyInProgress && syncWatched);
 
         final String cleanEpLabel = disp.episodeNum > 0
-                ? ("الحلقة " + disp.episodeNum + (!disp.episodeName.isEmpty() ? " — " + disp.episodeName : ""))
+                ? (T.tr("الحلقة ", "Episode ") + disp.episodeNum + (!disp.episodeName.isEmpty() ? " — " + disp.episodeName : ""))
                 : (!disp.episodeName.isEmpty() ? disp.episodeName : (!disp.playerTitle().isEmpty() ? disp.playerTitle() : ep.title));
         holder.tvEpisodeTitle.setText(cleanEpLabel);
 
@@ -167,7 +168,7 @@ public class IptvEpisodeAdapter extends RecyclerView.Adapter<IptvEpisodeAdapter.
             holder.ivEpisodeIcon.setBackgroundTintList(
                     ColorStateList.valueOf(ContextCompat.getColor(ctx, R.color.status_ok_bg)));
             holder.tvEpisodeTitle.setAlpha(0.78f);
-            holder.tvEpisodeNum.setText(subBadge + " · مكتمل");
+            holder.tvEpisodeNum.setText(subBadge + T.tr(" · مكتمل", " · completed"));
             if (holder.pbProgress != null) holder.pbProgress.setVisibility(View.GONE);
         } else if (historyInProgress) {
             holder.ivEpisodeIcon.setImageResource(R.drawable.ic_play);

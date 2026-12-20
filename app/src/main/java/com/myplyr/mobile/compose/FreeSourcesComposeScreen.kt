@@ -50,6 +50,7 @@ import com.myplyr.mobile.UiPolish
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import com.myplyr.mobile.i18n.T;
 
 /**
  * v7.23.0 — شاشة المصادر المجانية.
@@ -410,7 +411,7 @@ private fun FreeSourceRow(
         badgesContent = {
             if (source.arabic) {
                 MyPlyrBadgePill(
-                    text = "عربي",
+                    text = T.tr("عربي", "Arabic"),
                     containerColor = extras.arabicBadgeBg,
                     contentColor = extras.arabicBadgeText
                 )

@@ -88,6 +88,12 @@ android {
     }
     testOptions {
         unitTests.returnDefaultValues = true
+        unitTests.all {
+            // الوحدة الاختبارية تتحقق من نصوص الواجهة العربية الأصلية؛ نثبّت لغة الـJVM على العربية
+            // كي ترجع i18n.T.tr النص العربي. اختبار TLocaleTest يبدّل اللغة للتحقق من الفرعين.
+            it.systemProperty 'user.language', 'ar'
+            it.systemProperty 'user.country', 'SA'
+        }
     }
     lint {
         // التطبيق أحادي اللغة (العربية في values/ مع تخصيصات إضافية في values-ar/)،

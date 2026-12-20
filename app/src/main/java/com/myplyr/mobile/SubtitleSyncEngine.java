@@ -33,6 +33,7 @@ import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * محرك موحّد لتشخيص ومزامنة ودمج الترجمة مع الحلقة:
@@ -651,7 +652,7 @@ public final class SubtitleSyncEngine {
         if (scaleChanged) {
             String scaleStr = SubtitleOffsetRenderersFactory.SubtitleOffsetState.formatScaleFactor(bestScale);
             String msg = String.format(Locale.US,
-                    "تم كشف انحراف سرعة النسخة (%s) ومطابقة الصوت تلقائياً ✓ (%s)",
+                    T.tr("تم كشف انحراف سرعة النسخة (%s) ومطابقة الصوت تلقائياً ✓ (%s)", "Detected a release speed offset (%s) and matched the audio automatically ✓ (%s)"),
                     scaleStr, SubtitleTextUtil.formatOffset(bestRes.recommendedOffsetMs));
             return new ScaleAndOffsetAlignmentResult(
                     true, bestScale, bestRes.recommendedOffsetMs, true,
@@ -671,11 +672,11 @@ public final class SubtitleSyncEngine {
                                                                long maxSearchLagMs) {
         if (onsets == null || onsets.size() == 0) {
             return new SpeechAlignmentResult(false, currentOffsetMs, 0L, 0, 0.0f,
-                    "لم يُلتقط حوار صوتي كافٍ بعد — اترك الممثل يتحدث جملتين ثم اضغط مزامنة مع الصوت");
+                    T.tr("لم يُلتقط حوار صوتي كافٍ بعد — اترك الممثل يتحدث جملتين ثم اضغط مزامنة مع الصوت", "No speech captured yet — let the actor speak two lines, then tap Sync with audio"));
         }
         if (cueMediaStartTimesUs == null || cueMediaStartTimesUs.length == 0) {
             return new SpeechAlignmentResult(false, currentOffsetMs, 0L, 0, 0.0f,
-                    "لا توجد جمل ترجمة نصية قريبة من هذا الموضع لمطابقتها مع الصوت");
+                    T.tr("لا توجد جمل ترجمة نصية قريبة من هذا الموضع لمطابقتها مع الصوت", "No subtitle lines near this position to match against the audio"));
         }
 
         double safeScale = SubtitleOffsetRenderersFactory.SubtitleOffsetState.clampScaleFactor(currentScaleFactor);
@@ -697,7 +698,7 @@ public final class SubtitleSyncEngine {
         }
         if (totalWeight <= 0.0f) {
             return new SpeechAlignmentResult(false, currentOffsetMs, 0L, 0, 0.0f,
-                    "لم يُلتقط حوار واضح للمطابقة بعد");
+                    T.tr("لم يُلتقط حوار واضح للمطابقة بعد", "No clear speech captured for matching yet"));
         }
 
         long minCandMs = Math.max(-SubtitleOffsetRenderersFactory.SubtitleOffsetState.MAX_EXTENDED_OFFSET_MS,
@@ -764,20 +765,20 @@ public final class SubtitleSyncEngine {
                 || (matchedPairs == 1 && onsetCount == 1 && confidence >= 0.45f));
         if (!reliable) {
             return new SpeechAlignmentResult(false, currentOffsetMs, 0L, matchedPairs, confidence,
-                    "الحوار الحالي قصير أو تتخلله موسيقى — انتظر جملتين إضافيتين وجرّب مرة أخرى");
+                    T.tr("الحوار الحالي قصير أو تتخلله موسيقى — انتظر جملتين إضافيتين وجرّب مرة أخرى", "The current speech is short or has music over it — wait two more lines and try again"));
         }
 
         long deltaMs = bestOffsetMs - currentOffsetMs;
         String msg;
         if (Math.abs(deltaMs) <= 120L) {
-            msg = "الترجمة متطابقة فعلاً مع صوت الممثلين ✓ (" + SubtitleTextUtil.formatOffset(bestOffsetMs) + ")";
+            msg = T.tr("الترجمة متطابقة فعلاً مع صوت الممثلين ✓ (", "Subtitles already match the actors' voices ✓ (") + SubtitleTextUtil.formatOffset(bestOffsetMs) + ")";
         } else if (deltaMs < 0L) {
             msg = String.format(Locale.US,
-                    "تمت المزامنة مع الصوت ✓ — قُدّمت الترجمة %.2f ثانية لتطابق الكلام (%s)",
+                    T.tr("تمت المزامنة مع الصوت ✓ — قُدّمت الترجمة %.2f ثانية لتطابق الكلام (%s)", "Synced with the audio ✓ — subtitles advanced by %.2f seconds to match the speech (%s)"),
                     Math.abs(deltaMs) / 1000.0, SubtitleTextUtil.formatOffset(bestOffsetMs));
         } else {
             msg = String.format(Locale.US,
-                    "تمت المزامنة مع الصوت ✓ — أُخّرت الترجمة %.2f ثانية لتطابق الكلام (%s)",
+                    T.tr("تمت المزامنة مع الصوت ✓ — أُخّرت الترجمة %.2f ثانية لتطابق الكلام (%s)", "Synced with the audio ✓ — subtitles delayed by %.2f seconds to match the speech (%s)"),
                     deltaMs / 1000.0, SubtitleTextUtil.formatOffset(bestOffsetMs));
         }
         return new SpeechAlignmentResult(true, bestOffsetMs, deltaMs, matchedPairs, confidence, msg);
@@ -881,7 +882,7 @@ public final class SubtitleSyncEngine {
         long spanUs = currentMediaPosUs - anchor1MediaUs;
         if (spanUs < MIN_ANCHOR_SPAN_US) {
             return new DriftLockResult(false, currentScaleFactor, currentOffsetMs,
-                    "قدّم الفيديو لبعد أول دقيقة من الحلقة، زبط السطر الحالي، ثم اضغط التثبيت ليحسب سرعة الحلقة بدقة");
+                    T.tr("قدّم الفيديو لبعد أول دقيقة من الحلقة، زبط السطر الحالي، ثم اضغط التثبيت ليحسب سرعة الحلقة بدقة", "Seek the video past the first minute of the episode, align the current line, then tap Lock to compute the episode speed precisely"));
         }
 
         double safeCurScale = SubtitleOffsetRenderersFactory.SubtitleOffsetState.clampScaleFactor(currentScaleFactor);
@@ -889,7 +890,7 @@ public final class SubtitleSyncEngine {
         long cueSpanUs = currentCueQueryUs - anchor1CueQueryUs;
         if (cueSpanUs <= 0L) {
             return new DriftLockResult(false, currentScaleFactor, currentOffsetMs,
-                    "تعذر حساب السرعة لأن نقطة المقارنة غير صالحة");
+                    T.tr("تعذر حساب السرعة لأن نقطة المقارنة غير صالحة", "Couldn't compute the speed because the comparison point is invalid"));
         }
 
         double rawScale = (double) cueSpanUs / (double) spanUs;
@@ -897,7 +898,7 @@ public final class SubtitleSyncEngine {
                 || rawScale < SubtitleOffsetRenderersFactory.SubtitleOffsetState.MIN_SCALE_FACTOR
                 || rawScale > SubtitleOffsetRenderersFactory.SubtitleOffsetState.MAX_SCALE_FACTOR) {
             return new DriftLockResult(false, currentScaleFactor, currentOffsetMs,
-                    "فرق التوقيت كبير جداً كفاصل إعلاني وليس انحرافاً تدريجياً — استعمل أزرار (− / +) أو مزامنة الصوت");
+                    T.tr("فرق التوقيت كبير جداً كفاصل إعلاني وليس انحرافاً تدريجياً — استعمل أزرار (− / +) أو مزامنة الصوت", "The timing difference is too large for a progressive drift (like an ad break) — use the (− / +) buttons or Sync with audio"));
         }
 
         // إذا كانت النسبة مطابقة تقريباً لمعاملات تحويل السينما/التلفزيون القياسية (23.976 <-> 25 أو 24 <-> 25) نلتقطها بدقة
@@ -915,8 +916,8 @@ public final class SubtitleSyncEngine {
         long clampedOffsetMs = Math.max(-maxOffUs, Math.min(maxOffUs, newOffsetUs)) / 1000L;
 
         String scaleStr = SubtitleOffsetRenderersFactory.SubtitleOffsetState.formatScaleFactor(finalScale);
-        String msg = "تم تثبيت سرعة الترجمة لنهاية الحلقة ✓ (" + scaleStr
-                + ") — لن تنزاح عند التقديم أو التسريع بعد الآن";
+        String msg = T.tr("تم تثبيت سرعة الترجمة لنهاية الحلقة ✓ (", "Subtitle speed locked until the end of the episode ✓ (") + scaleStr
+                + T.tr(") — لن تنزاح عند التقديم أو التسريع بعد الآن", ") — it won't drift when seeking or speeding up anymore");
         return new DriftLockResult(true, finalScale, clampedOffsetMs, msg);
     }
 
@@ -958,14 +959,14 @@ public final class SubtitleSyncEngine {
         boolean clockHealthy = droppedVideoFrames < 45;
         if (!hasActiveSubtitle) {
             return new SyncDiagnosis(
-                    "لا توجد ترجمة مفعّلة حالياً",
-                    "اختر مسار ترجمة مدمجاً أو ابحث عن ترجمة للحلقة من قائمة الترجمة.",
+                    T.tr("لا توجد ترجمة مفعّلة حالياً", "No subtitle is active right now"),
+                    T.tr("اختر مسار ترجمة مدمجاً أو ابحث عن ترجمة للحلقة من قائمة الترجمة.", "Pick an embedded subtitle track or search for the episode's subtitle from the subtitles list."),
                     clockHealthy, false, false);
         }
         if (!clockHealthy) {
             return new SyncDiagnosis(
-                    "تنبيه: ضغط عالٍ على فك تشفير الفيديو قد يسبب تأخراً طفيفاً",
-                    "جرّب خفض الجودة أو السرعة إذا لاحظت تقطيعاً في الصورة مع الصوت.",
+                    T.tr("تنبيه: ضغط عالٍ على فك تشفير الفيديو قد يسبب تأخراً طفيفاً", "Warning: high video decoding load may cause a slight delay"),
+                    T.tr("جرّب خفض الجودة أو السرعة إذا لاحظت تقطيعاً في الصورة مع الصوت.", "Try lowering the quality or speed if you notice video stutter with the audio."),
                     false, false, false);
         }
 
@@ -973,49 +974,49 @@ public final class SubtitleSyncEngine {
             long absDelta = Math.abs(liveVoiceCheck.deltaFromCurrentMs);
             if (absDelta <= 260L) {
                 String speedNote = Math.abs(playbackSpeed - 1.0f) > 0.05f
-                        ? String.format(Locale.US, " (عند سرعة %.2gx)", playbackSpeed)
+                        ? String.format(Locale.US, T.tr(" (عند سرعة %.2gx)", " (at %.2gx speed)"), playbackSpeed)
                         : "";
                 return new SyncDiagnosis(
-                        "المشغل والترجمة متطابقان مع الصوت ✓" + speedNote,
-                        "ساعة الصوت والفيديو والترجمة متزامنة بدقة.",
+                        T.tr("المشغل والترجمة متطابقان مع الصوت ✓", "Player and subtitles match the audio ✓") + speedNote,
+                        T.tr("ساعة الصوت والفيديو والترجمة متزامنة بدقة.", "The audio, video and subtitle clocks are precisely in sync."),
                         true, false, false);
             }
             boolean late = liveVoiceCheck.deltaFromCurrentMs < 0L;
-            String dir = late ? "متأخرة" : "سابقة";
+            String dir = late ? T.tr("متأخرة", "late") : T.tr("سابقة", "early");
             double sec = absDelta / 1000.0;
             if (currentPosMs >= 150_000L && Math.abs(currentScaleFactor - 1.0) < 0.0003) {
                 return new SyncDiagnosis(
-                        String.format(Locale.US, "المشغل سليم ✓ · الترجمة %s بـ %.1fث (اختلاف سرعة النسخة)", dir, sec),
-                        (late ? "الترجمة بتطلع بعد الكلام (اضغط −)" : "الترجمة بتطلع قبل الكلام (اضغط +)")
-                                + " — أو «🎙 مزامنة مع الصوت» ثم «🔒 ثبّتها» لقفلها لنهاية الحلقة.",
+                        String.format(Locale.US, T.tr("المشغل سليم ✓ · الترجمة %s بـ %.1fث (اختلاف سرعة النسخة)", "Player is healthy ✓ · subtitles are %s by %.1fs (release speed difference)"), dir, sec),
+                        (late ? T.tr("الترجمة بتطلع بعد الكلام (اضغط −)", "Subtitles appear after the speech (tap −)") : T.tr("الترجمة بتطلع قبل الكلام (اضغط +)", "Subtitles appear before the speech (tap +)"))
+                                + T.tr(" — أو «🎙 مزامنة مع الصوت» ثم «🔒 ثبّتها» لقفلها لنهاية الحلقة.", " — or use “🎙 Sync with audio” then “🔒 Lock it” to lock it to the end of the episode."),
                         true, true, true);
             }
             return new SyncDiagnosis(
-                    String.format(Locale.US, "المشغل سليم ✓ · ملف الترجمة %s عن الكلام بـ %.1fث", dir, sec),
+                    String.format(Locale.US, T.tr("المشغل سليم ✓ · ملف الترجمة %s عن الكلام بـ %.1fث", "Player is healthy ✓ · the subtitle file is %s of the speech by %.1fs"), dir, sec),
                     late
-                            ? "الترجمة بتطلع بعد الكلام — اضغط «−» أو «🎙 مزامنة مع الصوت»."
-                            : "الترجمة بتطلع قبل الكلام — اضغط «+» أو «🎙 مزامنة مع الصوت».",
+                            ? T.tr("الترجمة بتطلع بعد الكلام — اضغط «−» أو «🎙 مزامنة مع الصوت».", "Subtitles appear after the speech — tap “−” or “🎙 Sync with audio”.")
+                            : T.tr("الترجمة بتطلع قبل الكلام — اضغط «+» أو «🎙 مزامنة مع الصوت».", "Subtitles appear before the speech — tap “+” or “🎙 Sync with audio”."),
                     true, true, false);
         }
 
         if (Math.abs(currentScaleFactor - 1.0) >= 0.0003) {
             return new SyncDiagnosis(
-                    "المشغل سليم ✓ · قفل السرعة لنهاية الحلقة مفعّل ("
+                    T.tr("المشغل سليم ✓ · قفل السرعة لنهاية الحلقة مفعّل (", "Player is healthy ✓ · speed lock until the end of the episode is on (")
                             + SubtitleOffsetRenderersFactory.SubtitleOffsetState.formatScaleFactor(currentScaleFactor) + ")",
-                    "يتم تعويض فرق سرعة ملف الترجمة تلقائياً طوال الحلقة.",
+                    T.tr("يتم تعويض فرق سرعة ملف الترجمة تلقائياً طوال الحلقة.", "The subtitle file's speed difference is compensated automatically throughout the episode."),
                     true, false, false);
         }
 
         if (bufferedCueCount == 0 && currentPosMs > 20_000L) {
             return new SyncDiagnosis(
-                    "المشغل سليم ✓ · بانتظار أول جملة حوار في هذا المقطع",
-                    "لا توجد جمل في مسار الترجمة عند هذه اللحظة بعد.",
+                    T.tr("المشغل سليم ✓ · بانتظار أول جملة حوار في هذا المقطع", "Player is healthy ✓ · waiting for the first dialogue line in this segment"),
+                    T.tr("لا توجد جمل في مسار الترجمة عند هذه اللحظة بعد.", "There are no cues in the subtitle track at this moment yet."),
                     true, false, false);
         }
 
         return new SyncDiagnosis(
-                "المشغل سليم ١٠٠٪ ✓ · الساعة الصوتية مضبوطة",
-                "تسريع الحلقة ×2 ما بيحرّك الترجمة؛ إذا انزاحت فالسبب ملف الترجمة نفسه — المزامنة التلقائية 🤖 بتصلحها، أو: بعد الكلام ← −  ·  قبل الكلام ← +",
+                T.tr("المشغل سليم ١٠٠٪ ✓ · الساعة الصوتية مضبوطة", "Player is 100% healthy ✓ · the audio clock is in sync"),
+                T.tr("تسريع الحلقة ×2 ما بيحرّك الترجمة؛ إذا انزاحت فالسبب ملف الترجمة نفسه — المزامنة التلقائية 🤖 بتصلحها، أو: بعد الكلام ← −  ·  قبل الكلام ← +", "Speeding the episode up ×2 doesn't shift the subtitles; if they drift, the subtitle file itself is the cause — auto sync 🤖 fixes it, or: after speech ← −  ·  before speech ← +"),
                 true, false, false);
     }
 
@@ -1164,14 +1165,14 @@ public final class SubtitleSyncEngine {
         File tmpOutVideo = null;
         try {
             if (!inputVideo.exists() || !inputVideo.isFile()) {
-                return new SyncMuxOutcome(null, "ملف الحلقة المحلي غير موجود");
+                return new SyncMuxOutcome(null, T.tr("ملف الحلقة المحلي غير موجود", "The local episode file doesn't exist"));
             }
             if (!isMuxSupportedContainer(inputVideo)) {
-                return new SyncMuxOutcome(null, "صيغة ملف الفيديو لا تدعم الدمج الفوري — تم ربط الترجمة بالحلقة تلقائياً");
+                return new SyncMuxOutcome(null, T.tr("صيغة ملف الفيديو لا تدعم الدمج الفوري — تم ربط الترجمة بالحلقة تلقائياً", "The video file format doesn't support direct muxing — the subtitle was linked to the episode automatically"));
             }
             String cleanSrt = SubtitleTextUtil.toCleanSrt(rawSubtitleText, scaleFactor, offsetMs);
             if (cleanSrt.trim().isEmpty()) {
-                return new SyncMuxOutcome(null, "ملف الترجمة فارغ أو غير صالح للدمج");
+                return new SyncMuxOutcome(null, T.tr("ملف الترجمة فارغ أو غير صالح للدمج", "The subtitle file is empty or invalid for muxing"));
             }
 
             try {
@@ -1183,7 +1184,7 @@ public final class SubtitleSyncEngine {
             String nativeDir = app.getApplicationInfo().nativeLibraryDir;
             File ffmpegBin = nativeDir != null ? new File(nativeDir, "libffmpeg.so") : null;
             if (ffmpegBin == null || !ffmpegBin.exists()) {
-                return new SyncMuxOutcome(null, "مكتبة الدمج FFmpeg غير متاحة على هذا الجهاز");
+                return new SyncMuxOutcome(null, T.tr("مكتبة الدمج FFmpeg غير متاحة على هذا الجهاز", "The FFmpeg muxing library isn't available on this device"));
             }
 
             File cacheDir = new File(app.getCacheDir(), "subs_mux");
@@ -1220,7 +1221,7 @@ public final class SubtitleSyncEngine {
                 }
             }
             if (candidateWorkDirs.isEmpty()) {
-                return new SyncMuxOutcome(null, "مجلد الفيديو محمي ضد التعديل — تم حفظ وربط الترجمة تلقائياً بالحلقة");
+                return new SyncMuxOutcome(null, T.tr("مجلد الفيديو محمي ضد التعديل — تم حفظ وربط الترجمة تلقائياً بالحلقة", "The video folder is protected from modification — the subtitle was saved and linked to the episode automatically"));
             }
 
             long origLen = inputVideo.length();
@@ -1251,7 +1252,7 @@ public final class SubtitleSyncEngine {
 
             if (!muxOk || workDir == null || tmpOutVideo == null) {
                 deleteQuietly(tmpOutVideo);
-                return new SyncMuxOutcome(null, "تعذر دمج الترجمة داخل الحاوية — تم حفظ التوقيت وربطها بالحلقة تلقائياً");
+                return new SyncMuxOutcome(null, T.tr("تعذر دمج الترجمة داخل الحاوية — تم حفظ التوقيت وربطها بالحلقة تلقائياً", "Couldn't mux the subtitle into the container — the timing was saved and it was linked to the episode automatically"));
             }
 
             // 1) محاولة استبدال ذري في نفس المجلد إذا كان النظام يسمح بتعديل الملف الأصلي
@@ -1296,7 +1297,7 @@ public final class SubtitleSyncEngine {
                 targetDirs.add(workDir);
             }
             for (File outDir : targetDirs) {
-                File fallbackTarget = resolveCollisionFreeTarget(outDir, stripVideoExtension(origName) + " (مدمج)", ext);
+                File fallbackTarget = resolveCollisionFreeTarget(outDir, stripVideoExtension(origName) + T.tr(" (مدمج)", " (muxed)"), ext);
                 boolean moved = outDir.equals(workDir)
                         ? (tmpOutVideo.renameTo(fallbackTarget) || moveByCopy(tmpOutVideo, fallbackTarget))
                         : moveByCopy(tmpOutVideo, fallbackTarget);
@@ -1309,11 +1310,11 @@ public final class SubtitleSyncEngine {
             }
 
             deleteQuietly(tmpOutVideo);
-            return new SyncMuxOutcome(null, "تعذر حفظ ملف الحلقة المدمج بسبب صلاحيات التخزين");
+            return new SyncMuxOutcome(null, T.tr("تعذر حفظ ملف الحلقة المدمج بسبب صلاحيات التخزين", "Couldn't save the muxed episode file due to storage permissions"));
         } catch (Throwable t) {
             Log.e(TAG, "muxSyncedSubtitleIntoFileSync failed: " + t.getMessage(), t);
             deleteQuietly(tmpOutVideo);
-            return new SyncMuxOutcome(null, "حدث خطأ أثناء دمج الترجمة: " + t.getMessage());
+            return new SyncMuxOutcome(null, T.tr("حدث خطأ أثناء دمج الترجمة: ", "An error occurred while muxing the subtitle: ") + t.getMessage());
         } finally {
             deleteQuietly(tmpSrt);
         }
@@ -1491,7 +1492,7 @@ public final class SubtitleSyncEngine {
                 postMain(() -> callback.onSuccess(okFile));
             } else {
                 final String err = out.errorMessage.isEmpty()
-                        ? "تعذر دمج الترجمة مع ملف الحلقة"
+                        ? T.tr("تعذر دمج الترجمة مع ملف الحلقة", "Couldn't mux the subtitle with the episode file")
                         : out.errorMessage;
                 postMain(() -> callback.onError(err));
             }
@@ -1520,7 +1521,7 @@ public final class SubtitleSyncEngine {
                     return;
                 }
                 if (staged == null || !staged.exists()) {
-                    postMain(() -> callback.onError("تعذر فتح ملف الفيديو المحلي للدمج"));
+                    postMain(() -> callback.onError(T.tr("تعذر فتح ملف الفيديو المحلي للدمج", "Couldn't open the local video file for muxing")));
                     return;
                 }
                 SyncMuxOutcome out = muxSyncedSubtitleIntoFileSync(
@@ -1533,7 +1534,7 @@ public final class SubtitleSyncEngine {
                     postMain(() -> callback.onSuccess(okFile));
                 } else {
                     final String err = out.errorMessage.isEmpty()
-                            ? "تعذر دمج الترجمة مع ملف الحلقة"
+                            ? T.tr("تعذر دمج الترجمة مع ملف الحلقة", "Couldn't mux the subtitle with the episode file")
                             : out.errorMessage;
                     postMain(() -> callback.onError(err));
                 }

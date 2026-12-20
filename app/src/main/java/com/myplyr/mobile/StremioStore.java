@@ -18,6 +18,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * Persistent SharedPreferences store for Stremio installed addons, library watchlist,
@@ -113,7 +114,7 @@ public final class StremioStore {
                 "com.linvo.cinemeta",
                 "Cinemeta",
                 "3.0.13",
-                "الكتالوج الرسمي للأفلام والمسلسلات ومعلومات IMDb من Stremio",
+                T.tr("الكتالوج الرسمي للأفلام والمسلسلات ومعلومات IMDb من Stremio", "The official movie and series catalog with IMDb info from Stremio"),
                 "https://v3-cinemeta.strem.io/logo.png",
                 CINEMETA_MANIFEST_URL,
                 "https://v3-cinemeta.strem.io",
@@ -124,10 +125,10 @@ public final class StremioStore {
                         new StremioModels.ResourceRule("meta", Arrays.asList("movie", "series"), Collections.singletonList("tt"))
                 ),
                 Arrays.asList(
-                        new StremioModels.CatalogDef("movie", "top", "أفلام شائعة", true, false, true, movieGenres),
-                        new StremioModels.CatalogDef("series", "top", "مسلسلات شائعة", true, false, true, seriesGenres),
-                        new StremioModels.CatalogDef("movie", "imdbRating", "الأعلى تقييماً — أفلام", false, false, true, movieGenres),
-                        new StremioModels.CatalogDef("series", "imdbRating", "الأعلى تقييماً — مسلسلات", false, false, true, seriesGenres)
+                        new StremioModels.CatalogDef("movie", "top", T.tr("أفلام شائعة", "Popular movies"), true, false, true, movieGenres),
+                        new StremioModels.CatalogDef("series", "top", T.tr("مسلسلات شائعة", "Popular series"), true, false, true, seriesGenres),
+                        new StremioModels.CatalogDef("movie", "imdbRating", T.tr("الأعلى تقييماً — أفلام", "Top rated — movies"), false, false, true, movieGenres),
+                        new StremioModels.CatalogDef("series", "imdbRating", T.tr("الأعلى تقييماً — مسلسلات", "Top rated — series"), false, false, true, seriesGenres)
                 ),
                 true,
                 true
@@ -137,7 +138,7 @@ public final class StremioStore {
                 "org.stremio.opensubtitlesv3",
                 "OpenSubtitles v3",
                 "1.0.0",
-                "ترجمات عربية وعالمية مجانية مباشرة من OpenSubtitles بدون الحاجة لمفتاح API",
+                T.tr("ترجمات عربية وعالمية مجانية مباشرة من OpenSubtitles بدون الحاجة لمفتاح API", "Free Arabic and international subtitles straight from OpenSubtitles, no API key needed"),
                 "",
                 OPENSUBTITLES_V3_MANIFEST_URL,
                 "https://opensubtitles-v3.strem.io",
@@ -158,32 +159,32 @@ public final class StremioStore {
     public static List<StremioModels.AddonPreset> getCuratedPresets() {
         List<StremioModels.AddonPreset> presets = new ArrayList<>();
         presets.add(new StremioModels.AddonPreset(
-                "Cinemeta (الكتالوج الرسمي)",
-                "كتالوج الأفلام والمسلسلات الرسمي ومعلومات IMDb والتقييمات والمواسم",
+                T.tr("Cinemeta (الكتالوج الرسمي)", "Cinemeta (official catalog)"),
+                T.tr("كتالوج الأفلام والمسلسلات الرسمي ومعلومات IMDb والتقييمات والمواسم", "The official movie and series catalog with IMDb info, ratings and seasons"),
                 CINEMETA_MANIFEST_URL,
                 "catalog"
         ));
         presets.add(new StremioModels.AddonPreset(
-                "OpenSubtitles v3 (ترجمات مجانية)",
-                "مكتبة ضخمة من الترجمات العربية والإنجليزية مجاناً بدون تسجيل أو API Key",
+                T.tr("OpenSubtitles v3 (ترجمات مجانية)", "OpenSubtitles v3 (free subtitles)"),
+                T.tr("مكتبة ضخمة من الترجمات العربية والإنجليزية مجاناً بدون تسجيل أو API Key", "A huge library of Arabic and English subtitles for free, with no signup or API key"),
                 OPENSUBTITLES_V3_MANIFEST_URL,
                 "subtitles"
         ));
         presets.add(new StremioModels.AddonPreset(
-                "OpenSubtitles Pro (ترجمات بديلة)",
-                "خادم ترجمات بديل وسريع بدعم ممتاز للغة العربية ومسلسلات الأنمي والدراما",
+                T.tr("OpenSubtitles Pro (ترجمات بديلة)", "OpenSubtitles Pro (alternative subtitles)"),
+                T.tr("خادم ترجمات بديل وسريع بدعم ممتاز للغة العربية ومسلسلات الأنمي والدراما", "A fast alternative subtitle server with excellent Arabic support plus anime and drama series"),
                 OPENSUBTITLES_PRO_MANIFEST_URL,
                 "subtitles"
         ));
         presets.add(new StremioModels.AddonPreset(
-                "WatchHub (روابط رسمية)",
-                "يعرض توفر الأفلام والمسلسلات على منصات المشاهدة الرسمية",
+                T.tr("WatchHub (روابط رسمية)", "WatchHub (official links)"),
+                T.tr("يعرض توفر الأفلام والمسلسلات على منصات المشاهدة الرسمية", "Shows where movies and series are available on official streaming platforms"),
                 WATCHHUB_MANIFEST_URL,
                 "streams"
         ));
         presets.add(new StremioModels.AddonPreset(
-                "Stremio Channels (قنوات يوتيوب)",
-                "كتالوج قنوات ومحتوى عام مفتوح من Stremio",
+                T.tr("Stremio Channels (قنوات يوتيوب)", "Stremio Channels (YouTube channels)"),
+                T.tr("كتالوج قنوات ومحتوى عام مفتوح من Stremio", "An open catalog of channels and public content from Stremio"),
                 CHANNELS_MANIFEST_URL,
                 "catalog"
         ));

@@ -57,6 +57,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.regex.Pattern;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * Stremio-style unified in-player subtitle selector panel for {@link PlayerActivity}.
@@ -408,7 +409,7 @@ public final class StremioSubtitleSheet {
         if (!sub.label.isEmpty()) {
             return sub.label;
         }
-        return "ترجمة";
+        return T.tr("ترجمة", "Subtitle");
     }
 
     /** Source pill text (e.g. "OpenSubtitles v3" or "مرفق بالبث"). */

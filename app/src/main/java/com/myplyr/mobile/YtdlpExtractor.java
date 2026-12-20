@@ -20,6 +20,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * Universal metadata and formats extractor using the embedded yt-dlp engine.
@@ -69,9 +70,9 @@ public final class YtdlpExtractor {
         public String getDisplayQuality() {
             if (isAudioOnly) {
                 if (abr > 0) {
-                    return String.format(Locale.US, "صوت (%d kbps)", Math.round(abr));
+                    return String.format(Locale.US, T.tr("صوت (%d kbps)", "Audio (%d kbps)"), Math.round(abr));
                 }
-                return "صوت عالي الجودة (" + ext.toUpperCase(Locale.US) + ")";
+                return T.tr("صوت عالي الجودة (", "High quality audio (") + ext.toUpperCase(Locale.US) + ")";
             }
             if (height > 0) {
                 String label = height + "p";
@@ -82,7 +83,7 @@ public final class YtdlpExtractor {
                 else if (height >= 720) label += " (HD)";
                 return label;
             }
-            return !formatNote.isEmpty() ? formatNote : "فيديو";
+            return !formatNote.isEmpty() ? formatNote : T.tr("فيديو", "Video");
         }
 
         public String getFormattedSize() {
@@ -110,7 +111,7 @@ public final class YtdlpExtractor {
         public MediaInfo(String title, String webpageUrl, String extractor,
                          String thumbnailUrl, long durationSeconds, String uploader,
                          List<FormatItem> videoFormats, List<FormatItem> audioFormats) {
-            this.title = title != null && !title.trim().isEmpty() ? title.trim() : "فيديو";
+            this.title = title != null && !title.trim().isEmpty() ? title.trim() : T.tr("فيديو", "Video");
             this.webpageUrl = webpageUrl;
             this.extractor = extractor != null ? extractor : "General";
             this.thumbnailUrl = thumbnailUrl;
@@ -121,19 +122,19 @@ public final class YtdlpExtractor {
         }
 
         public String getPlatformName() {
-            if (extractor == null) return "فيديو";
+            if (extractor == null) return T.tr("فيديو", "Video");
             String lower = extractor.toLowerCase(Locale.ROOT);
-            if (lower.contains("youtube")) return "يوتيوب";
-            if (lower.contains("instagram")) return "انستغرام";
-            if (lower.contains("tiktok")) return "تيك توك";
-            if (lower.contains("twitter") || lower.contains("x")) return "تويتر / X";
-            if (lower.contains("facebook")) return "فيسبوك";
-            if (lower.contains("reddit")) return "ريديت";
-            if (lower.contains("vimeo")) return "فيميو";
-            if (lower.contains("twitch")) return "تويتش";
-            if (lower.contains("soundcloud")) return "ساوند كلاود";
-            if (lower.contains("dailymotion")) return "ديلي موشن";
-            if (lower.contains("pinterest")) return "بينترست";
+            if (lower.contains("youtube")) return T.tr("يوتيوب", "YouTube");
+            if (lower.contains("instagram")) return T.tr("انستغرام", "Instagram");
+            if (lower.contains("tiktok")) return T.tr("تيك توك", "TikTok");
+            if (lower.contains("twitter") || lower.contains("x")) return T.tr("تويتر / X", "Twitter / X");
+            if (lower.contains("facebook")) return T.tr("فيسبوك", "Facebook");
+            if (lower.contains("reddit")) return T.tr("ريديت", "Reddit");
+            if (lower.contains("vimeo")) return T.tr("فيميو", "Vimeo");
+            if (lower.contains("twitch")) return T.tr("تويتش", "Twitch");
+            if (lower.contains("soundcloud")) return T.tr("ساوند كلاود", "SoundCloud");
+            if (lower.contains("dailymotion")) return T.tr("ديلي موشن", "Dailymotion");
+            if (lower.contains("pinterest")) return T.tr("بينترست", "Pinterest");
             return extractor;
         }
 
@@ -162,7 +163,7 @@ public final class YtdlpExtractor {
      */
     public static void extract(Context context, String url, Callback callback) {
         if (url == null || url.trim().isEmpty()) {
-            postError(callback, "يرجى إدخال رابط صالح");
+            postError(callback, T.tr("يرجى إدخال رابط صالح", "Please enter a valid link"));
             return;
         }
 
@@ -184,7 +185,7 @@ public final class YtdlpExtractor {
                 }
             }
 
-            postError(callback, "تعذر استخراج بيانات الفيديو من الرابط، تأكد من صحة الرابط أو جرب موقع آخر");
+            postError(callback, T.tr("تعذر استخراج بيانات الفيديو من الرابط، تأكد من صحة الرابط أو جرب موقع آخر", "Couldn't extract video info from the link — make sure the link is valid or try another site"));
         });
     }
 
@@ -226,7 +227,7 @@ public final class YtdlpExtractor {
                 }
             }
 
-            String title = root.optString("title", "فيديو");
+            String title = root.optString("title", T.tr("فيديو", "Video"));
             String webpageUrl = root.optString("webpage_url", url);
             String extractor = root.optString("extractor_key", root.optString("extractor", "General"));
             String thumbnail = root.optString("thumbnail", null);

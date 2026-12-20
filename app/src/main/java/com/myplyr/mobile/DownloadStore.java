@@ -11,6 +11,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import com.myplyr.mobile.i18n.T;
 
 public class DownloadStore {
 
@@ -107,7 +108,7 @@ public class DownloadStore {
             try {
                 o.put("id", now);
                 o.put("downloadId", downloadId);
-                o.put("title", title != null ? title : "فيديو محمل");
+                o.put("title", title != null ? title : T.tr("فيديو محمل", "Downloaded video"));
                 o.put("url", url != null ? url : "");
                 o.put("localUri", localUri != null ? localUri : "");
                 o.put("filePath", filePath != null ? filePath : "");

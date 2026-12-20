@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * v7.23.1 — كتالوج أفلام ومسلسلات مجانية من أرشيف الإنترنت (archive.org).
@@ -65,8 +66,8 @@ public final class ArchiveVod {
         public String subtitle() {
             String y = year != null ? year.trim() : "";
             if (!y.isEmpty() && !"null".equalsIgnoreCase(y)) return y;
-            if ("movies".equalsIgnoreCase(mediatype)) return "فيلم";
-            if ("etree".equalsIgnoreCase(mediatype)) return "صوت";
+            if ("movies".equalsIgnoreCase(mediatype)) return T.tr("فيلم", "Movie");
+            if ("etree".equalsIgnoreCase(mediatype)) return T.tr("صوت", "Audio");
             return mediatype != null ? mediatype : "";
         }
     }
@@ -99,11 +100,11 @@ public final class ArchiveVod {
     /** كتالوجات جاهزة: كلها mediatype:movies (أفلام + مسلسلات مسجّلة). */
     public static List<Preset> presets() {
         List<Preset> list = new ArrayList<>();
-        list.add(new Preset("series_ar", "مسلسلات عربية", "title:(مسلسل) AND mediatype:movies", SORT_TITLE));
-        list.add(new Preset("movies_ar", "أفلام عربية", "language:(Arabic) AND mediatype:movies"));
-        list.add(new Preset("series_old", "مسلسلات قديمة", "collection:(classic_tv) AND mediatype:movies", SORT_TITLE));
-        list.add(new Preset("movies_hd", "أفلام عالمية", "collection:(moviesandfilms) AND mediatype:movies"));
-        list.add(new Preset("animation", "أنيميشن", "collection:(animationandcartoons) AND mediatype:movies"));
+        list.add(new Preset("series_ar", T.tr("مسلسلات عربية", "Arabic series"), "title:(مسلسل) AND mediatype:movies", SORT_TITLE));
+        list.add(new Preset("movies_ar", T.tr("أفلام عربية", "Arabic movies"), "language:(Arabic) AND mediatype:movies"));
+        list.add(new Preset("series_old", T.tr("مسلسلات قديمة", "Classic series"), "collection:(classic_tv) AND mediatype:movies", SORT_TITLE));
+        list.add(new Preset("movies_hd", T.tr("أفلام عالمية", "World movies"), "collection:(moviesandfilms) AND mediatype:movies"));
+        list.add(new Preset("animation", T.tr("أنيميشن", "Animation"), "collection:(animationandcartoons) AND mediatype:movies"));
         return list;
     }
 
@@ -307,12 +308,12 @@ public final class ArchiveVod {
             main.post(() -> {
                 if (cb == null) return;
                 if (payload == null) {
-                    cb.onError("تعذّر الوصول إلى أرشيف الإنترنت — تحقق من الشبكة");
+                    cb.onError(T.tr("تعذّر الوصول إلى أرشيف الإنترنت — تحقق من الشبكة", "Could not reach the Internet Archive — check your connection"));
                     return;
                 }
                 List<Item> items = parseSearch(payload);
                 if (items.isEmpty()) {
-                    cb.onError("لا نتائج مطابقة");
+                    cb.onError(T.tr("لا نتائج مطابقة", "No matching results"));
                 } else {
                     cb.onSuccess(items);
                 }
@@ -347,7 +348,7 @@ public final class ArchiveVod {
             main.post(() -> {
                 if (cb == null) return;
                 if (stream.isEmpty()) {
-                    cb.onError("هذا العنصر بلا ملف فيديو قابل للتشغيل");
+                    cb.onError(T.tr("هذا العنصر بلا ملف فيديو قابل للتشغيل", "This item has no playable video file"));
                 } else {
                     cb.onSuccess(stream, safeTitle);
                 }

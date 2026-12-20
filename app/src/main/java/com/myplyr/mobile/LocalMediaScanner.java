@@ -28,6 +28,7 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import com.myplyr.mobile.i18n.T;
 
 public class LocalMediaScanner {
 
@@ -165,7 +166,7 @@ public class LocalMediaScanner {
 
                 long sizeBytes = file.length();
                 long dateModified = file.lastModified() / 1000L;
-                String folderName = "تحميلات MyPlyr";
+                String folderName = T.tr("تحميلات MyPlyr", "MyPlyr downloads");
                 boolean isVideo = isVideoFile(filePath);
 
                 long durationMs = 0L;
@@ -267,7 +268,7 @@ public class LocalMediaScanner {
                         if (path != null) {
                             name = new File(path).getName();
                         } else {
-                            name = "فيديو " + id;
+                            name = T.tr("فيديو ", "Video ") + id;
                         }
                     }
 
@@ -338,7 +339,7 @@ public class LocalMediaScanner {
                         if (path != null) {
                             displayName = new File(path).getName();
                         } else {
-                            displayName = "مقطع صوتي " + id;
+                            displayName = T.tr("مقطع صوتي ", "Audio clip ") + id;
                         }
                     }
 

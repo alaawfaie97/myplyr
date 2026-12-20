@@ -35,6 +35,7 @@ import org.json.JSONObject;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * Cross-device LAN / QR Sync bottom-sheet dialog ({@code MYPLYR_SYNC_V1}, PC <-> Android):
@@ -332,7 +333,7 @@ public final class LanSyncDialog {
         LanSyncClient.PairingTarget target = LanSyncClient.parsePairingInput(rawTarget, fallbackPin);
         if (target == null) {
             Toast.makeText(activity,
-                    activity.getString(R.string.stremio_lan_sync_error, "رابط أو رمز PIN غير صالح"),
+                    activity.getString(R.string.stremio_lan_sync_error, T.tr("رابط أو رمز PIN غير صالح", "Invalid link or PIN code")),
                     Toast.LENGTH_LONG).show();
             return;
         }

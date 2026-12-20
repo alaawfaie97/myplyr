@@ -18,6 +18,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * v7.12.6: فهرس بحث شامل للكتالوج (IPTV).
@@ -781,7 +782,7 @@ public class IptvSearchIndex {
         if (pageIndex >= MAX_PAGES) {
             Log.w(TAG, "page ceiling (" + MAX_PAGES + ") — partial index");
             finish(ctx, subId, section, acc, listener, finished,
-                    "توقف بناء الفهرس عند " + MAX_PAGES + " صفحة", false);
+                    T.tr("توقف بناء الفهرس عند ", "Index build stopped at ") + MAX_PAGES + T.tr(" صفحة", " pages"), false);
             return;
         }
         Log.i(TAG, "page=" + pageIndex + " retry=" + retries + " host=" + host[0]
@@ -794,7 +795,7 @@ public class IptvSearchIndex {
                         if (finished[0]) return;
                         if (items == null || items.isEmpty()) {
                             finish(ctx, subId, section, acc, listener, finished,
-                                    acc.isEmpty() ? "لم يُرجع السيرفر أي عناصر" : null);
+                                    acc.isEmpty() ? T.tr("لم يُرجع السيرفر أي عناصر", "The server returned no items") : null);
                             return;
                         }
                         // v7.18.4: الفهرس لا يخزّن هذه الحقول (الرابط يُعاد بناؤه عند
@@ -820,7 +821,7 @@ public class IptvSearchIndex {
                         if (acc.size() >= MAX_ITEMS) {
                             Log.w(TAG, "item ceiling (" + acc.size() + ") — partial index");
                             finish(ctx, subId, section, acc, listener, finished,
-                                    "بلغ الفهرس سقف الحجم", false);
+                                    T.tr("بلغ الفهرس سقف الحجم", "The index reached the size limit"), false);
                             return;
                         }
 

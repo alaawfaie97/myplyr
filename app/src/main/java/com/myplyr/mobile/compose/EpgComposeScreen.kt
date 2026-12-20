@@ -61,6 +61,7 @@ import com.myplyr.mobile.R
 import com.myplyr.mobile.SettingsStore
 import com.myplyr.mobile.UiPolish
 import org.json.JSONObject
+import com.myplyr.mobile.i18n.T
 
 data class EpgChannelUi(
     val channelId: String,
@@ -471,8 +472,8 @@ private fun EpgComposeScreen(
     val remList = remindersDialogList
     if (remList != null) {
         MyPlyrFormDialog(
-            title = if (remList.isEmpty()) "التذكيرات" else "التذكيرات القادمة (${bidiLtr("${remList.size}")})",
-            confirmText = if (remList.isEmpty()) stringResource(R.string.ok) else "إلغاء الكل",
+            title = if (remList.isEmpty()) T.tr("التذكيرات", "Reminders") else "التذكيرات القادمة (${bidiLtr("${remList.size}")})",
+            confirmText = if (remList.isEmpty()) stringResource(R.string.ok) else T.tr("إلغاء الكل", "Cancel all"),
             isDestructive = remList.isNotEmpty(),
             dismissText = stringResource(R.string.iptv_close),
             onConfirm = {
@@ -487,7 +488,7 @@ private fun EpgComposeScreen(
         ) {
             Text(
                 text = if (remList.isEmpty()) {
-                    "لا توجد تذكيرات قادمة.\nاضغط «تذكير» على أي قناة لضبط تنبيه قبل البرنامج التالي بـ5 دقائق."
+                    T.tr("لا توجد تذكيرات قادمة.\nاضغط «تذكير» على أي قناة لضبط تنبيه قبل البرنامج التالي بـ5 دقائق.", "No upcoming reminders.\nTap “Remind” on any channel to set an alert 5 minutes before the next program.")
                 } else {
                     remList.joinToString("\n")
                 },

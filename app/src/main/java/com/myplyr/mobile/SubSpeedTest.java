@@ -9,6 +9,7 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * v7.14.4 — قياس سرعة الاتصال باشتراك IPTV.
@@ -118,7 +119,7 @@ public final class SubSpeedTest {
                 c = null;
                 String seg = pickSegment(playlist, url);
                 if (seg == null) {
-                    r.error = "قائمة HLS بلا سيغمنت";
+                    r.error = T.tr("قائمة HLS بلا سيغمنت", "HLS playlist has no segments");
                     return r;
                 }
                 c = open(seg, host, scheme);
@@ -126,7 +127,7 @@ public final class SubSpeedTest {
                 int code2 = c.getResponseCode();
                 r.ttfbMs = System.currentTimeMillis() - t1;
                 if (code2 >= 400) {
-                    r.error = "HTTP " + code2 + " (سيغمنت)";
+                    r.error = "HTTP " + code2 + T.tr(" (سيغمنت)", " (segment)");
                     return r;
                 }
                 in = c.getInputStream();
@@ -146,7 +147,7 @@ public final class SubSpeedTest {
             r.bytes = total;
             r.mbps = total * 8.0 / (r.millis / 1000.0) / 1000000.0;
             if (total < 500L * 1024) {
-                r.note = "عيّنة صغيرة — الرقم تقديري";
+                r.note = T.tr("عيّنة صغيرة — الرقم تقديري", "Small sample — the number is an estimate");
             }
         } catch (Exception e) {
             r.error = e.getClass().getSimpleName() + (e.getMessage() != null ? ": " + e.getMessage() : "");
@@ -214,11 +215,11 @@ public final class SubSpeedTest {
 
     /** أعلى جودة يمكن تشغيلها بسلاسة عند سرعة معيّنة. */
     public static String suggestFor(double mbps) {
-        if (mbps >= 40) return "4K مريح";
-        if (mbps >= 22) return "4K على الحد";
-        if (mbps >= 11) return "1080p مريح";
-        if (mbps >= 6) return "720p مريح";
+        if (mbps >= 40) return T.tr("4K مريح", "4K smooth");
+        if (mbps >= 22) return T.tr("4K على الحد", "4K borderline");
+        if (mbps >= 11) return T.tr("1080p مريح", "1080p smooth");
+        if (mbps >= 6) return T.tr("720p مريح", "720p smooth");
         if (mbps >= 2.5) return "480p";
-        return "SD فقط";
+        return T.tr("SD فقط", "SD only");
     }
 }

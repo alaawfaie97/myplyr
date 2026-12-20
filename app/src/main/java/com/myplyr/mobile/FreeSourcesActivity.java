@@ -10,6 +10,7 @@ import com.myplyr.mobile.compose.FreeSourcesActions;
 import com.myplyr.mobile.compose.FreeSourcesComposeController;
 import com.myplyr.mobile.compose.FreeSourcesComposeHost;
 import com.myplyr.mobile.compose.FreeSourcesUiState;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * v7.23.0 — شاشة المصادر المجانية (بث علني) بديل الطوارئ عند انتهاء الاشتراك.
@@ -127,7 +128,7 @@ public class FreeSourcesActivity extends AppCompatActivity {
             UiPolish.startSmooth(this, new android.content.Intent(this, StremioActivity.class));
             return;
         }
-        toast("جارٍ تفعيل مصادر البث المجانية…");
+        toast(T.tr("جارٍ تفعيل مصادر البث المجانية…", "Enabling free streaming sources…"));
         final String manifestUrl = "https://torrentio.strem.fun/manifest.json";
         new Thread(() -> {
             boolean ok = false;
@@ -144,7 +145,7 @@ public class FreeSourcesActivity extends AppCompatActivity {
             runOnUiThread(() -> {
                 if (isFinishing() || isDestroyed()) return;
                 if (!installed) {
-                    toast("تعذّر تفعيل مصادر البث — افتح Stremio وأضف إضافة بنفسك");
+                    toast(T.tr("تعذّر تفعيل مصادر البث — افتح Stremio وأضف إضافة بنفسك", "Couldn't enable streaming sources — open Stremio and add the add-on yourself"));
                 }
                 UiPolish.startSmooth(FreeSourcesActivity.this,
                         new android.content.Intent(FreeSourcesActivity.this, StremioActivity.class));

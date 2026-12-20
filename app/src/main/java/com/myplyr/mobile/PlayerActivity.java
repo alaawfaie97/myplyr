@@ -302,6 +302,7 @@ import java.util.function.LongConsumer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.json.JSONObject;
+import com.myplyr.mobile.i18n.T;
 
 @UnstableApi
 public class PlayerActivity
@@ -894,7 +895,7 @@ extends AppCompatActivity {
     static final int MAX_VIDEO_INFO_COPY_CHARS = 24000;
     static final int MAX_VIDEO_INFO_FIELD_CHARS = 240;
     static final int MAX_VIDEO_INFO_LIST_ITEMS = 16;
-    static final String VIDEO_INFO_TRUNCATED_FOOTER = "\n\n… (تم اختصار العرض — اضغط «نسخ» لنسخ كامل التفاصيل)";
+    static final String VIDEO_INFO_TRUNCATED_FOOTER = T.tr("\n\n… (تم اختصار العرض — اضغط «نسخ» لنسخ كامل التفاصيل)", "\n\n… (display shortened — tap «Copy» to copy the full details)");
     private static final ExecutorService SIZE_PROBE_EXECUTOR = Executors.newSingleThreadExecutor(r -> {
         Thread t = new Thread(r, "myplyr-size-probe");
         t.setDaemon(true);
@@ -1234,7 +1235,7 @@ extends AppCompatActivity {
             this.initPlayer(url, seekPos);
             this.checkAndApplyRememberedSubtitle(this.entryId);
             if (this.currentSubtitleUri == null && this.sidecarSubtitleUrl != null && !this.sidecarSubtitleUrl.isEmpty()) {
-                this.currentSubtitleName = this.sidecarSubtitleName != null ? this.sidecarSubtitleName : "ترجمة خارجية";
+                this.currentSubtitleName = this.sidecarSubtitleName != null ? this.sidecarSubtitleName : T.tr("ترجمة خارجية", "External subtitle");
                 this.bakedExternalSubtitleOffsetMs = 0L;
                 this.subtitleOffsetMs = this.loadSavedSubtitleOffset();
                 this.subtitleScaleFactor = this.loadSavedSubtitleScaleFactor();
@@ -3756,12 +3757,12 @@ extends AppCompatActivity {
         Collections.sort(heights, Collections.reverseOrder());
         if (heights.size() > 1) {
             CharSequence[] items = new CharSequence[heights.size() + 2];
-            items[0] = "تلقائي (AUTO)";
-            items[1] = "أعلى جودة (" + heights.get(0) + "p)";
+            items[0] = T.tr("تلقائي (AUTO)", "Auto (AUTO)");
+            items[1] = T.tr("أعلى جودة (", "Best quality (") + heights.get(0) + "p)";
             int checked = this.qualityMode == -1 ? 0 : (this.qualityMode == -2 ? 1 : -1);
             for (int i = 0; i < heights.size(); ++i) {
                 int h = heights.get(i);
-                items[i + 2] = h + "p" + (h <= 480 ? " — توفير بيانات" : "");
+                items[i + 2] = h + "p" + (h <= 480 ? T.tr(" — توفير بيانات", " — data saver") : "");
                 if (this.qualityMode == h) {
                     checked = i + 2;
                 }
@@ -3810,14 +3811,14 @@ extends AppCompatActivity {
                 ? this.currentEpisodeDisplay.seriesName
                 : (this.syncSeries != null ? EpisodeTitleHelper.stripIptvNoise(this.syncSeries) : "");
         if (seriesQuery != null && !seriesQuery.trim().isEmpty()) {
-            this.addQualityActionRow(root, d, "🔍  بحث عن نسخة أخف للمسلسل (SD / HEVC)", v -> {
+            this.addQualityActionRow(root, d, T.tr("🔍  بحث عن نسخة أخف للمسلسل (SD / HEVC)", "🔍  Search for a lighter release of the series (SD / HEVC)"), v -> {
                 dialog.dismiss();
                 this.searchLighterSeriesVersions(seriesQuery.trim());
             });
         }
 
         if (this.isDownloadableHttpStream()) {
-            this.addQualityActionRow(root, d, "⬇  تحميل الحلقة بحجم أصغر (480p / 360p)", v -> {
+            this.addQualityActionRow(root, d, T.tr("⬇  تحميل الحلقة بحجم أصغر (480p / 360p)", "⬇  Download the episode in a smaller size (480p / 360p)"), v -> {
                 dialog.dismiss();
                 this.startDownloadFromPlayer();
             });
@@ -3825,7 +3826,7 @@ extends AppCompatActivity {
 
         boolean dataSaverOn = this.settingsStore != null && this.settingsStore.isDataSaverBufferEnabled();
         this.addQualityActionRow(root, d,
-                "📶  توفير البافر (تقليل التحميل المسبق): " + (dataSaverOn ? "مفعّل ✓" : "متوقّف"),
+                T.tr("📶  توفير البافر (تقليل التحميل المسبق): ", "📶  Buffer saver (reduce preloading): ") + (dataSaverOn ? T.tr("مفعّل ✓", "On ✓") : T.tr("متوقّف", "Off")),
                 v -> {
                     if (this.settingsStore != null) {
                         boolean next = !this.settingsStore.isDataSaverBufferEnabled();
@@ -3839,7 +3840,7 @@ extends AppCompatActivity {
 
         String curPrefLabel = this.qualityMode == -1 ? "AUTO" : (this.qualityMode == -2 ? "MAX" : (this.qualityMode + "p"));
         this.addQualityActionRow(root, d,
-                "⚙  سقف الجودة الافتراضي (للبثوث متعددة الجودات): " + curPrefLabel,
+                T.tr("⚙  سقف الجودة الافتراضي (للبثوث متعددة الجودات): ", "⚙  Default quality cap (for multi-quality streams): ") + curPrefLabel,
                 v -> {
                     dialog.dismiss();
                     this.showDefaultQualityCapPicker();
@@ -3864,7 +3865,7 @@ extends AppCompatActivity {
 
     private String buildSingleQualitySummary(int curH, long sizeBytes) {
         StringBuilder sb = new StringBuilder();
-        sb.append("هذا الفيديو يبثّه السيرفر بجودة واحدة فقط");
+        sb.append(T.tr("هذا الفيديو يبثّه السيرفر بجودة واحدة فقط", "The server streams this video in one quality only"));
         if (curH > 0 || sizeBytes > 0L) {
             sb.append(" (");
             if (curH > 0) sb.append(curH).append("p");
@@ -3872,7 +3873,7 @@ extends AppCompatActivity {
             if (sizeBytes > 0L) sb.append(this.fmtSize(sizeBytes));
             sb.append(")");
         }
-        sb.append(".\nلا يمكن تقليل دقة البث المباشر من نفس الرابط، لكن يمكنك:");
+        sb.append(T.tr(".\nلا يمكن تقليل دقة البث المباشر من نفس الرابط، لكن يمكنك:", ".\nThe live stream quality can't be lowered on the same link, but you can:"));
         return sb.toString();
     }
 
@@ -3891,7 +3892,7 @@ extends AppCompatActivity {
     }
 
     private void showDefaultQualityCapPicker() {
-        CharSequence[] labels = new CharSequence[]{"تلقائي (AUTO)", "360p — توفير أقصى", "480p — متوسط", "720p — عالي", "أعلى جودة (MAX)"};
+        CharSequence[] labels = new CharSequence[]{T.tr("تلقائي (AUTO)", "Auto (AUTO)"), T.tr("360p — توفير أقصى", "360p — maximum saving"), T.tr("480p — متوسط", "480p — medium"), T.tr("720p — عالي", "720p — high"), T.tr("أعلى جودة (MAX)", "Best quality (MAX)")};
         int[] modes = new int[]{-1, 360, 480, 720, -2};
         int checked = 0;
         for (int i = 0; i < modes.length; i++) {
@@ -4778,32 +4779,32 @@ extends AppCompatActivity {
                 ? this.currentEpisodeDisplay
                 : EpisodeTitleHelper.resolve(this.currentDisplayTitle, this.syncSeries, this.syncSeason, this.syncEp);
         if (ep != null && ep.isEpisode) {
-            sb.append("▶ الحلقة\n");
+            sb.append(T.tr("▶ الحلقة\n", "▶ Episode\n"));
             String seriesSafe = sanitizeDialogField(ep.seriesName, MAX_VIDEO_INFO_FIELD_CHARS);
             if (!seriesSafe.isEmpty()) {
-                sb.append("المسلسل: ").append(seriesSafe).append("\n");
+                sb.append(T.tr("المسلسل: ", "Series: ")).append(seriesSafe).append("\n");
             }
             if (ep.seasonNum > 0 && ep.episodeNum > 0) {
-                sb.append("الموسم: ").append(ep.seasonNum)
-                        .append("   |   الحلقة: ").append(ep.episodeNum)
+                sb.append(T.tr("الموسم: ", "Season: ")).append(ep.seasonNum)
+                        .append(T.tr("   |   الحلقة: ", "   |   Episode: ")).append(ep.episodeNum)
                         .append("  (").append(ep.shortCode()).append(")\n");
             } else if (ep.episodeNum > 0) {
-                sb.append("الحلقة: ").append(ep.episodeNum).append("\n");
+                sb.append(T.tr("الحلقة: ", "Episode: ")).append(ep.episodeNum).append("\n");
             }
             String epNameSafe = sanitizeDialogField(ep.episodeName, MAX_VIDEO_INFO_FIELD_CHARS);
             if (!epNameSafe.isEmpty()) {
-                sb.append("اسم الحلقة: ").append(epNameSafe).append("\n");
+                sb.append(T.tr("اسم الحلقة: ", "Episode name: ")).append(epNameSafe).append("\n");
             }
             if (this.iptvEpUrls != null && !this.iptvEpUrls.isEmpty() && this.iptvEpIndex >= 0) {
-                sb.append("الترتيب بالموسم: ").append(this.iptvEpIndex + 1)
-                        .append(" من ").append(this.iptvEpUrls.size()).append("\n");
+                sb.append(T.tr("الترتيب بالموسم: ", "Order in season: ")).append(this.iptvEpIndex + 1)
+                        .append(T.tr(" من ", " of ")).append(this.iptvEpUrls.size()).append("\n");
             }
             sb.append("\n");
         } else if (this.currentDisplayTitle != null && !this.currentDisplayTitle.isEmpty()) {
             String titleSafe = sanitizeDialogField(this.currentDisplayTitle, MAX_VIDEO_INFO_FIELD_CHARS);
             if (!titleSafe.isEmpty()) {
-                sb.append("▶ العنوان\n");
-                sb.append("الاسم: ").append(titleSafe).append("\n\n");
+                sb.append(T.tr("▶ العنوان\n", "▶ Title\n"));
+                sb.append(T.tr("الاسم: ", "Name: ")).append(titleSafe).append("\n\n");
             }
         }
         sb.append("\u25b6 \u0627\u0644\u0645\u0644\u0641\n");
@@ -6316,7 +6317,7 @@ extends AppCompatActivity {
         this.updateSubtitleSyncReadout();
         if (showToast) {
             Toast.makeText((Context)this,
-                    (CharSequence)("معامل سرعة الترجمة: " + SubtitleOffsetRenderersFactory.SubtitleOffsetState.formatScaleFactor(safe)),
+                    (CharSequence)(T.tr("معامل سرعة الترجمة: ", "Subtitle speed factor: ") + SubtitleOffsetRenderersFactory.SubtitleOffsetState.formatScaleFactor(safe)),
                     Toast.LENGTH_SHORT).show();
         }
     }
@@ -6338,9 +6339,9 @@ extends AppCompatActivity {
             this.updateSubtitleSyncReadout();
             if (this.isSubtitleSyncBarVisible()) {
                 this.pinSubtitleSyncBarFeedback(
-                        "تمت إعادة الضبط للوضع الأصلي ✓",
+                        T.tr("تمت إعادة الضبط للوضع الأصلي ✓", "Reset to the original settings ✓"),
                         R.color.status_ok_text,
-                        "تم تصفير التوقيت والسرعة إلى الوضع الأصلي (0.00s · 1.000×)",
+                        T.tr("تم تصفير التوقيت والسرعة إلى الوضع الأصلي (0.00s · 1.000×)", "Timing and speed cleared to the original settings (0.00s · 1.000×)"),
                         3800L);
             } else {
                 Toast.makeText((Context)this, (CharSequence)"\u062a\u0648\u0642\u064a\u062a \u0627\u0644\u062a\u0631\u062c\u0645\u0629: 0.00s (1.000×)", (int)0).show();
@@ -6357,9 +6358,9 @@ extends AppCompatActivity {
         this.updateSubtitleSyncReadout();
         if (this.isSubtitleSyncBarVisible()) {
             this.pinSubtitleSyncBarFeedback(
-                    "تمت إعادة الضبط للوضع الأصلي ✓",
+                    T.tr("تمت إعادة الضبط للوضع الأصلي ✓", "Reset to the original settings ✓"),
                     R.color.status_ok_text,
-                    "تم تصفير التوقيت والسرعة إلى الوضع الأصلي (0.00s · 1.000×)",
+                    T.tr("تم تصفير التوقيت والسرعة إلى الوضع الأصلي (0.00s · 1.000×)", "Timing and speed cleared to the original settings (0.00s · 1.000×)"),
                     3800L);
         } else {
             Toast.makeText((Context)this, (CharSequence)"\u062a\u0648\u0642\u064a\u062a \u0627\u0644\u062a\u0631\u062c\u0645\u0629: 0.00s (1.000×)", (int)0).show();
@@ -6375,7 +6376,7 @@ extends AppCompatActivity {
         String currentSec = String.format(Locale.US, "%.2f", (double)this.subtitleOffsetMs / 1000.0);
         input.setText(currentSec);
         input.setSelection(currentSec.length());
-        input.setHint("مثال: -2.5 أو +3.25 (من -60 إلى +60 ثانية)");
+        input.setHint(T.tr("مثال: -2.5 أو +3.25 (من -60 إلى +60 ثانية)", "Example: -2.5 or +3.25 (from -60 to +60 seconds)"));
         FrameLayout container = new FrameLayout((Context)this);
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT,
@@ -6386,8 +6387,8 @@ extends AppCompatActivity {
         input.setLayoutParams(lp);
         container.addView(input);
         new MaterialAlertDialogBuilder((Context)this)
-                .setTitle("ضبط دقيق لتوقيت الترجمة (بالثواني)")
-                .setMessage("السالب يقدّم الترجمة (إذا كانت متأخرة)، والموجب يؤخّرها (إذا كانت سابقة)")
+                .setTitle(T.tr("ضبط دقيق لتوقيت الترجمة (بالثواني)", "Fine-tune subtitle timing (in seconds)"))
+                .setMessage(T.tr("السالب يقدّم الترجمة (إذا كانت متأخرة)، والموجب يؤخّرها (إذا كانت سابقة)", "Negative moves the subtitle earlier (if it lags behind), positive moves it later (if it runs ahead)"))
                 .setView(container)
                 .setPositiveButton(android.R.string.ok, (d, w) -> {
                     try {
@@ -6399,9 +6400,9 @@ extends AppCompatActivity {
                             this.applySubtitleOffsetValue(ms);
                             if (this.isSubtitleSyncBarVisible()) {
                                 this.pinSubtitleSyncBarFeedback(
-                                        "تم تطبيق التوقيت المخصص ✓",
+                                        T.tr("تم تطبيق التوقيت المخصص ✓", "Custom timing applied ✓"),
                                         R.color.status_ok_text,
-                                        "الإزاحة الحالية: " + SubtitleTextUtil.formatOffset(this.subtitleOffsetMs) + " (اضغط الرقم للتصفير)",
+                                        T.tr("الإزاحة الحالية: ", "Current offset: ") + SubtitleTextUtil.formatOffset(this.subtitleOffsetMs) + T.tr(" (اضغط الرقم للتصفير)", " (tap the number to reset)"),
                                         3500L);
                             }
                         }
@@ -6409,7 +6410,7 @@ extends AppCompatActivity {
                         Toast.makeText((Context)this, R.string.subtitle_error, Toast.LENGTH_SHORT).show();
                     }
                 })
-                .setNeutralButton("تصفير 0.00s", (d, w) -> this.resetSubtitleOffset())
+                .setNeutralButton(T.tr("تصفير 0.00s", "Reset 0.00s"), (d, w) -> this.resetSubtitleOffset())
                 .setNegativeButton(R.string.cancel, null)
                 .show();
     }
@@ -6417,13 +6418,13 @@ extends AppCompatActivity {
     private void showSubtitleFpsDriftDialog() {
         final double[] scales = SubtitleOffsetRenderersFactory.SubtitleOffsetState.FPS_PRESET_SCALES;
         final String[] baseLabels = new String[]{
-                "1.000× — افتراضي (بدون تصحيح سرعة إطارات)",
-                "تسريع +4.27% (ترجمة 23.976 لفيديو 25 fps — تتأخر تدريجياً)",
-                "تبطيء -4.10% (ترجمة 25 لفيديو 23.976 fps — تسبق تدريجياً)",
-                "تسريع +4.17% (ترجمة 24 لفيديو 25 fps)",
-                "تبطيء -4.00% (ترجمة 25 لفيديو 24 fps)",
-                "تسريع طفيف +0.10% (ترجمة 23.976 لفيديو 24 fps)",
-                "تبطيء طفيف -0.10% (ترجمة 24 لفيديو 23.976 fps)"
+                T.tr("1.000× — افتراضي (بدون تصحيح سرعة إطارات)", "1.000× — default (no frame-rate correction)"),
+                T.tr("تسريع +4.27% (ترجمة 23.976 لفيديو 25 fps — تتأخر تدريجياً)", "Speed up +4.27% (23.976 subtitle for 25 fps video — drifts later)"),
+                T.tr("تبطيء -4.10% (ترجمة 25 لفيديو 23.976 fps — تسبق تدريجياً)", "Slow down -4.10% (25 subtitle for 23.976 fps video — drifts earlier)"),
+                T.tr("تسريع +4.17% (ترجمة 24 لفيديو 25 fps)", "Speed up +4.17% (24 subtitle for 25 fps video)"),
+                T.tr("تبطيء -4.00% (ترجمة 25 لفيديو 24 fps)", "Slow down -4.00% (25 subtitle for 24 fps video)"),
+                T.tr("تسريع طفيف +0.10% (ترجمة 23.976 لفيديو 24 fps)", "Slight speed up +0.10% (23.976 subtitle for 24 fps video)"),
+                T.tr("تبطيء طفيف -0.10% (ترجمة 24 لفيديو 23.976 fps)", "Slight slow down -0.10% (24 subtitle for 23.976 fps video)")
         };
         String[] labels = new String[scales.length];
         for (int i = 0; i < scales.length; i++) {
@@ -6431,7 +6432,7 @@ extends AppCompatActivity {
             labels[i] = baseLabels[i] + (active ? "  ✓" : "");
         }
         new MaterialAlertDialogBuilder((Context)this)
-                .setTitle("تصحيح انحراف سرعة الترجمة التدريجي (FPS)")
+                .setTitle(T.tr("تصحيح انحراف سرعة الترجمة التدريجي (FPS)", "Correct progressive subtitle speed drift (FPS)"))
                 .setItems(labels, (d, which) -> {
                     if (which >= 0 && which < scales.length) {
                         this.subtitleAutoSync.suspendByUser(this.autoSyncMediaPosUs());
@@ -6439,7 +6440,7 @@ extends AppCompatActivity {
                         if (this.isSubtitleSyncBarVisible()) {
                             String scFmt = SubtitleOffsetRenderersFactory.SubtitleOffsetState.formatScaleFactor(this.subtitleScaleFactor);
                             this.pinSubtitleSyncBarFeedback(
-                                    "تم تطبيق معامل سرعة الترجمة ✓ (" + scFmt + ")",
+                                    T.tr("تم تطبيق معامل سرعة الترجمة ✓ (", "Subtitle speed factor applied ✓ (") + scFmt + ")",
                                     R.color.status_ok_text,
                                     baseLabels[which],
                                     4000L);
@@ -6816,13 +6817,13 @@ extends AppCompatActivity {
         if (showSyncControls) {
             String nowReadout = SubtitleTextUtil.formatOffset(this.subtitleOffsetMs)
                     + " · " + SubtitleOffsetRenderersFactory.SubtitleOffsetState.formatScaleFactor(this.subtitleScaleFactor);
-            options.add("⚡ شريط مزامنة الترجمة المباشر فوق الفيديو (" + nowReadout + ")");
+            options.add(T.tr("⚡ شريط مزامنة الترجمة المباشر فوق الفيديو (", "⚡ Live subtitle sync bar over the video (") + nowReadout + ")");
             actions.add(20);
-            options.add("🎙 مزامنة تلقائية مع صوت الممثلين");
+            options.add(T.tr("🎙 مزامنة تلقائية مع صوت الممثلين", "🎙 Auto sync with the actors' voices"));
             actions.add(21);
-            options.add("🔒 كانت زابطة بأول الحلقة — تثبيت لنهايتها");
+            options.add(T.tr("🔒 كانت زابطة بأول الحلقة — تثبيت لنهايتها", "🔒 Was locked to the start of the episode — lock it to the end"));
             actions.add(22);
-            options.add("🔗 دمج الترجمة مع الحلقة وحفظها كوحدة واحدة");
+            options.add(T.tr("🔗 دمج الترجمة مع الحلقة وحفظها كوحدة واحدة", "🔗 Merge the subtitle into the episode and save it as one unit"));
             actions.add(23);
         }
         if (!embGroups.isEmpty()) {
@@ -6864,7 +6865,7 @@ extends AppCompatActivity {
         }
         if (showSyncControls && (this.subtitleOffsetMs != 0L
                 || Math.abs(this.subtitleScaleFactor - SubtitleOffsetRenderersFactory.SubtitleOffsetState.SCALE_DEFAULT) >= 0.0002)) {
-            options.add("إعادة ضبط المزامنة للوضع الأصلي (‎0.00s · 1.000×)");
+            options.add(T.tr("إعادة ضبط المزامنة للوضع الأصلي (‎0.00s · 1.000×)", "Reset sync to the original settings (‎0.00s · 1.000×)"));
             actions.add(6);
         }
         final int finalBestEmbStreamIdx = bestEmbStreamIdx;
@@ -7252,7 +7253,7 @@ extends AppCompatActivity {
                                     && PlayerActivity.this.sidecarSubtitleUrl != null
                                     && !PlayerActivity.this.sidecarSubtitleUrl.isEmpty()) {
                                 PlayerActivity.this.currentSubtitleName = PlayerActivity.this.sidecarSubtitleName != null
-                                        ? PlayerActivity.this.sidecarSubtitleName : "ترجمة خارجية";
+                                        ? PlayerActivity.this.sidecarSubtitleName : T.tr("ترجمة خارجية", "External subtitle");
                                 PlayerActivity.this.bakedExternalSubtitleOffsetMs = 0L;
                                 PlayerActivity.this.subtitleOffsetMs = PlayerActivity.this.loadSavedSubtitleOffset();
                                 PlayerActivity.this.subtitleScaleFactor = PlayerActivity.this.loadSavedSubtitleScaleFactor();
@@ -9960,7 +9961,7 @@ extends AppCompatActivity {
                             }
                             PlayerActivity.this.setLiveAiSubtitleEnabled(true, false);
                             Toast.makeText((Context)PlayerActivity.this,
-                                    "السيرفر يمنع فتح اتصال ثانٍ للاستخراج الكامل — تم تفعيل الترجمة الفورية بالذكاء الاصطناعي طوال الحلقة ✓",
+                                    T.tr("السيرفر يمنع فتح اتصال ثانٍ للاستخراج الكامل — تم تفعيل الترجمة الفورية بالذكاء الاصطناعي طوال الحلقة ✓", "The server blocks a second connection for full extraction — instant AI translation is now on for the whole episode ✓"),
                                     Toast.LENGTH_LONG).show();
                         }
                     }
@@ -10028,12 +10029,12 @@ extends AppCompatActivity {
     private void nudgeSubtitleOffsetFromSyncBar(long deltaMs) {
         this.shiftSubtitleOffset(deltaMs);
         String dirNote = deltaMs < 0L
-                ? "قُدّمت الترجمة لتظهر أبكر مع الكلام"
-                : "أُخّرت الترجمة لتنتظر الكلام";
+                ? T.tr("قُدّمت الترجمة لتظهر أبكر مع الكلام", "Subtitle moved earlier so it shows before the speech")
+                : T.tr("أُخّرت الترجمة لتنتظر الكلام", "Subtitle moved later so it waits for the speech");
         this.pinSubtitleSyncBarFeedback(
                 null,
                 0,
-                dirNote + " · الإزاحة الآن: " + SubtitleTextUtil.formatOffset(this.subtitleOffsetMs) + " (اضغط الرقم للتصفير)",
+                dirNote + T.tr(" · الإزاحة الآن: ", " · Offset now: ") + SubtitleTextUtil.formatOffset(this.subtitleOffsetMs) + T.tr(" (اضغط الرقم للتصفير)", " (tap the number to reset)"),
                 2800L);
     }
 
@@ -10063,15 +10064,15 @@ extends AppCompatActivity {
                 this.updateSubtitleAutoSyncPill();
                 if (next) {
                     this.pinSubtitleSyncBarFeedback(
-                            "🤖 المزامنة التلقائية شغالة ✓",
+                            T.tr("🤖 المزامنة التلقائية شغالة ✓", "🤖 Auto sync is on ✓"),
                             R.color.status_ok_text,
-                            "التطبيق رح يطابق الترجمة مع كلام الممثلين لحاله كل بضع ثوانٍ — حتى لو سرّعت الحلقة ×2",
+                            T.tr("التطبيق رح يطابق الترجمة مع كلام الممثلين لحاله كل بضع ثوانٍ — حتى لو سرّعت الحلقة ×2", "The app will match the subtitle to the actors' voices on its own every few seconds — even at ×2 playback"),
                             4500L);
                 } else {
                     this.pinSubtitleSyncBarFeedback(
-                            "المزامنة التلقائية متوقفة",
+                            T.tr("المزامنة التلقائية متوقفة", "Auto sync is off"),
                             R.color.text_secondary,
-                            "الضبط صار يدوي: الترجمة بتطلع بعد الكلام؟ اضغط −  ·  قبل الكلام؟ اضغط +",
+                            T.tr("الضبط صار يدوي: الترجمة بتطلع بعد الكلام؟ اضغط −  ·  قبل الكلام؟ اضغط +", "Now manual: subtitle shows after the speech? Tap −  ·  before the speech? Tap +"),
                             4500L);
                 }
             });
@@ -10123,9 +10124,9 @@ extends AppCompatActivity {
                 performLightHaptic(v);
                 this.resetSubtitleOffset();
                 this.pinSubtitleSyncBarFeedback(
-                        "تمت إعادة الضبط للوضع الأصلي ✓",
+                        T.tr("تمت إعادة الضبط للوضع الأصلي ✓", "Reset to the original settings ✓"),
                         R.color.status_ok_text,
-                        "تم تصفير التوقيت والسرعة إلى الوضع الأصلي (0.00s · 1.000×)",
+                        T.tr("تم تصفير التوقيت والسرعة إلى الوضع الأصلي (0.00s · 1.000×)", "Timing and speed cleared to the original settings (0.00s · 1.000×)"),
                         3800L);
             });
             this.tvSubSyncReadout.setOnLongClickListener(v -> {
@@ -10170,7 +10171,7 @@ extends AppCompatActivity {
             return;
         }
         boolean enabled = this.settingsStore == null || this.settingsStore.isSubtitleAutoSyncEnabled();
-        this.btnSubSyncAuto.setText(enabled ? "🤖 تلقائي ✓" : "🤖 تلقائي ✗");
+        this.btnSubSyncAuto.setText(enabled ? T.tr("🤖 تلقائي ✓", "🤖 Auto ✓") : T.tr("🤖 تلقائي ✗", "🤖 Auto ✗"));
         this.btnSubSyncAuto.setTextColor(ContextCompat.getColor(
                 (Context)this, enabled ? R.color.status_ok_text : R.color.text_secondary));
     }
@@ -10478,18 +10479,18 @@ extends AppCompatActivity {
     private void announceSubtitleAutoSync(@NonNull SubtitleAutoSync.Decision d) {
         String msg;
         if (d.action == SubtitleAutoSync.ACTION_SCALE_AND_OFFSET) {
-            msg = "⏱ اكتشفنا أن ملف الترجمة معمول لنسخة بسرعة مختلفة وصحّحناه تلقائياً لنهاية الحلقة ("
+            msg = T.tr("⏱ اكتشفنا أن ملف الترجمة معمول لنسخة بسرعة مختلفة وصحّحناه تلقائياً لنهاية الحلقة (", "⏱ We found the subtitle was timed for a different speed and corrected it automatically to the end of the episode (")
                     + SubtitleOffsetRenderersFactory.SubtitleOffsetState.formatScaleFactor(d.scaleFactor) + ")";
         } else {
             double sec = (double) Math.abs(d.deltaMs) / 1000.0;
             if (d.deltaMs < 0L) {
-                msg = String.format(Locale.US, "⏱ كانت الترجمة متأخرة عن الكلام — قدّمناها %.1f ث تلقائياً", sec);
+                msg = String.format(Locale.US, T.tr("⏱ كانت الترجمة متأخرة عن الكلام — قدّمناها %.1f ث تلقائياً", "⏱ The subtitle was behind the speech — moved it earlier by %.1f s automatically"), sec);
             } else {
-                msg = String.format(Locale.US, "⏱ كانت الترجمة سابقة للكلام — أخّرناها %.1f ث تلقائياً", sec);
+                msg = String.format(Locale.US, T.tr("⏱ كانت الترجمة سابقة للكلام — أخّرناها %.1f ث تلقائياً", "⏱ The subtitle was ahead of the speech — moved it later by %.1f s automatically"), sec);
             }
         }
         if (this.isSubtitleSyncBarVisible()) {
-            this.pinSubtitleSyncBarFeedback("🤖 تصحيح تلقائي ✓", R.color.status_ok_text, msg, 4000L);
+            this.pinSubtitleSyncBarFeedback(T.tr("🤖 تصحيح تلقائي ✓", "🤖 Auto correction ✓"), R.color.status_ok_text, msg, 4000L);
         } else if (!this.autoSyncToastShownThisSession
                 || d.action == SubtitleAutoSync.ACTION_SCALE_AND_OFFSET
                 || Math.abs(d.deltaMs) >= 1500L) {
@@ -10500,7 +10501,7 @@ extends AppCompatActivity {
 
     private void performOneTapVoiceSync() {
         if (!this.hasAnyActiveSubtitle()) {
-            Toast.makeText((Context)this, "فعّل مسار ترجمة أولاً لمزامنته مع الصوت", Toast.LENGTH_SHORT).show();
+            Toast.makeText((Context)this, T.tr("فعّل مسار ترجمة أولاً لمزامنته مع الصوت", "Enable a subtitle track first to sync it with the audio"), Toast.LENGTH_SHORT).show();
             return;
         }
         SubtitleSyncEngine.ScaleAndOffsetAlignmentResult res =
@@ -10508,7 +10509,7 @@ extends AppCompatActivity {
         if (!res.found) {
             if (this.isSubtitleSyncBarVisible()) {
                 this.pinSubtitleSyncBarFeedback(
-                        "بانتظار جملتي حوار للمطابقة الصوتية…",
+                        T.tr("بانتظار جملتي حوار للمطابقة الصوتية…", "Waiting for two dialogue lines for the audio match…"),
                         R.color.accent_light,
                         res.arabicMessage,
                         4500L);
@@ -10527,8 +10528,8 @@ extends AppCompatActivity {
         if (this.isSubtitleSyncBarVisible()) {
             this.pinSubtitleSyncBarFeedback(
                     res.scaleChanged
-                            ? "تم كشف سرعة النسخة ومطابقة الصوت ✓"
-                            : "تمت المطابقة مع صوت الممثلين ✓",
+                            ? T.tr("تم كشف سرعة النسخة ومطابقة الصوت ✓", "Release speed detected and audio matched ✓")
+                            : T.tr("تمت المطابقة مع صوت الممثلين ✓", "Matched to the actors' voices ✓"),
                     R.color.status_ok_text,
                     res.arabicMessage,
                     4800L);
@@ -10539,7 +10540,7 @@ extends AppCompatActivity {
 
     private void performProgressiveDriftLock() {
         if (!this.hasAnyActiveSubtitle() || this.player == null) {
-            Toast.makeText((Context)this, "فعّل الترجمة أولاً لتثبيت سرعتها مع الحلقة", Toast.LENGTH_SHORT).show();
+            Toast.makeText((Context)this, T.tr("فعّل الترجمة أولاً لتثبيت سرعتها مع الحلقة", "Enable the subtitle first to lock its speed to the episode"), Toast.LENGTH_SHORT).show();
             return;
         }
         long posMs = Math.max(0L, this.player.getCurrentPosition());
@@ -10551,10 +10552,10 @@ extends AppCompatActivity {
             this.subAnchor1MediaUs = mediaPosUs;
             this.subAnchor1QueryUs = Math.round((double) mediaPosUs * this.subtitleScaleFactor) - curEngineOffsetMs * 1000L;
             this.hasExplicitSubAnchor1 = true;
-            String msg = "تم حفظ نقطة البداية ✓ — عند التقدم في الحلقة إذا انزاحت الترجمة اضغط الزر مجدداً لقفلها لنهاية الحلقة";
+            String msg = T.tr("تم حفظ نقطة البداية ✓ — عند التقدم في الحلقة إذا انزاحت الترجمة اضغط الزر مجدداً لقفلها لنهاية الحلقة", "Start point saved ✓ — if the subtitle drifts as the episode advances, tap the button again to lock it to the end of the episode");
             if (this.isSubtitleSyncBarVisible()) {
                 this.pinSubtitleSyncBarFeedback(
-                        "تم حفظ نقطة البداية المرجعية ✓",
+                        T.tr("تم حفظ نقطة البداية المرجعية ✓", "Reference start point saved ✓"),
                         R.color.status_ok_text,
                         msg,
                         5000L);
@@ -10586,7 +10587,7 @@ extends AppCompatActivity {
                 this.applySubtitleOffsetValue(targetUserOffsetMs, false);
                 if (this.isSubtitleSyncBarVisible()) {
                     this.pinSubtitleSyncBarFeedback(
-                            "تم قفل سرعة الترجمة لنهاية الحلقة ✓",
+                            T.tr("تم قفل سرعة الترجمة لنهاية الحلقة ✓", "Subtitle speed locked to the end of the episode ✓"),
                             R.color.status_ok_text,
                             autoJoint.arabicMessage,
                             5000L);
@@ -10618,7 +10619,7 @@ extends AppCompatActivity {
         if (!lockRes.success) {
             if (this.isSubtitleSyncBarVisible()) {
                 this.pinSubtitleSyncBarFeedback(
-                        "تنبيه تثبيت السرعة التدريجية",
+                        T.tr("تنبيه تثبيت السرعة التدريجية", "Progressive speed lock notice"),
                         R.color.accent_light,
                         lockRes.arabicMessage,
                         5000L);
@@ -10636,7 +10637,7 @@ extends AppCompatActivity {
 
         if (this.isSubtitleSyncBarVisible()) {
             this.pinSubtitleSyncBarFeedback(
-                    "تم قفل سرعة الترجمة لنهاية الحلقة ✓",
+                    T.tr("تم قفل سرعة الترجمة لنهاية الحلقة ✓", "Subtitle speed locked to the end of the episode ✓"),
                     R.color.status_ok_text,
                     lockRes.arabicMessage,
                     5000L);
@@ -10647,12 +10648,12 @@ extends AppCompatActivity {
 
     private void showOneTapProgressiveDriftDirectionPicker() {
         CharSequence[] items = new CharSequence[]{
-                "الترجمة صارت تتأخر عن الكلام مع التقدم (23.976 → 25 fps)",
-                "الترجمة صارت تسبق الكلام مع التقدم (25 → 23.976 fps)",
-                "خيارات سرعة الإطارات المتقدمة..."
+                T.tr("الترجمة صارت تتأخر عن الكلام مع التقدم (23.976 → 25 fps)", "The subtitle now falls behind the speech as it advances (23.976 → 25 fps)"),
+                T.tr("الترجمة صارت تسبق الكلام مع التقدم (25 → 23.976 fps)", "The subtitle now runs ahead of the speech as it advances (25 → 23.976 fps)"),
+                T.tr("خيارات سرعة الإطارات المتقدمة...", "Advanced frame-rate options...")
         };
         new MaterialAlertDialogBuilder((Context)this)
-                .setTitle("كانت زابطة بأول الحلقة — كيف انزاحت الآن؟")
+                .setTitle(T.tr("كانت زابطة بأول الحلقة — كيف انزاحت الآن؟", "It was locked at the start of the episode — how did it drift now?"))
                 .setItems(items, (d, which) -> {
                     if (which == 0 || which == 1) {
                         this.subtitleAutoSync.suspendByUser(this.autoSyncMediaPosUs());
@@ -10669,11 +10670,11 @@ extends AppCompatActivity {
                             this.applySubtitleOffsetValue(targetUserOffMs, false);
                         }
                         String detail = which == 0
-                                ? "تم تسريع الترجمة +4.27% (23.976→25) وقفلها لنهاية الحلقة ✓"
-                                : "تم تبطيء الترجمة −4.10% (25→23.976) وقفلها لنهاية الحلقة ✓";
+                                ? T.tr("تم تسريع الترجمة +4.27% (23.976→25) وقفلها لنهاية الحلقة ✓", "Subtitle sped up +4.27% (23.976→25) and locked to the end of the episode ✓")
+                                : T.tr("تم تبطيء الترجمة −4.10% (25→23.976) وقفلها لنهاية الحلقة ✓", "Subtitle slowed down −4.10% (25→23.976) and locked to the end of the episode ✓");
                         if (this.isSubtitleSyncBarVisible()) {
                             this.pinSubtitleSyncBarFeedback(
-                                    "تم قفل سرعة الترجمة لنهاية الحلقة ✓",
+                                    T.tr("تم قفل سرعة الترجمة لنهاية الحلقة ✓", "Subtitle speed locked to the end of the episode ✓"),
                                     R.color.status_ok_text,
                                     detail,
                                     5000L);
@@ -10768,7 +10769,7 @@ extends AppCompatActivity {
 
     private void performEpisodeSubtitleMerge(int fallbackEmbeddedStreamIdx) {
         if (!this.hasAnyActiveSubtitle()) {
-            Toast.makeText((Context)this, "اختر أو فعّل ترجمة أولاً لدمجها مع الحلقة", Toast.LENGTH_SHORT).show();
+            Toast.makeText((Context)this, T.tr("اختر أو فعّل ترجمة أولاً لدمجها مع الحلقة", "Select or enable a subtitle first to merge it into the episode"), Toast.LENGTH_SHORT).show();
             return;
         }
         this.persistSubtitleOffset();
@@ -10823,8 +10824,8 @@ extends AppCompatActivity {
             File tempExtract = new File(new File(this.getCacheDir(), "subs"),
                     "merge_extract_" + this.subtitleCacheKey() + ".srt");
             final ProgressDialogLike muxWait = this.showCompactProgressDialog(
-                    "دمج الترجمة مع ملف الحلقة",
-                    "جاري استخراج وتثبيت التوقيت داخل ملف الحلقة نفسه…");
+                    T.tr("دمج الترجمة مع ملف الحلقة", "Merge the subtitle into the episode file"),
+                    T.tr("جاري استخراج وتثبيت التوقيت داخل ملف الحلقة نفسه…", "Extracting and baking the timing into the episode file itself…"));
             EmbeddedSubtitleExtractor.Callback extractCb = new EmbeddedSubtitleExtractor.Callback() {
                 @Override
                 public void onSuccess(@NonNull File srtFile) {
@@ -10845,7 +10846,7 @@ extends AppCompatActivity {
                                 aiMapper != null);
                     } catch (Exception e) {
                         Toast.makeText((Context)PlayerActivity.this,
-                                "تعذر قراءة المسار المستخرج للدمج", Toast.LENGTH_LONG).show();
+                                T.tr("تعذر قراءة المسار المستخرج للدمج", "Couldn't read the extracted track for merging"), Toast.LENGTH_LONG).show();
                     }
                 }
 
@@ -10931,16 +10932,16 @@ extends AppCompatActivity {
         }
 
         boolean canDownloadHttp = this.isDownloadableHttpStream();
-        String msg = "تم حفظ التوقيت والسرعة وربط الترجمة بهذه الحلقة والمسلسل تلقائياً بحيث تعمل كوحدة واحدة دائماً دون إعادة ضبط.";
+        String msg = T.tr("تم حفظ التوقيت والسرعة وربط الترجمة بهذه الحلقة والمسلسل تلقائياً بحيث تعمل كوحدة واحدة دائماً دون إعادة ضبط.", "The timing and speed were saved and the subtitle was linked to this episode and series automatically, so it always works as one unit without re-adjusting.");
         if (canDownloadHttp) {
-            msg = msg + "\n\nلتنزيل الحلقة كملف فيديو واحد (MP4) وبداخله الترجمة المزامَنة مدمجة تلقائياً، اضغط «تنزيل الحلقة مع الترجمة مدمجة».";
+            msg = msg + T.tr("\n\nلتنزيل الحلقة كملف فيديو واحد (MP4) وبداخله الترجمة المزامَنة مدمجة تلقائياً، اضغط «تنزيل الحلقة مع الترجمة مدمجة».", "\n\nTo download the episode as a single video file (MP4) with the synced subtitle embedded automatically, tap «Download episode with subtitle embedded».");
         }
         MaterialAlertDialogBuilder mb = new MaterialAlertDialogBuilder((Context)this)
-                .setTitle("تم ربط الترجمة المتزامنة بالحلقة ✅")
+                .setTitle(T.tr("تم ربط الترجمة المتزامنة بالحلقة ✅", "Synced subtitle linked to the episode ✅"))
                 .setMessage(msg)
-                .setPositiveButton("ممتاز ✓", (d, w) -> this.hideSubtitleSyncBar());
+                .setPositiveButton(T.tr("ممتاز ✓", "Great ✓"), (d, w) -> this.hideSubtitleSyncBar());
         if (canDownloadHttp) {
-            mb.setNeutralButton("⬇ تنزيل الحلقة مع الترجمة مدمجة", (d, w) -> {
+            mb.setNeutralButton(T.tr("⬇ تنزيل الحلقة مع الترجمة مدمجة", "⬇ Download episode with subtitle embedded"), (d, w) -> {
                 this.hideSubtitleSyncBar();
                 this.startDownloadFromPlayer();
             });
@@ -10970,16 +10971,16 @@ extends AppCompatActivity {
                 final TextView tvProg = new TextView((Context)this);
                 tvProg.setPadding(0, this.dpToPx(10.0f), 0, 0);
                 tvProg.setTextColor(ContextCompat.getColor((Context)this, R.color.text));
-                tvProg.setText("جاري إكمال ترجمة بقية عبارات الحلقة (" + foreignLeft + " جملة) لدمجها بالعربية بالكامل…");
+                tvProg.setText(T.tr("جاري إكمال ترجمة بقية عبارات الحلقة (", "Finishing the translation of the remaining episode lines (") + foreignLeft + T.tr(" جملة) لدمجها بالعربية بالكامل…", " lines) to merge them fully in Arabic…"));
                 box.addView(bar);
                 box.addView(tvProg);
 
                 final boolean[] handledOrCancelled = {false};
                 final AlertDialog aiDlg = new MaterialAlertDialogBuilder((Context)this)
-                        .setTitle("إكمال ترجمة الحلقة قبل الدمج")
+                        .setTitle(T.tr("إكمال ترجمة الحلقة قبل الدمج", "Finish translating the episode before merging"))
                         .setView(box)
                         .setCancelable(false)
-                        .setNeutralButton("دمج المتاح فوراً", (d, w) -> {
+                        .setNeutralButton(T.tr("دمج المتاح فوراً", "Merge what's available now"), (d, w) -> {
                             handledOrCancelled[0] = true;
                             if (this.activeTranslationTask != null) {
                                 this.activeTranslationTask.cancel();
@@ -11006,7 +11007,7 @@ extends AppCompatActivity {
                                 if (!handledOrCancelled[0]
                                         && !PlayerActivity.this.isFinishing()
                                         && !PlayerActivity.this.isDestroyed()) {
-                                    tvProg.setText("جاري إكمال ترجمة بقية عبارات الحلقة… ("
+                                    tvProg.setText(T.tr("جاري إكمال ترجمة بقية عبارات الحلقة… (", "Finishing the translation of the remaining episode lines… (")
                                             + translatedCues + " / " + totalCues + ")");
                                 }
                             }
@@ -11043,7 +11044,7 @@ extends AppCompatActivity {
                                     return;
                                 }
                                 Toast.makeText((Context)PlayerActivity.this,
-                                        "تعذر إكمال ترجمة بقية الجمل سحابياً — سيتم دمج العبارات المتاحة",
+                                        T.tr("تعذر إكمال ترجمة بقية الجمل سحابياً — سيتم دمج العبارات المتاحة", "Couldn't finish translating the remaining lines in the cloud — the available lines will be merged"),
                                         Toast.LENGTH_SHORT).show();
                                 PlayerActivity.this.runVideoSubtitleMux(
                                         localVideo, contentVideoUrl, rawSubtitleText, scaleFactor, offsetMs);
@@ -11078,8 +11079,8 @@ extends AppCompatActivity {
         final String origUrlBeforeMux = this.currentUrl != null ? this.currentUrl : "";
         final String prevSavedSubKey = this.currentSavedSubtitleKey();
         final ProgressDialogLike muxDialog = this.showCompactProgressDialog(
-                "دمج الترجمة داخل ملف الحلقة",
-                "جاري دمج الفيديو والصوت والترجمة المزامَنة في ملف واحد بدون تقليل الجودة…");
+                T.tr("دمج الترجمة داخل ملف الحلقة", "Merge the subtitle into the episode file"),
+                T.tr("جاري دمج الفيديو والصوت والترجمة المزامَنة في ملف واحد بدون تقليل الجودة…", "Merging video, audio and the synced subtitle into one file without quality loss…"));
         SubtitleSyncEngine.MuxCallback muxCb = new SubtitleSyncEngine.MuxCallback() {
             @Override
             public void onSuccess(@NonNull File mergedVideoFile) {
@@ -11165,8 +11166,8 @@ extends AppCompatActivity {
                 File parentDir = mergedVideoFile.getParentFile();
                 String locLabel = (parentDir != null ? parentDir.getName() + "/" : "") + mergedVideoFile.getName();
                 String toastMsg = replacedInPlace
-                        ? "تم دمج الترجمة داخل ملف الحلقة بنجاح ✅ — صارت جزءاً من الفيديو للأبد!"
-                        : ("تم دمج الترجمة مع الحلقة وحفظ النسخة المدمجة في: " + locLabel + " ✅");
+                        ? T.tr("تم دمج الترجمة داخل ملف الحلقة بنجاح ✅ — صارت جزءاً من الفيديو للأبد!", "Subtitle merged into the episode file ✓ — it is now part of the video forever!")
+                        : (T.tr("تم دمج الترجمة مع الحلقة وحفظ النسخة المدمجة في: ", "Subtitle merged with the episode and the merged copy saved to: ") + locLabel + " ✅");
                 Toast.makeText((Context)PlayerActivity.this, toastMsg, Toast.LENGTH_LONG).show();
             }
 
@@ -12315,7 +12316,7 @@ extends AppCompatActivity {
                     : "text/vtt";
             String safeLabel = (label != null && !label.trim().isEmpty())
                     ? label.trim()
-                    : "ترجمة";
+                    : T.tr("ترجمة", "Subtitle");
             MediaItem.SubtitleConfiguration subConfig = new MediaItem.SubtitleConfiguration.Builder(subtitleUri)
                     .setId("myplyr_ext_sub")
                     .setMimeType(safeMime)
@@ -12351,7 +12352,7 @@ extends AppCompatActivity {
                         url,
                         Uri.fromFile(activeSubFile),
                         ass ? "text/x-ssa" : "text/vtt",
-                        this.currentSubtitleName != null ? this.currentSubtitleName : "ترجمة");
+                        this.currentSubtitleName != null ? this.currentSubtitleName : T.tr("ترجمة", "Subtitle"));
             }
         }
         if (this.sidecarSubtitleUrl != null && !this.sidecarSubtitleUrl.isEmpty()) {
@@ -12360,7 +12361,7 @@ extends AppCompatActivity {
                     : PlayerExtrasHelper.inferSubtitleMimeType(this.sidecarSubtitleUrl);
             String label = (this.sidecarSubtitleName != null && !this.sidecarSubtitleName.isEmpty())
                     ? this.sidecarSubtitleName
-                    : "ترجمة خارجية";
+                    : T.tr("ترجمة خارجية", "External subtitle");
             return PlayerActivity.buildMediaItemWithExternalSubtitle(
                     url,
                     Uri.parse(this.sidecarSubtitleUrl),

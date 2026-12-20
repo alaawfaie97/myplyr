@@ -40,6 +40,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicLong;
 
 import kotlin.Pair;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * شاشة دليل البرامج (EPG) — مستضافة الآن عبر Jetpack Compose + Material 3.
@@ -213,9 +214,9 @@ public class EpgActivity extends AppCompatActivity {
                 }
             } else {
                 if (cur != null) {
-                    nowTitle = "يُبثّ الآن: " + safe(cur.title);
+                    nowTitle = T.tr("يُبثّ الآن: ", "Now playing: ") + safe(cur.title);
                     long left = Math.max(0L, cur.endMs - now);
-                    String leftTxt = left >= 60000L ? ("متبقٍ " + (left / 60000L) + " د") : "ينتهي الآن";
+                    String leftTxt = left >= 60000L ? (T.tr("متبقٍ ", "Left ") + (left / 60000L) + T.tr(" د", "m")) : T.tr("ينتهي الآن", "Ending now");
                     nowMeta = fmtTime(cur.startMs) + " - " + fmtTime(cur.endMs) + " • " + leftTxt;
                     long total = Math.max(1L, cur.endMs - cur.startMs);
                     progressPct = (int) Math.max(0L, Math.min(100L, (now - cur.startMs) * 100L / total));
@@ -228,7 +229,7 @@ public class EpgActivity extends AppCompatActivity {
 
                 if (next != null) {
                     long mins = Math.max(1L, (next.startMs - now) / 60000L);
-                    nextLine = "التالي: " + safe(next.title) + " • " + fmtTime(next.startMs) + " (بعد " + mins + " د)";
+                    nextLine = T.tr("التالي: ", "Next: ") + safe(next.title) + " • " + fmtTime(next.startMs) + T.tr(" (بعد ", " (in ") + mins + T.tr(" د)", "m)");
                     hasNextProgram = true;
                     isReminderSet = EpgReminder.isSet(this, ch.id, next.startMs);
                 } else {
@@ -255,11 +256,11 @@ public class EpgActivity extends AppCompatActivity {
         String resolvedEmpty = null;
         if (filteredUi.isEmpty() && !isLoadingSnap) {
             if (channelsSnap.isEmpty()) {
-                resolvedEmpty = customEmptyMessageSnap != null ? customEmptyMessageSnap : "لا نتائج مطابقة.";
+                resolvedEmpty = customEmptyMessageSnap != null ? customEmptyMessageSnap : T.tr("لا نتائج مطابقة.", "No matching results.");
             } else if (onlyWithEpgSnap) {
-                resolvedEmpty = "لا توجد قنوات عليها دليل برامج.\nاضغط «تحديث الدليل» أو أعد المحاولة لاحقًا.";
+                resolvedEmpty = T.tr("لا توجد قنوات عليها دليل برامج.\nاضغط «تحديث الدليل» أو أعد المحاولة لاحقًا.", "No channels have a program guide.\nTap “Refresh guide” or try again later.");
             } else {
-                resolvedEmpty = "لا نتائج مطابقة للبحث.";
+                resolvedEmpty = T.tr("لا نتائج مطابقة للبحث.", "No results match your search.");
             }
         }
 
@@ -372,7 +373,7 @@ public class EpgActivity extends AppCompatActivity {
             @Override
             public void onRefreshEpg() {
                 if (!subscriptionReady) {
-                    toast("لا يوجد اشتراك محمّل");
+                    toast(T.tr("لا يوجد اشتراك محمّل", "No subscription loaded"));
                     return;
                 }
                 maybeLoadEpg(true);
@@ -391,7 +392,7 @@ public class EpgActivity extends AppCompatActivity {
                     lines.add(line);
                 }
                 if (list.size() > max) {
-                    lines.add("… و" + (list.size() - max) + " تذكيرًا آخر");
+                    lines.add(T.tr("… و", "… and ") + (list.size() - max) + T.tr(" تذكيرًا آخر", " more reminders"));
                 }
                 return lines;
             }
@@ -399,7 +400,7 @@ public class EpgActivity extends AppCompatActivity {
             @Override
             public void onCancelAllReminders() {
                 int n = EpgReminder.cancelAll(EpgActivity.this);
-                toast("أُلغي " + n + " تذكير");
+                toast(T.tr("أُلغي ", "Canceled ") + n + T.tr(" تذكير", " reminders"));
                 updateStatus();
                 refreshUi();
             }
@@ -416,7 +417,7 @@ public class EpgActivity extends AppCompatActivity {
                 pastByChannel = Collections.emptyMap();
                 updateStatus();
                 refreshUiAsync(true);
-                toast("تم تفريغ الدليل");
+                toast(T.tr("تم تفريغ الدليل", "Guide cleared"));
             }
 
             @Override
@@ -425,7 +426,7 @@ public class EpgActivity extends AppCompatActivity {
                 if (ch == null) return;
                 EpgScheduleSheetData data = buildScheduleSheetData(ch, System.currentTimeMillis());
                 if (data == null || data.getEntries().isEmpty()) {
-                    toast("لا يوجد دليل برامج لهذه القناة");
+                    toast(T.tr("لا يوجد دليل برامج لهذه القناة", "No program guide for this channel"));
                     return;
                 }
                 activeScheduleChannel = ch;
@@ -466,16 +467,16 @@ public class EpgActivity extends AppCompatActivity {
                     return;
                 }
                 if (!entry.isFuture()) {
-                    toast("البرنامج بدأ بالفعل — اختر برنامجًا قادمًا");
+                    toast(T.tr("البرنامج بدأ بالفعل — اختر برنامجًا قادمًا", "The program has already started — pick an upcoming one"));
                     return;
                 }
                 if (EpgReminder.isSet(EpgActivity.this, ch.id, p.startMs)) {
                     EpgReminder.cancel(EpgActivity.this, ch.id, p.startMs);
-                    toast("أُلغي التذكير");
+                    toast(T.tr("أُلغي التذكير", "Reminder canceled"));
                 } else {
                     boolean ok = EpgReminder.set(EpgActivity.this, ch.id, ch.name, p.title,
                             p.startMs, p.endMs, ch.streamUrl);
-                    toast(ok ? "سنذكّرك قبل 5 دقائق من بداية البرنامج" : "لا يمكن جدولة التذكير");
+                    toast(ok ? T.tr("سنذكّرك قبل 5 دقائق من بداية البرنامج", "We'll remind you 5 minutes before the program starts") : T.tr("لا يمكن جدولة التذكير", "Couldn't schedule the reminder"));
                 }
                 updateStatus();
                 refreshUi();
@@ -560,7 +561,7 @@ public class EpgActivity extends AppCompatActivity {
                 String nm = safe(sub.optString("name", ""));
                 String fallback = IptvStore.isM3u(sub)
                         ? safe(sub.optString("url", "M3U"))
-                        : safe(sub.optString("server", "اشتراك"));
+                        : safe(sub.optString("server", T.tr("اشتراك", "Subscription")));
                 String label = nm.isEmpty() ? fallback : nm;
                 choices.add(new Pair<>(sub, label));
             }
@@ -625,7 +626,7 @@ public class EpgActivity extends AppCompatActivity {
     }
 
     private void showNoSubscription() {
-        customEmptyMessage = "لا يوجد اشتراك IPTV أو قائمة M3U محفوظة.\nأضف اشتراكًا أو مصدرًا من قسم IPTV ثم افتح دليل البرامج.";
+        customEmptyMessage = T.tr("لا يوجد اشتراك IPTV أو قائمة M3U محفوظة.\nأضف اشتراكًا أو مصدرًا من قسم IPTV ثم افتح دليل البرامج.", "No saved IPTV subscription or M3U playlist.\nAdd a subscription or source from the IPTV section, then open the program guide.");
         statusText = "";
         isLoading = false;
         refreshUi();
@@ -638,7 +639,7 @@ public class EpgActivity extends AppCompatActivity {
                 return;
             }
             isLoading = true;
-            loadingMessage = "جارٍ تحميل القنوات…";
+            loadingMessage = T.tr("جارٍ تحميل القنوات…", "Loading channels…");
             refreshUi();
 
             try {
@@ -657,7 +658,7 @@ public class EpgActivity extends AppCompatActivity {
             } catch (Throwable t) {
                 Log.e(TAG, "loadChannels(M3U) failed", t);
                 isLoading = false;
-                customEmptyMessage = "تعذّر تحميل القنوات.";
+                customEmptyMessage = T.tr("تعذّر تحميل القنوات.", "Couldn't load channels.");
                 refreshUi();
             }
             return;
@@ -668,7 +669,7 @@ public class EpgActivity extends AppCompatActivity {
             return;
         }
         isLoading = true;
-        loadingMessage = "جارٍ تحميل القنوات…";
+        loadingMessage = T.tr("جارٍ تحميل القنوات…", "Loading channels…");
         refreshUi();
 
         try {
@@ -691,7 +692,7 @@ public class EpgActivity extends AppCompatActivity {
         } catch (Throwable t) {
             Log.e(TAG, "loadChannels failed", t);
             isLoading = false;
-            customEmptyMessage = "تعذّر تحميل القنوات.";
+            customEmptyMessage = T.tr("تعذّر تحميل القنوات.", "Couldn't load channels.");
             refreshUi();
         }
     }
@@ -732,7 +733,7 @@ public class EpgActivity extends AppCompatActivity {
         isLoading = false;
         loadingMessage = "";
         if (channels.isEmpty()) {
-            customEmptyMessage = isM3uSub ? "لم يتم العثور على قنوات في القائمة." : "لم يرجع السيرفر أي قناة مباشرة.";
+            customEmptyMessage = isM3uSub ? T.tr("لم يتم العثور على قنوات في القائمة.", "No channels found in the playlist.") : T.tr("لم يرجع السيرفر أي قناة مباشرة.", "The server returned no live channels.");
             updateStatus();
             refreshUi();
         } else {
@@ -745,8 +746,8 @@ public class EpgActivity extends AppCompatActivity {
         if (isGone()) return;
         isLoading = false;
         loadingMessage = "";
-        customEmptyMessage = "تعذّر تحميل القنوات: " + safe(error)
-                + "\nاضغط التحديث في الأعلى للمحاولة مرة أخرى.";
+        customEmptyMessage = T.tr("تعذّر تحميل القنوات: ", "Couldn't load channels: ") + safe(error)
+                + T.tr("\nاضغط التحديث في الأعلى للمحاولة مرة أخرى.", "\nPress Refresh at the top to try again.");
         updateStatus();
         refreshUi();
     }
@@ -806,7 +807,7 @@ public class EpgActivity extends AppCompatActivity {
             return;
         }
         isLoading = true;
-        loadingMessage = "جارٍ البحث عن دليل برامج للقائمة…";
+        loadingMessage = T.tr("جارٍ البحث عن دليل برامج للقائمة…", "Searching the playlist for a program guide…");
         refreshUiAsync(false);
         api.detectPlaylistEpg(url, new IptvApiClient.Callback<String>() {
             @Override
@@ -816,10 +817,10 @@ public class EpgActivity extends AppCompatActivity {
                 loadingMessage = "";
                 if (detected != null && !detected.isEmpty()) {
                     new IptvStore(EpgActivity.this).setEpgUrl(id, detected);
-                    toast("تم العثور على دليل برامج في القائمة وربطه");
+                    toast(T.tr("تم العثور على دليل برامج في القائمة وربطه", "Found a program guide in the playlist and linked it"));
                     maybeLoadEpg(true);
                 } else {
-                    toast("هذه القائمة بلا دليل برامج — أضف رابط EPG بالضغط المطوّل على الاشتراك");
+                    toast(T.tr("هذه القائمة بلا دليل برامج — أضف رابط EPG بالضغط المطوّل على الاشتراك", "This playlist has no program guide — add an EPG URL by long-pressing the subscription"));
                     refreshUiAsync(true);
                 }
             }
@@ -829,7 +830,7 @@ public class EpgActivity extends AppCompatActivity {
                 if (isGone()) return;
                 isLoading = false;
                 loadingMessage = "";
-                toast("تعذّر فحص القائمة بحثاً عن دليل برامج");
+                toast(T.tr("تعذّر فحص القائمة بحثاً عن دليل برامج", "Couldn't scan the playlist for a program guide"));
                 refreshUiAsync(true);
             }
         });
@@ -840,14 +841,14 @@ public class EpgActivity extends AppCompatActivity {
         String url = buildXmltvUrl();
         if (url.isEmpty()) {
             if (isM3uSub || IptvStore.isM3u(m3uSubscription())) {
-                statusText = "قائمة M3U بلا رابط دليل برامج (EPG)";
+                statusText = T.tr("قائمة M3U بلا رابط دليل برامج (EPG)", "M3U playlist has no program guide (EPG) URL");
                 refreshUi();
                 autoDetectEpgThenLoad();
                 return;
             }
             statusText = getString(R.string.ui_can_build_link_for_this_sub);
             refreshUi();
-            toast("هذا الاشتراك لا يدعم دليل البرامج عبر xmltv.php");
+            toast(T.tr("هذا الاشتراك لا يدعم دليل البرامج عبر xmltv.php", "This subscription doesn't support the program guide via xmltv.php"));
             return;
         }
 
@@ -862,7 +863,7 @@ public class EpgActivity extends AppCompatActivity {
         }
 
         isLoading = true;
-        loadingMessage = "جارٍ تحديث دليل البرامج…";
+        loadingMessage = T.tr("جارٍ تحديث دليل البرامج…", "Refreshing the program guide…");
         refreshUiAsync(false);
 
         final long prevFetched = epgStore.fetchedAt();
@@ -877,11 +878,11 @@ public class EpgActivity extends AppCompatActivity {
                         .edit()
                         .putString(PREF_EPG_URL, url)
                         .apply();
-                toast("تم تحديث الدليل (" + n + " برنامج)");
+                toast(T.tr("تم تحديث الدليل (", "Guide updated (") + n + T.tr(" برنامج)", " programs)"));
             } else {
                 toast(isM3uSub
-                        ? "تعذّر تحديث دليل البرامج — تأكد من رابط EPG للقائمة"
-                        : "تعذّر تحديث دليل البرامج — تأكد أن السيرفر يوفّر xmltv.php");
+                        ? T.tr("تعذّر تحديث دليل البرامج — تأكد من رابط EPG للقائمة", "Couldn't refresh the program guide — check the playlist's EPG URL")
+                        : T.tr("تعذّر تحديث دليل البرامج — تأكد أن السيرفر يوفّر xmltv.php", "Couldn't refresh the program guide — make sure the server provides xmltv.php"));
             }
             refreshUiAsync(true);
         });
@@ -980,7 +981,7 @@ public class EpgActivity extends AppCompatActivity {
     private String computeStatusText(List<Channel> channelsSnap, Set<String> epgIdsSnap) {
         try {
             StringBuilder sb = new StringBuilder();
-            sb.append(channelsSnap.isEmpty() ? "لا قنوات" : (channelsSnap.size() + " قناة"));
+            sb.append(channelsSnap.isEmpty() ? T.tr("لا قنوات", "No channels") : (channelsSnap.size() + T.tr(" قناة", " channels")));
             int catchUpCount = 0;
             for (int i = 0; i < channelsSnap.size(); i++) {
                 if (channelsSnap.get(i).hasCatchUp()) catchUpCount++;
@@ -990,14 +991,14 @@ public class EpgActivity extends AppCompatActivity {
             }
             int programs = epgStore.programCount();
             if (programs > 0) {
-                sb.append(" • ").append(programs).append(" برنامج");
-                sb.append(" • ").append(epgIdsSnap.size()).append(" عليها دليل");
+                sb.append(" • ").append(programs).append(T.tr(" برنامج", " programs"));
+                sb.append(" • ").append(epgIdsSnap.size()).append(T.tr(" عليها دليل", " with a guide"));
                 long fetched = epgStore.fetchedAt();
-                if (fetched > 0L) sb.append(" • آخر تحديث ").append(fmtTime(fetched));
+                if (fetched > 0L) sb.append(T.tr(" • آخر تحديث ", " • Last updated ")).append(fmtTime(fetched));
                 int rem = EpgReminder.pendingCount(this);
-                if (rem > 0) sb.append(" • تذكيرات: ").append(rem);
+                if (rem > 0) sb.append(T.tr(" • تذكيرات: ", " • Reminders: ")).append(rem);
             } else {
-                sb.append(" • لا دليل برامج بعد");
+                sb.append(T.tr(" • لا دليل برامج بعد", " • No program guide yet"));
             }
             return sb.toString();
         } catch (Throwable t) {
@@ -1024,18 +1025,18 @@ public class EpgActivity extends AppCompatActivity {
             long now = System.currentTimeMillis();
             List<EpgParser.Program> nx = nextFor(ch, now, 1);
             if (nx.isEmpty()) {
-                toast("لا يوجد برنامج قادم معروف لهذه القناة");
+                toast(T.tr("لا يوجد برنامج قادم معروف لهذه القناة", "No known upcoming program for this channel"));
                 return;
             }
             EpgParser.Program p = nx.get(0);
             if (EpgReminder.isSet(this, ch.id, p.startMs)) {
                 EpgReminder.cancel(this, ch.id, p.startMs);
-                toast("أُلغي التذكير");
+                toast(T.tr("أُلغي التذكير", "Reminder canceled"));
             } else {
                 boolean ok = EpgReminder.set(this, ch.id, ch.name, p.title, p.startMs, p.endMs, ch.streamUrl);
                 toast(ok
-                        ? ("سنذكّرك قبل 5 دقائق: " + safe(p.title))
-                        : "لا يمكن جدولة التذكير (البرنامج بدأ أو المنبّهات محجوبة)");
+                        ? (T.tr("سنذكّرك قبل 5 دقائق: ", "We'll remind you 5 minutes before: ") + safe(p.title))
+                        : T.tr("لا يمكن جدولة التذكير (البرنامج بدأ أو المنبّهات محجوبة)", "Couldn't schedule the reminder (the program has started or notifications are blocked)"));
             }
             updateStatus();
             refreshUi();
@@ -1081,7 +1082,7 @@ public class EpgActivity extends AppCompatActivity {
                 actionLbl = getString(R.string.ui_loading_now_ended);
             } else {
                 boolean set = EpgReminder.isSet(this, ch.id, p.startMs);
-                actionLbl = set ? "تذكير مُفعّل — اضغط للإلغاء" : "تذكير قبل 5 دقائق";
+                actionLbl = set ? T.tr("تذكير مُفعّل — اضغط للإلغاء", "Reminder on — tap to cancel") : T.tr("تذكير قبل 5 دقائق", "Remind 5 minutes before");
                 actionActive = set;
             }
 
@@ -1108,7 +1109,7 @@ public class EpgActivity extends AppCompatActivity {
     @OptIn(markerClass = UnstableApi.class)
     private void playChannel(Channel ch) {
         if (ch == null || ch.streamUrl == null || ch.streamUrl.trim().isEmpty()) {
-            toast("رابط القناة غير متوفر — جرّب تحديث القنوات");
+            toast(T.tr("رابط القناة غير متوفر — جرّب تحديث القنوات", "Channel link unavailable — try refreshing the channels"));
             return;
         }
         try {
@@ -1121,7 +1122,7 @@ public class EpgActivity extends AppCompatActivity {
             startActivity(intent);
         } catch (Throwable t) {
             Log.w(TAG, "playChannel: " + t.getMessage());
-            toast("تعذّر فتح القناة");
+            toast(T.tr("تعذّر فتح القناة", "Couldn't open the channel"));
         }
     }
 
@@ -1152,19 +1153,19 @@ public class EpgActivity extends AppCompatActivity {
             startActivity(intent);
         } catch (Throwable t) {
             Log.w(TAG, "playCatchUp: " + t.getMessage());
-            toast("تعذّر فتح الإعادة");
+            toast(T.tr("تعذّر فتح الإعادة", "Couldn't open catch-up"));
         }
     }
 
     private String stateLabel(EpgParser.Program p, long now) {
         try {
             if (p == null) return "";
-            if (now >= p.startMs && now < p.endMs) return "يُبثّ الآن";
+            if (now >= p.startMs && now < p.endMs) return T.tr("يُبثّ الآن", "Now playing");
             if (p.startMs > now) {
                 long mins = Math.max(1L, (p.startMs - now) / 60000L);
-                return "بعد " + mins + " د";
+                return T.tr("بعد ", "In ") + mins + T.tr(" د", "m");
             }
-            return "انتهى";
+            return T.tr("انتهى", "Ended");
         } catch (Throwable t) {
             return "";
         }

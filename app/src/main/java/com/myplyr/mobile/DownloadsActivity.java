@@ -23,6 +23,7 @@ import org.json.JSONObject;
 
 import java.io.File;
 import java.util.List;
+import com.myplyr.mobile.i18n.T;
 
 @OptIn(markerClass = UnstableApi.class)
 public class DownloadsActivity extends AppCompatActivity {
@@ -277,7 +278,7 @@ public class DownloadsActivity extends AppCompatActivity {
     private void playDownloadItem(JSONObject item) {
         String filePath = item.optString("filePath");
         String localUri = item.optString("localUri");
-        String title = item.optString("title", "فيديو محمل");
+        String title = item.optString("title", T.tr("فيديو محمل", "Downloaded video"));
         String series = item.optString("series", "");
         String ep = item.optString("ep", "");
 

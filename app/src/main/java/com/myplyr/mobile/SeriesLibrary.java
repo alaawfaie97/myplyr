@@ -14,6 +14,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * مكتبة «مسلسلاتي» (v7.7) — تجميع المسلسلات من البيانات الموجودة أصلاً:
@@ -63,7 +64,7 @@ public class SeriesLibrary {
                 return String.format(Locale.US, "S%02dE%02d", season, episode);
             }
             if (episode > 0) {
-                return "الحلقة " + episode;
+                return T.tr("الحلقة ", "Episode ") + episode;
             }
             return name;
         }
@@ -254,7 +255,7 @@ public class SeriesLibrary {
                         match.seededWatched = true;
                         continue;
                     }
-                    Episode ep = new Episode("الحلقة " + num, "", season, num, 0, 0, 0);
+                    Episode ep = new Episode(T.tr("الحلقة ", "Episode ") + num, "", season, num, 0, 0, 0);
                     ep.seededWatched = true;
                     series.episodes.add(ep);
                 }
@@ -430,27 +431,27 @@ public class SeriesLibrary {
 
     public static String formatHours(long millis) {
         long minutes = Math.max(0, millis) / 60000L;
-        if (minutes < 60) return minutes + " د";
+        if (minutes < 60) return minutes + T.tr(" د", " min");
         long hours = minutes / 60;
         long rem = minutes % 60;
-        if (rem == 0) return hours + " س";
-        return hours + " س " + rem + " د";
+        if (rem == 0) return hours + T.tr(" س", " hr");
+        return hours + T.tr(" س ", " hr ") + rem + T.tr(" د", " min");
     }
 
     /** "قبل 3 أيام" — نص عربي مختصر بدون مكتبات إضافية. */
     public static String relativeTime(long ts) {
         if (ts <= 0) return "";
         long diff = System.currentTimeMillis() - ts;
-        if (diff < 60000L) return "الآن";
+        if (diff < 60000L) return T.tr("الآن", "Just now");
         long minutes = diff / 60000L;
-        if (minutes < 60) return "قبل " + minutes + " د";
+        if (minutes < 60) return T.tr("قبل ", "") + minutes + T.tr(" د", " min ago");
         long hours = minutes / 60;
-        if (hours < 24) return "قبل " + hours + " س";
+        if (hours < 24) return T.tr("قبل ", "") + hours + T.tr(" س", " hr ago");
         long days = hours / 24;
-        if (days == 1) return "أمس";
-        if (days < 30) return "قبل " + days + " يوم";
+        if (days == 1) return T.tr("أمس", "Yesterday");
+        if (days < 30) return T.tr("قبل ", "") + days + T.tr(" يوم", " days ago");
         long months = days / 30;
-        if (months < 12) return "قبل " + months + " شهر";
-        return "قبل " + (months / 12) + " سنة";
+        if (months < 12) return T.tr("قبل ", "") + months + T.tr(" شهر", " mo ago");
+        return T.tr("قبل ", "") + (months / 12) + T.tr(" سنة", " yr ago");
     }
 }

@@ -38,6 +38,7 @@ import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.TimeZone;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * Cinema-grade Player Pro helpers:
@@ -105,7 +106,7 @@ public final class PlayerExtrasHelper {
         if (hour12 == 0) {
             hour12 = 12;
         }
-        return String.format(Locale.US, "%d:%02d %s", hour12, minute, isPm ? "م" : "ص");
+        return String.format(Locale.US, "%d:%02d %s", hour12, minute, isPm ? T.tr("م", "PM") : T.tr("ص", "AM"));
     }
 
     /**
@@ -143,8 +144,8 @@ public final class PlayerExtrasHelper {
             return "";
         }
         long finishEpochMs = nowEpochMs + remainingRealMs;
-        return "متبقٍ " + formatDurationCompact(remainingRealMs)
-                + " · ينتهي " + formatClockArabic(finishEpochMs, timeZone);
+        return T.tr("متبقٍ ", "Remaining ") + formatDurationCompact(remainingRealMs)
+                + T.tr(" · ينتهي ", " · ends ") + formatClockArabic(finishEpochMs, timeZone);
     }
 
     /**

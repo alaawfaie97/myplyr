@@ -34,6 +34,7 @@ import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
+import com.myplyr.mobile.i18n.T;
 
 /**
  * مترجم ملفات الترجمة (SRT / VTT) إلى العربية بالذكاء الاصطناعي عبر DeepSeek.
@@ -172,7 +173,7 @@ public final class SrtAiTranslator {
         TranslationTask task = new TranslationTask();
         task.setCallback(callback);
         if (context == null || inputFile == null || !inputFile.exists()) {
-            notifyError(task, callback, "ملف الترجمة غير موجود");
+            notifyError(task, callback, T.tr("ملف الترجمة غير موجود", "Subtitle file not found"));
             return task;
         }
         Context app = safeAppContext(context);
@@ -186,7 +187,7 @@ public final class SrtAiTranslator {
                 runTranslation(app, rawText, inputFile.getAbsolutePath(), false, task, callback);
             } catch (Exception e) {
                 Log.e(TAG, "translateFile failed", e);
-                notifyError(task, callback, "تعذّر قراءة ملف الترجمة: " + e.getMessage());
+                notifyError(task, callback, T.tr("تعذّر قراءة ملف الترجمة: ", "Could not read the subtitle file: ") + e.getMessage());
             }
         });
         return task;
@@ -197,7 +198,7 @@ public final class SrtAiTranslator {
         TranslationTask task = new TranslationTask();
         task.setCallback(callback);
         if (context == null || inputUri == null) {
-            notifyError(task, callback, "رابط الترجمة غير صالح");
+            notifyError(task, callback, T.tr("رابط الترجمة غير صالح", "Invalid subtitle URI"));
             return task;
         }
         Context app = safeAppContext(context);
@@ -208,14 +209,14 @@ public final class SrtAiTranslator {
             }
             try (InputStream is = app.getContentResolver().openInputStream(inputUri)) {
                 if (is == null) {
-                    notifyError(task, callback, "تعذّر فتح ملف الترجمة");
+                    notifyError(task, callback, T.tr("تعذّر فتح ملف الترجمة", "Could not open the subtitle file"));
                     return;
                 }
                 String rawText = SubtitleTextUtil.decode(SubtitleTextUtil.readAll(is));
                 runTranslation(app, rawText, inputUri.toString(), false, task, callback);
             } catch (Exception e) {
                 Log.e(TAG, "translateUri failed", e);
-                notifyError(task, callback, "تعذّر قراءة الترجمة: " + e.getMessage());
+                notifyError(task, callback, T.tr("تعذّر قراءة الترجمة: ", "Could not read the subtitle: ") + e.getMessage());
             }
         });
         return task;
@@ -226,7 +227,7 @@ public final class SrtAiTranslator {
         TranslationTask task = new TranslationTask();
         task.setCallback(callback);
         if (context == null) {
-            notifyError(task, callback, "سياق التطبيق غير متاح");
+            notifyError(task, callback, T.tr("سياق التطبيق غير متاح", "App context unavailable"));
             return task;
         }
         Context app = safeAppContext(context);
@@ -266,7 +267,7 @@ public final class SrtAiTranslator {
         TranslationTask task = new TranslationTask();
         task.setCallback(callback);
         if (context == null) {
-            notifyError(task, callback, "سياق التطبيق غير متاح");
+            notifyError(task, callback, T.tr("سياق التطبيق غير متاح", "App context unavailable"));
             return task;
         }
         Context app = safeAppContext(context);
@@ -310,13 +311,13 @@ public final class SrtAiTranslator {
             return;
         }
         if (rawSubText == null || rawSubText.trim().isEmpty()) {
-            notifyError(task, callback, "ملف الترجمة فارغ");
+            notifyError(task, callback, T.tr("ملف الترجمة فارغ", "The subtitle file is empty"));
             return;
         }
 
         List<Cue> cues = parseCues(rawSubText);
         if (cues.isEmpty()) {
-            notifyError(task, callback, "لم يتم العثور على نصوص ترجمة صالحة في الملف");
+            notifyError(task, callback, T.tr("لم يتم العثور على نصوص ترجمة صالحة في الملف", "No valid subtitle cues found in the file"));
             return;
         }
 
@@ -359,7 +360,7 @@ public final class SrtAiTranslator {
 
         String apiKey = readDeepSeekApiKey(app);
         if (apiKey == null || apiKey.trim().isEmpty()) {
-            notifyError(task, callback, "أضف مفتاح DeepSeek API في الإعدادات لاستخدام الترجمة بالذكاء الاصطناعي");
+            notifyError(task, callback, T.tr("أضف مفتاح DeepSeek API في الإعدادات لاستخدام الترجمة بالذكاء الاصطناعي", "Add a DeepSeek API key in settings to use AI translation"));
             return;
         }
 
@@ -411,7 +412,7 @@ public final class SrtAiTranslator {
             Log.e(TAG, "Translation error", e);
             String msg = e.getMessage() != null && !e.getMessage().isEmpty()
                     ? e.getMessage()
-                    : "فشلت الترجمة عبر DeepSeek";
+                    : T.tr("فشلت الترجمة عبر DeepSeek", "Translation via DeepSeek failed");
             notifyError(task, callback, msg);
         }
     }
@@ -470,10 +471,10 @@ public final class SrtAiTranslator {
                         return;
                     }
                     sawIncompleteModelOutput = true;
-                    lastError = new IOException("عدم تطابق أرقام الأسطر المترجمة ("
+                    lastError = new IOException(T.tr("عدم تطابق أرقام الأسطر المترجمة (", "Translated cue numbers do not match (")
                             + parsed.size() + "/" + batch.size() + ")");
                 } else {
-                    lastError = new IOException("استجابة فارغة أو غير مكتملة من DeepSeek");
+                    lastError = new IOException(T.tr("استجابة فارغة أو غير مكتملة من DeepSeek", "Empty or incomplete response from DeepSeek"));
                 }
             } catch (CancelledException ce) {
                 throw ce;
@@ -511,7 +512,7 @@ public final class SrtAiTranslator {
             return;
         }
 
-        throw lastError != null ? lastError : new IOException("تعذّرت الترجمة عبر DeepSeek");
+        throw lastError != null ? lastError : new IOException(T.tr("تعذّرت الترجمة عبر DeepSeek", "Translation via DeepSeek failed"));
     }
 
     /** يبني جسم طلب DeepSeek للترجمة مع خيار تعطيل التفكير المطوّل لسرعة عالية. */
@@ -586,7 +587,7 @@ public final class SrtAiTranslator {
                 if ((res == null || res.trim().isEmpty())
                         && DEEPSEEK_FALLBACK_MODEL.equals(VARIANT_MODELS[idx])
                         && step < count - 1) {
-                    lastErr = new IOException("استجابة فارغة من موديل التفكير");
+                    lastErr = new IOException(T.tr("استجابة فارغة من موديل التفكير", "Empty response from the reasoning model"));
                     continue;
                 }
                 sPreferredVariantIndex = idx;
@@ -599,7 +600,7 @@ public final class SrtAiTranslator {
                 }
             }
         }
-        throw lastErr != null ? lastErr : new IOException("تعذّرت الترجمة عبر DeepSeek");
+        throw lastErr != null ? lastErr : new IOException(T.tr("تعذّرت الترجمة عبر DeepSeek", "Translation via DeepSeek failed"));
     }
 
     private static String executeDeepSeekBatchRequest(String apiKey,
@@ -645,7 +646,7 @@ public final class SrtAiTranslator {
             throw e;
         } catch (Exception e) {
             if (task.isCancelled()) throw new CancelledException();
-            throw new IOException("خطأ في تحليل استجابة DeepSeek: " + e.getMessage(), e);
+            throw new IOException(T.tr("خطأ في تحليل استجابة DeepSeek: ", "Failed to parse the DeepSeek response: ") + e.getMessage(), e);
         }
     }
 

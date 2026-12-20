@@ -13,6 +13,7 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import com.myplyr.mobile.i18n.T;
 
 public class IptvStore {
 
@@ -454,11 +455,11 @@ public class IptvStore {
 
     public static String formatExpiryBadge(long expDateEpochSec, String status, long nowMs) {
         if (isSubscriptionExpired(expDateEpochSec, status, nowMs)) {
-            return "منتهي الصلاحية";
+            return T.tr("منتهي الصلاحية", "Expired");
         }
         if (expDateEpochSec <= 0L) {
             if (status != null && !status.trim().isEmpty()) {
-                return "نشط • غير محدود";
+                return T.tr("نشط • غير محدود", "Active • Unlimited");
             }
             return "";
         }
@@ -466,14 +467,14 @@ public class IptvStore {
         long days = diffMs / 86_400_000L;
         if (days == 0L) {
             long hours = Math.max(1L, diffMs / 3_600_000L);
-            return "ينتهي خلال " + hours + " س";
+            return T.tr("ينتهي خلال ", "Expires in ") + hours + T.tr(" س", " h");
         }
-        return "متبقي " + days + " يوم";
+        return T.tr("متبقي ", "Remaining ") + days + T.tr(" يوم", " days");
     }
 
     public static String formatConnectionsBadge(int activeCons, int maxConnections) {
         if (maxConnections <= 0) return "";
-        return Math.max(0, activeCons) + " / " + maxConnections + " أجهزة";
+        return Math.max(0, activeCons) + " / " + maxConnections + T.tr(" أجهزة", " devices");
     }
 
     public synchronized long addM3u(String name, String url) {
@@ -812,7 +813,7 @@ public class IptvStore {
         }
         JSONObject o = new JSONObject();
         try {
-            o.put("name", (name != null && !name.trim().isEmpty()) ? name.trim() : ("مسلسل " + seriesId));
+            o.put("name", (name != null && !name.trim().isEmpty()) ? name.trim() : (T.tr("مسلسل ", "Series ") + seriesId));
             o.put("url", "series:" + seriesId.trim());
             o.put("type", "series");
             o.put("series_id", seriesId.trim());
