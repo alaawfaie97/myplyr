@@ -14,7 +14,7 @@
         android:background="?android:attr/colorBackground"
         app:navigationIcon="@drawable/ic_back"
         app:subtitleTextColor="@color/dim"
-        app:title="التشخيص"
+        app:title="@string/hc_diagnostics_title"
         app:titleTextColor="@color/text" />
 
     <!-- ملخّص الفحص: العدد السليم/التحذيرات/الأخطاء ووقت آخر فحص -->
@@ -28,7 +28,7 @@
         android:paddingTop="12dp"
         android:paddingEnd="14dp"
         android:paddingBottom="12dp"
-        android:text="جارٍ الفحص…"
+        android:text="@string/hc_check_running"
         android:textColor="@color/text"
         android:textSize="13sp" />
 
@@ -39,7 +39,7 @@
         android:gravity="center"
         android:paddingTop="10dp"
         android:paddingBottom="4dp"
-        android:text="جارٍ الفحص…"
+        android:text="@string/hc_check_running"
         android:textColor="@color/text_tertiary"
         android:textSize="13sp"
         android:visibility="gone" />
@@ -84,7 +84,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:maxLines="1"
-            android:text="تحديث الفحص"
+            android:text="@string/hc_refresh_check"
             android:textColor="?attr/colorPrimary"
             android:textSize="13sp" />
 
@@ -95,7 +95,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:maxLines="1"
-            android:text="نسخ التقرير"
+            android:text="@string/hc_copy_report"
             android:textColor="?attr/colorPrimary"
             android:textSize="13sp" />
 
@@ -110,7 +110,7 @@
         android:layout_marginEnd="8dp"
         android:layout_marginBottom="6dp"
         android:maxLines="1"
-        android:text="أرسل تقرير الأعطال"
+        android:text="@string/hc_send_crash_report"
         android:textColor="?attr/colorPrimary"
         android:textSize="13sp" />
 
@@ -123,7 +123,7 @@
         android:layout_marginEnd="8dp"
         android:layout_marginBottom="8dp"
         android:maxLines="1"
-        android:text="مسح سجل الأعطال"
+        android:text="@string/hc_clear_crash_log"
         android:textColor="?attr/colorPrimary"
         android:textSize="13sp" />
 

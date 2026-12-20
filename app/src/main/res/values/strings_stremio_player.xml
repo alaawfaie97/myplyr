@@ -1,104 +1,104 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Stremio-Style In-Player Unified Subtitle Panel -->
-    <string name="stremio_sub_sheet_title">الترجمات</string>
-    <string name="stremio_sub_match_searching">جاري مطابقة العنوان عبر Cinemeta…</string>
-    <string name="stremio_sub_match_none">لم يتم التعرف على العنوان تلقائياً</string>
-    <string name="stremio_sub_change_match">تغيير / بحث يدوي</string>
-    <string name="stremio_sub_refresh">تحديث الترجمات</string>
-    <string name="stremio_sub_close">إغلاق</string>
+    <string name="stremio_sub_sheet_title">Subtitles</string>
+    <string name="stremio_sub_match_searching">Matching Title Via Cinemeta…</string>
+    <string name="stremio_sub_match_none">Title Could Not Be Recognized Automatically</string>
+    <string name="stremio_sub_change_match">Change / Manual Search</string>
+    <string name="stremio_sub_refresh">Refresh Subtitles</string>
+    <string name="stremio_sub_close">Close</string>
 
     <!-- Language Filter Chips -->
-    <string name="stremio_sub_filter_ar">العربية</string>
+    <string name="stremio_sub_filter_ar">Arabic</string>
     <string name="stremio_sub_filter_en">English</string>
-    <string name="stremio_sub_filter_all">الكل</string>
+    <string name="stremio_sub_filter_all">All</string>
 
     <!-- Sections & Rows -->
-    <string name="stremio_sub_off_title">إيقاف الترجمة</string>
-    <string name="stremio_sub_off_desc">إخفاء جميع الترجمات حالياً</string>
-    <string name="stremio_sub_section_embedded">الترجمات الداخلية (%1$d)</string>
-    <string name="stremio_sub_section_addons">ترجمات إضافات Stremio (%1$d)</string>
-    <string name="stremio_sub_section_addons_plain">ترجمات إضافات Stremio</string>
-    <string name="stremio_sub_embedded_pill">داخلي</string>
-    <string name="stremio_sub_inline_source">مرفق بالبث</string>
-    <string name="stremio_sub_external_pill">خارجي</string>
-    <string name="stremio_sub_addons_loading">جاري جلب الترجمات من إضافات Stremio…</string>
-    <string name="stremio_sub_addons_empty">لا توجد ترجمات متاحة في هذا التصنيف</string>
-    <string name="stremio_sub_addons_empty_hint">جرّب اختيار «الكل» أو «تغيير / بحث يدوي» لتصحيح اسم الفيلم أو المسلسل</string>
-    <string name="stremio_sub_addons_none_installed">لا توجد إضافات ترجمة مفعّلة — افتح «إضافات Stremio» لتفعيل OpenSubtitles v3</string>
-    <string name="stremio_sub_addons_error">تعذّر جلب ترجمات Stremio</string>
-    <string name="stremio_sub_applied_toast">تم تطبيق الترجمة: %1$s</string>
-    <string name="stremio_sub_download_failed">تعذّر تحميل الترجمة: %1$s</string>
-    <string name="stremio_sub_embedded_switched_toast">تم التبديل إلى: %1$s</string>
-    <string name="stremio_sub_active_external_title">الترجمة الخارجية الحالية</string>
+    <string name="stremio_sub_off_title">Turn Off Subtitles</string>
+    <string name="stremio_sub_off_desc">Hide All Subtitles For Now</string>
+    <string name="stremio_sub_section_embedded">Internal Subtitles (%1$d)</string>
+    <string name="stremio_sub_section_addons">Stremio Addon Subtitles (%1$d)</string>
+    <string name="stremio_sub_section_addons_plain">Stremio Addon Subtitles</string>
+    <string name="stremio_sub_embedded_pill">Internal</string>
+    <string name="stremio_sub_inline_source">Embedded In Stream</string>
+    <string name="stremio_sub_external_pill">External</string>
+    <string name="stremio_sub_addons_loading">Fetching Subtitles From Stremio Addons…</string>
+    <string name="stremio_sub_addons_empty">No Subtitles Available In This Category</string>
+    <string name="stremio_sub_addons_empty_hint">Try Selecting «All» or «Change / Manual Search» To Correct the Movie or Series Name</string>
+    <string name="stremio_sub_addons_none_installed">No Subtitle Addons Enabled — Open «Stremio Addons» To Enable OpenSubtitles v3</string>
+    <string name="stremio_sub_addons_error">Could Not Fetch Stremio Subtitles</string>
+    <string name="stremio_sub_applied_toast">Subtitle Applied: %1$s</string>
+    <string name="stremio_sub_download_failed">Could Not Load Subtitle: %1$s</string>
+    <string name="stremio_sub_embedded_switched_toast">Switched To: %1$s</string>
+    <string name="stremio_sub_active_external_title">Current External Subtitle</string>
 
     <!-- Manual Cinemeta Match Dialog -->
-    <string name="stremio_sub_manual_search_title">تغيير مطابقة الفيلم / المسلسل</string>
-    <string name="stremio_sub_manual_search_hint">اكتب اسم الفيلم أو المسلسل (مثال: Breaking Bad)</string>
-    <string name="stremio_sub_manual_season_hint">الموسم</string>
-    <string name="stremio_sub_manual_episode_hint">الحلقة</string>
-    <string name="stremio_sub_manual_search_btn">بحث</string>
-    <string name="stremio_sub_manual_candidates_title">اختر العمل المطابق</string>
-    <string name="stremio_sub_manual_searching">جاري البحث في Cinemeta…</string>
-    <string name="stremio_sub_manual_no_results">لم يتم العثور على نتائج مطابقة في Cinemeta</string>
-    <string name="stremio_sub_manual_matched">تم التطابق مع: %1$s</string>
+    <string name="stremio_sub_manual_search_title">Change Movie / Series Match</string>
+    <string name="stremio_sub_manual_search_hint">Type the Movie or Series Name (Example: Breaking Bad)</string>
+    <string name="stremio_sub_manual_season_hint">Season</string>
+    <string name="stremio_sub_manual_episode_hint">Episode</string>
+    <string name="stremio_sub_manual_search_btn">Search</string>
+    <string name="stremio_sub_manual_candidates_title">Select Matching Title</string>
+    <string name="stremio_sub_manual_searching">Searching Cinemeta…</string>
+    <string name="stremio_sub_manual_no_results">No Matching Results Found In Cinemeta</string>
+    <string name="stremio_sub_manual_matched">Matched With: %1$s</string>
 
     <!-- Quick Tools Footer -->
-    <string name="stremio_sub_tool_sync">مزامنة</string>
-    <string name="stremio_sub_tool_ai">ترجمة AI</string>
-    <string name="stremio_sub_tool_ai_live_stop">إيقاف AI</string>
-    <string name="stremio_sub_tool_style">المظهر</string>
-    <string name="stremio_sub_tool_file">ملف خارجي</string>
+    <string name="stremio_sub_tool_sync">Sync</string>
+    <string name="stremio_sub_tool_ai">AI Subtitle</string>
+    <string name="stremio_sub_tool_ai_live_stop">Turn Off AI</string>
+    <string name="stremio_sub_tool_style">Appearance</string>
+    <string name="stremio_sub_tool_file">External File</string>
     <string name="stremio_sub_tool_opensubs">OpenSubtitles API</string>
-    <string name="stremio_sub_tool_addons">إضافات Stremio</string>
-    <string name="stremio_sub_tool_sync_pill">⚡ مزامنة</string>
-    <string name="stremio_sub_tool_ai_pill">✨ ترجمة AI</string>
-    <string name="stremio_sub_tool_style_pill">🎨 المظهر</string>
-    <string name="stremio_sub_tool_file_pill">📁 ملف خارجي</string>
+    <string name="stremio_sub_tool_addons">Stremio Addons</string>
+    <string name="stremio_sub_tool_sync_pill">⚡ Sync</string>
+    <string name="stremio_sub_tool_ai_pill">✨ AI Subtitle</string>
+    <string name="stremio_sub_tool_style_pill">🎨 Appearance</string>
+    <string name="stremio_sub_tool_file_pill">📁 External File</string>
     <string name="stremio_sub_tool_opensubs_pill">🔍 OpenSubtitles API</string>
-    <string name="stremio_sub_tool_addons_pill">🧩 إضافات Stremio</string>
-    <string name="stremio_sub_ai_choose_title">خيارات الترجمة بالذكاء الاصطناعي (DeepSeek)</string>
-    <string name="stremio_sub_ai_no_source">اختر ترجمة داخلية أو خارجية أولاً لتفعيل ترجمة AI</string>
+    <string name="stremio_sub_tool_addons_pill">🧩 Stremio Addons</string>
+    <string name="stremio_sub_ai_choose_title">AI Subtitle Options (DeepSeek)</string>
+    <string name="stremio_sub_ai_no_source">Select an Internal or External Subtitle First To Enable AI Subtitle</string>
 
     <!-- Stremio Torrent Buffering Overlay -->
-    <string name="stremio_torrent_connecting">جاري الاتصال بشبكة التورنت (P2P)…</string>
-    <string name="stremio_torrent_metadata">جاري جلب بيانات التورنت…</string>
-    <string name="stremio_torrent_buffering">جاري تجهيز البث المباشر…</string>
-    <string name="stremio_torrent_peers">%1$d متّصل</string>
-    <string name="stremio_torrent_cancel">إلغاء</string>
-    <string name="stremio_torrent_error_title">تعذّر تشغيل التورنت: %1$s</string>
-    <string name="stremio_torrent_cc_badge_desc">تتوفر ترجمات Stremio جاهزة</string>
+    <string name="stremio_torrent_connecting">Connecting To the Torrent Network (P2P)…</string>
+    <string name="stremio_torrent_metadata">Fetching Torrent Metadata…</string>
+    <string name="stremio_torrent_buffering">Preparing Live Stream…</string>
+    <string name="stremio_torrent_peers">%1$d Connected</string>
+    <string name="stremio_torrent_cancel">Cancel</string>
+    <string name="stremio_torrent_error_title">Could Not Play Torrent: %1$s</string>
+    <string name="stremio_torrent_cc_badge_desc">Stremio Subtitles Are Ready</string>
 
     <!-- v7.21.0 In-Player Stream Switcher -->
-    <string name="stremio_streams_switch_btn">⚡ المصادر</string>
-    <string name="stremio_streams_sheet_title">مصادر البث</string>
-    <string name="stremio_streams_sheet_refresh">تحديث المصادر</string>
-    <string name="stremio_streams_loading_initial">جاري جلب مصادر البث من إضافات Stremio…</string>
-    <string name="stremio_streams_loading_progress">جاري جلب المصادر (%1$d/%2$d)… · %3$d مصدر</string>
-    <string name="stremio_streams_found_count">تم العثور على %1$d مصدر</string>
-    <string name="stremio_streams_filtered_count">عرض %1$d من أصل %2$d مصدر</string>
-    <string name="stremio_stream_filter_all">الكل</string>
+    <string name="stremio_streams_switch_btn">⚡ Sources</string>
+    <string name="stremio_streams_sheet_title">Stream Sources</string>
+    <string name="stremio_streams_sheet_refresh">Refresh Sources</string>
+    <string name="stremio_streams_loading_initial">Fetching Stream Sources From Stremio Addons…</string>
+    <string name="stremio_streams_loading_progress">Fetching Sources (%1$d/%2$d)… · %3$d Sources</string>
+    <string name="stremio_streams_found_count">Found %1$d Sources</string>
+    <string name="stremio_streams_filtered_count">Showing %1$d of %2$d Sources</string>
+    <string name="stremio_stream_filter_all">All</string>
     <string name="stremio_stream_filter_4k">4K</string>
     <string name="stremio_stream_filter_1080p">1080p</string>
     <string name="stremio_stream_filter_debrid">⚡ Debrid</string>
-    <string name="stremio_stream_filter_seeders">🧲 الأكثر Seeders</string>
-    <string name="stremio_streams_active_badge">يعمل الآن</string>
-    <string name="stremio_streams_empty_title">لا توجد مصادر في هذا التصنيف</string>
-    <string name="stremio_streams_empty_hint">جرّب اختيار «الكل» أو إدارة إضافات البث</string>
-    <string name="stremio_streams_empty_no_addons">لا توجد إضافات بث مفعّلة في Stremio</string>
-    <string name="stremio_streams_manage_addons">🧩 إدارة إضافات Stremio</string>
-    <string name="stremio_stream_switched_toast">تم التبديل إلى: %1$s</string>
+    <string name="stremio_stream_filter_seeders">🧲 Most Seeders</string>
+    <string name="stremio_streams_active_badge">Playing Now</string>
+    <string name="stremio_streams_empty_title">No Sources In This Category</string>
+    <string name="stremio_streams_empty_hint">Try Selecting «All» or Managing Stream Addons</string>
+    <string name="stremio_streams_empty_no_addons">No Stream Addons Enabled In Stremio</string>
+    <string name="stremio_streams_manage_addons">🧩 Manage Stremio Addons</string>
+    <string name="stremio_stream_switched_toast">Switched To: %1$s</string>
 
     <!-- v7.21.0 Stremio Binge Auto-Next -->
-    <string name="stremio_binge_next_prefix">⏭ الحلقة التالية: %1$s</string>
-    <string name="stremio_binge_loading_streams">جاري تجهيز الحلقة التالية…</string>
-    <string name="stremio_binge_pick_stream">اختر مصدر الحلقة التالية</string>
-    <string name="stremio_binge_no_streams">تعذّر العثور على مصادر للحلقة التالية</string>
+    <string name="stremio_binge_next_prefix">⏭ Next Episode: %1$s</string>
+    <string name="stremio_binge_loading_streams">Preparing Next Episode…</string>
+    <string name="stremio_binge_pick_stream">Select Next Episode Source</string>
+    <string name="stremio_binge_no_streams">Could Not Find Sources For the Next Episode</string>
 
     <!-- v7.21.0 Settings Entries (LAN Sync & Trakt) -->
-    <string name="settings_lan_sync_title">📱 مزامنة الأجهزة (PC ↔ جوال)</string>
-    <string name="settings_lan_sync_subtitle">مزامنة الإضافات والمكتبة والمشاهدة عبر الشبكة المحلية أو QR</string>
+    <string name="settings_lan_sync_title">📱 Device Sync (PC ↔ Phone)</string>
+    <string name="settings_lan_sync_subtitle">Sync Addons, Library and Watch History Over the Local Network or QR</string>
     <string name="settings_trakt_title">📺 Trakt</string>
-    <string name="settings_trakt_subtitle_disconnected">ربط حساب Trakt لتسجيل المشاهدات تلقائياً</string>
-    <string name="settings_trakt_subtitle_connected">متصل كـ %1$s · تحديث تلقائي عند 80%%</string>
+    <string name="settings_trakt_subtitle_disconnected">Link Your Trakt Account To Log Watches Automatically</string>
+    <string name="settings_trakt_subtitle_connected">Connected As %1$s · Auto Update At 80%%</string>
 </resources>

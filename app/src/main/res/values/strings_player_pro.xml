@@ -1,94 +1,94 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Player Pro: Finish-Time Clock -->
-    <string name="player_pro_finish_at">ينتهي %1$s</string>
-    <string name="player_pro_remaining_and_finish">متبقٍ %1$s · ينتهي %2$s</string>
+    <string name="player_pro_finish_at">Ends %1$s</string>
+    <string name="player_pro_remaining_and_finish">Remaining %1$s · Ends %2$s</string>
 
     <!-- Player Pro: A-B Loop -->
-    <string name="player_pro_ab_loop">تكرار A-B</string>
-    <string name="player_pro_ab_set_a">تعيين نقطة A (%1$s)</string>
-    <string name="player_pro_ab_set_b">تعيين نقطة B (%1$s)</string>
-    <string name="player_pro_ab_clear">إلغاء التكرار</string>
-    <string name="player_pro_ab_a_toast">تم تعيين نقطة البداية A عند %1$s</string>
-    <string name="player_pro_ab_active_toast">تم تفعيل تكرار A-B (%1$s ↔ %2$s)</string>
-    <string name="player_pro_ab_b_invalid">يجب أن تكون نقطة B بعد نقطة A بنصف ثانية على الأقل</string>
-    <string name="player_pro_ab_cleared">تم إيقاف تكرار A-B</string>
+    <string name="player_pro_ab_loop">A-B Repeat</string>
+    <string name="player_pro_ab_set_a">Set Point A (%1$s)</string>
+    <string name="player_pro_ab_set_b">Set Point B (%1$s)</string>
+    <string name="player_pro_ab_clear">Cancel Repeat</string>
+    <string name="player_pro_ab_a_toast">Point A set at %1$s</string>
+    <string name="player_pro_ab_active_toast">A-B repeat enabled (%1$s ↔ %2$s)</string>
+    <string name="player_pro_ab_b_invalid">Point B must be at least half a second after point A</string>
+    <string name="player_pro_ab_cleared">A-B repeat stopped</string>
     <string name="player_pro_ab_pill_a">🔁 A %1$s</string>
     <string name="player_pro_ab_pill_active">🔁 %1$s ↔ %2$s</string>
 
     <!-- Player Pro: Clean Frame Screenshot -->
-    <string name="player_pro_screenshot">التقاط صورة</string>
-    <string name="player_pro_screenshot_saved">تم حفظ الصورة في Pictures/MyPlyr 📸</string>
-    <string name="player_pro_screenshot_failed">تعذر التقاط صورة من الفيديو</string>
-    <string name="player_pro_screenshot_unsupported">التقاط الصورة يتطلب أندرويد 8 أو أحدث</string>
+    <string name="player_pro_screenshot">Capture Frame</string>
+    <string name="player_pro_screenshot_saved">Image saved to Pictures/MyPlyr 📸</string>
+    <string name="player_pro_screenshot_failed">Could not capture an image from the video</string>
+    <string name="player_pro_screenshot_unsupported">Capturing images requires Android 8 or newer</string>
 
     <!-- Player Pro: Audio-Only / Background Listen Mode -->
-    <string name="player_pro_audio_only">وضع الصوت 🎧</string>
-    <string name="player_pro_audio_only_subtitle">التشغيل مستمر في الخلفية وعند إغلاق الشاشة</string>
-    <string name="player_pro_audio_only_exit">العودة للفيديو</string>
-    <string name="player_pro_audio_only_enabled">تم تفعيل وضع الصوت 🎧 (مستمر في الخلفية)</string>
-    <string name="player_pro_audio_only_disabled">تمت العودة لوضع الفيديو</string>
+    <string name="player_pro_audio_only">Audio Mode 🎧</string>
+    <string name="player_pro_audio_only_subtitle">Playback continues in the background and with the screen off</string>
+    <string name="player_pro_audio_only_exit">Back to Video</string>
+    <string name="player_pro_audio_only_enabled">Audio mode enabled 🎧 (continues in the background)</string>
+    <string name="player_pro_audio_only_disabled">Switched back to video mode</string>
 
     <!-- Player Pro: Live Channel Recall -->
-    <string name="player_pro_channel_recall">آخر قناة</string>
-    <string name="player_pro_channel_recall_empty">شغّل قناة أخرى أولاً للتبديل السريع بينهما</string>
+    <string name="player_pro_channel_recall">Last Channel</string>
+    <string name="player_pro_channel_recall_empty">Play another channel first to quick-switch between them</string>
     <string name="player_pro_channel_recall_switched">📺 %1$s</string>
 
     <!-- Player Pro: AI SRT Translation -->
-    <string name="player_pro_ai_translate_sub">ترجمة الملف للعربية بالذكاء الاصطناعي (AI)</string>
-    <string name="player_pro_ai_translate_no_key">أضف مفتاح DeepSeek API في الإعدادات أولاً</string>
-    <string name="player_pro_ai_translate_no_sub">حمّل ملف ترجمة SRT/VTT أولاً لترجمته</string>
-    <string name="player_pro_ai_translate_progress">جاري الترجمة بالذكاء الاصطناعي (%1$d / %2$d)…</string>
-    <string name="player_pro_ai_translate_done">تمت ترجمة الترجمة للعربية ✅</string>
-    <string name="player_pro_ai_translate_failed">تعذرت الترجمة: %1$s</string>
+    <string name="player_pro_ai_translate_sub">Translate File to Arabic with AI</string>
+    <string name="player_pro_ai_translate_no_key">Add a DeepSeek API key in Settings first</string>
+    <string name="player_pro_ai_translate_no_sub">Load an SRT/VTT subtitle file first to translate it</string>
+    <string name="player_pro_ai_translate_progress">Translating with AI (%1$d / %2$d)…</string>
+    <string name="player_pro_ai_translate_done">Subtitles translated to Arabic ✅</string>
+    <string name="player_pro_ai_translate_failed">Translation failed: %1$s</string>
 
     <!-- Live AI & Embedded Subtitle Extraction -->
-    <string name="subtitle_live_ai_start">ترجمة فورية للمدمج للعربية (DeepSeek AI)</string>
-    <string name="subtitle_live_ai_stop">إيقاف الترجمة الفورية (DeepSeek AI)</string>
-    <string name="subtitle_live_ai_enabled_toast">تم تفعيل الترجمة الفورية للعربية عبر DeepSeek ✨</string>
-    <string name="subtitle_live_ai_disabled_toast">تم إيقاف الترجمة الفورية</string>
-    <string name="subtitle_live_ai_no_embedded_track">لا توجد ترجمة نصية مدمجة داخل هذا الفيديو — جرّب البحث عبر 🔍</string>
-    <string name="subtitle_extract_embed_ai">استخراج الترجمة المدمجة وترجمتها كاملة (AI)</string>
-    <string name="subtitle_extracting_progress">جاري استخراج الترجمة المدمجة من الملف…</string>
-    <string name="subtitle_extract_not_local">الاستخراج الكامل متاح للملفات المحمّلة والمحلية فقط — استعمل الترجمة الفورية للبث</string>
-    <string name="subtitle_search_online_action">بحث تلقائي عبر OpenSubtitles 🔍</string>
+    <string name="subtitle_live_ai_start">Live translation of embedded subtitles to Arabic (DeepSeek AI)</string>
+    <string name="subtitle_live_ai_stop">Stop Live Translation (DeepSeek AI)</string>
+    <string name="subtitle_live_ai_enabled_toast">Live translation to Arabic via DeepSeek enabled ✨</string>
+    <string name="subtitle_live_ai_disabled_toast">Live translation stopped</string>
+    <string name="subtitle_live_ai_no_embedded_track">No embedded text subtitles in this video — try searching via 🔍</string>
+    <string name="subtitle_extract_embed_ai">Extract Embedded Subtitles and Translate Them Fully (AI)</string>
+    <string name="subtitle_extracting_progress">Extracting embedded subtitles from the file…</string>
+    <string name="subtitle_extract_not_local">Full extraction is available for downloaded and local files only — use live translation for streams</string>
+    <string name="subtitle_search_online_action">Auto-Search via OpenSubtitles 🔍</string>
 
     <!-- Player UI Overhaul Strings -->
-    <string name="player_screen_locked_pill">🔒 مقفلة</string>
-    <string name="player_epg_live_badge">🔴 مباشر</string>
-    <string name="player_epg_current_program">البرنامج الحالي</string>
-    <string name="player_sub_sync_quick_btn">⚡ مزامنة الترجمة</string>
-    <string name="player_sub_sync_quick_desc">مزامنة ودمج الترجمة</string>
-    <string name="player_audio_quick_switch_desc">تبديل المسار الصوتي / المعلق</string>
-    <string name="player_channel_drawer_desc">قائمة القنوات</string>
-    <string name="player_multiview_desc">شاشات متعددة</string>
-    <string name="player_skip_intro_btn">⏭ تخطي</string>
-    <string name="player_lock_screen_desc">قفل الشاشة</string>
-    <string name="player_drawer_live_channels_title">قنوات البث المباشر</string>
-    <string name="player_drawer_search_hint">بحث في القنوات…</string>
-    <string name="player_sub_sync_healthy_badge">المشغل سليم ١٠٠٪ ✓ · الساعة الصوتية مضبوطة</string>
-    <string name="player_sub_sync_auto_on">🤖 تلقائي ✓</string>
-    <string name="player_sub_sync_detail_hint">الترجمة بعد الكلام؟ اضغط −  ·  قبل الكلام؟ اضغط +  ·  اضغط الرقم للتصفير</string>
-    <string name="player_sub_sync_voice_btn">🎙 مزامنة مع الصوت</string>
-    <string name="player_sub_sync_lock_drift_btn">🔒 زابطة بالبداية؟ ثبّتها</string>
-    <string name="player_sub_sync_merge_btn">🔗 دمج مع الحلقة</string>
-    <string name="eq_boost_label">التعزيز</string>
+    <string name="player_screen_locked_pill">🔒 Locked</string>
+    <string name="player_epg_live_badge">🔴 Live</string>
+    <string name="player_epg_current_program">Current Program</string>
+    <string name="player_sub_sync_quick_btn">⚡ Subtitle Sync</string>
+    <string name="player_sub_sync_quick_desc">Sync and Merge Subtitles</string>
+    <string name="player_audio_quick_switch_desc">Switch Audio Track / Commentary</string>
+    <string name="player_channel_drawer_desc">Channel List</string>
+    <string name="player_multiview_desc">Multi-Screen</string>
+    <string name="player_skip_intro_btn">⏭ Skip</string>
+    <string name="player_lock_screen_desc">Screen Lock</string>
+    <string name="player_drawer_live_channels_title">Live TV Channels</string>
+    <string name="player_drawer_search_hint">Search channels…</string>
+    <string name="player_sub_sync_healthy_badge">Player healthy ✓ · audio clock in sync</string>
+    <string name="player_sub_sync_auto_on">🤖 Auto ✓</string>
+    <string name="player_sub_sync_detail_hint">Subtitles after the speech? Tap − · Before the speech? Tap + · Tap the number to reset</string>
+    <string name="player_sub_sync_voice_btn">🎙 Sync with Audio</string>
+    <string name="player_sub_sync_lock_drift_btn">🔒 Aligned at the start? Pin it</string>
+    <string name="player_sub_sync_merge_btn">🔗 Merge with Episode</string>
+    <string name="eq_boost_label">Boost</string>
 
     <!-- Multi-View & Stream Diagnostic Cinema Labels -->
-    <string name="multiview_title">شاشات متعددة (Multi-View)</string>
-    <string name="multiview_subtitle_hint">انقر على أي شاشة لتحويل الصوت إليها</string>
-    <string name="multiview_active_audio_fmt">الصوت النشط: %1$s</string>
-    <string name="multiview_screen_fallback_fmt">شاشة %1$d</string>
-    <string name="multiview_channel_fallback_fmt">قناة %1$d</string>
-    <string name="multiview_mode_quad">4 شاشات</string>
-    <string name="multiview_mode_dual">شاشتان</string>
-    <string name="multiview_pick_channel">+ اختر قناة</string>
-    <string name="multiview_change_channel">تغيير القناة</string>
-    <string name="multiview_fullscreen">تكبير</string>
-    <string name="multiview_empty_slot">فارغة</string>
-    <string name="multiview_no_channel_toast">لا توجد قناة في هذه الشاشة</string>
-    <string name="multiview_picker_title_fmt">اختر قناة للشاشة %1$d</string>
-    <string name="multiview_live_badge">مباشر</string>
+    <string name="multiview_title">Multi-Screen (Multi-View)</string>
+    <string name="multiview_subtitle_hint">Tap any screen to switch audio to it</string>
+    <string name="multiview_active_audio_fmt">Active Audio: %1$s</string>
+    <string name="multiview_screen_fallback_fmt">Screen %1$d</string>
+    <string name="multiview_channel_fallback_fmt">Channel %1$d</string>
+    <string name="multiview_mode_quad">4 Screens</string>
+    <string name="multiview_mode_dual">Two Screens</string>
+    <string name="multiview_pick_channel">+ Select Channel</string>
+    <string name="multiview_change_channel">Change Channel</string>
+    <string name="multiview_fullscreen">Maximize</string>
+    <string name="multiview_empty_slot">Empty</string>
+    <string name="multiview_no_channel_toast">No channel on this screen</string>
+    <string name="multiview_picker_title_fmt">Select a channel for screen %1$d</string>
+    <string name="multiview_live_badge">Live</string>
     <string name="stream_diagnostic_step_ping">1. Ping</string>
     <string name="stream_diagnostic_step_headers">2. Headers</string>
     <string name="stream_diagnostic_step_speed">3. Speed</string>

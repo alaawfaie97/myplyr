@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hc_diagnostics_title">التشخيص</string>
+    <string name="hc_check_running">جارٍ الفحص…</string>
+    <string name="hc_refresh_check">تحديث الفحص</string>
+    <string name="hc_copy_report">نسخ التقرير</string>
+    <string name="hc_send_crash_report">أرسل تقرير الأعطال</string>
+    <string name="hc_clear_crash_log">مسح سجل الأعطال</string>
+    <string name="hc_tv_guide">دليل البرامج</string>
+    <string name="hc_search">بحث</string>
+    <string name="hc_search_channel_hint">ابحث عن قناة</string>
+    <string name="hc_clear_search">مسح البحث</string>
+    <string name="hc_all_channels">كل القنوات</string>
+    <string name="hc_with_guide_only">عليها دليل فقط</string>
+    <string name="hc_loading_guide">جارٍ تحميل دليل البرامج…</string>
+    <string name="hc_channel_1">قناة 1</string>
+    <string name="hc_channel_2">قناة 2</string>
+    <string name="hc_channel_3">قناة 3</string>
+    <string name="hc_channel_4">قناة 4</string>
+    <string name="hc_direct_link_extracted">تم استخراج الرابط المباشر ✓</string>
+    <string name="hc_download_started_bg">بدأ التحميل بنجاح في الخلفية! 🚀</string>
+    <string name="hc_viewers_connected">المشاهدون المتصلون: 1 👥</string>
+    <string name="hc_share_link_iphone">🌐 مشاركة الرابط للآيفون</string>
+    <string name="hc_copy_link">📋 نسخ الرابط</string>
+    <string name="hc_send_html_file">📁 إرسال كملف HTML مستقل (اختياري)</string>
+    <string name="hc_or">أو</string>
+    <string name="hc_room_code_hint">أدخل رمز الغرفة (مثال: WP-1234)</string>
+</resources>

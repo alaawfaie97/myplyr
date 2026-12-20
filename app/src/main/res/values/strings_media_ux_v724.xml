@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Downloads UX v7.24 -->
-    <string name="downloads_search_hint">بحث في التنزيلات…</string>
-    <string name="downloads_filter_failed">الفاشلة</string>
-    <string name="downloads_storage_summary">المكتمل: %1$d · الحجم الإجمالي: %2$s</string>
-    <string name="downloads_action_pause_all">إيقاف الكل</string>
-    <string name="downloads_action_resume_all">استئناف الكل</string>
-    <string name="downloads_action_clear_failed">مسح الفاشلة</string>
-    <string name="downloads_clear_failed_confirm">هل تريد حذف جميع التنزيلات الفاشلة (%1$d)؟</string>
-    <string name="downloads_paused_all_toast">تم إيقاف جميع التنزيلات النشطة مؤقتاً</string>
-    <string name="downloads_resumed_all_toast">جاري استئناف التنزيلات المتوقفة…</string>
-    <string name="downloads_cleared_failed_toast">تم مسح التنزيلات الفاشلة</string>
+    <string name="downloads_search_hint">Search downloads…</string>
+    <string name="downloads_filter_failed">Failed</string>
+    <string name="downloads_storage_summary">Completed: %1$d · Total Size: %2$s</string>
+    <string name="downloads_action_pause_all">Pause All</string>
+    <string name="downloads_action_resume_all">Resume All</string>
+    <string name="downloads_action_clear_failed">Clear Failed</string>
+    <string name="downloads_clear_failed_confirm">Delete all failed downloads (%1$d)?</string>
+    <string name="downloads_paused_all_toast">All active downloads paused</string>
+    <string name="downloads_resumed_all_toast">Resuming paused downloads…</string>
+    <string name="downloads_cleared_failed_toast">Failed downloads cleared</string>
 
     <!-- Local Media UX v7.24 -->
-    <string name="local_media_rescan">إعادة الفحص</string>
-    <string name="local_media_resume_pct">متابعة %1$d%%</string>
-    <string name="local_media_watched_badge">✓ تمت المشاهدة</string>
+    <string name="local_media_rescan">Re-Check</string>
+    <string name="local_media_resume_pct">Continue %1$d%%</string>
+    <string name="local_media_watched_badge">✓ Watched</string>
     <string name="local_media_cc_badge">CC</string>
 </resources>

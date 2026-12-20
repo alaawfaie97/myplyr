@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unified_search_hint">ابحث في كل شيء (المكتبة، IPTV، Stremio، السجل)…</string>
+    <string name="unified_search_entry_hint">ابحث في المكتبة وIPTV وStremio والسجل والتنزيلات…</string>
+    <string name="unified_search_open_cd">فتح البحث الشامل</string>
+    <string name="unified_search_close_cd">إغلاق البحث الشامل</string>
+    <string name="unified_search_filter_all">الكل</string>
+    <string name="unified_search_filter_links">المكتبة</string>
+    <string name="unified_search_filter_history">السجل</string>
+    <string name="unified_search_filter_downloads">التنزيلات</string>
+    <string name="unified_search_badge_links">المكتبة</string>
+    <string name="unified_search_badge_history">السجل</string>
+    <string name="unified_search_badge_downloads">التنزيلات</string>
+    <string name="unified_search_type_live">مباشر</string>
+    <string name="unified_search_type_vod">فيلم</string>
+    <string name="unified_search_type_series">مسلسل</string>
+    <string name="unified_search_type_completed">مكتمل</string>
+    <string name="unified_search_recent_header">عمليات البحث الأخيرة</string>
+    <string name="unified_search_recent_clear">مسح الكل</string>
+    <string name="unified_search_recent_empty_title">ابحث في كل مصادرك من مكان واحد</string>
+    <string name="unified_search_recent_empty_sub">اكتب اسم قناة، فيلم، مسلسل، رابط محفوظ، أو ملف مُنزّل</string>
+    <string name="unified_search_searching">جارٍ البحث في جميع المصادر…</string>
+    <string name="unified_search_results_count">النتائج: %1$d</string>
+    <string name="unified_search_empty_title">لا توجد نتائج مطابقة لـ «%1$s»</string>
+    <string name="unified_search_empty_sub">جرّب كلمة بحث أقصر أو بدّل فلتر المصدر</string>
+    <string name="unified_search_empty_filter_sub">لا توجد نتائج في «%1$s» — جرّب فلتر «الكل»</string>
+    <string name="unified_search_reset_filter">عرض الكل</string>
+    <string name="unified_search_clear_query">مسح البحث</string>
+</resources>

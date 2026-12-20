@@ -169,7 +169,7 @@
                             android:paddingTop="4dp"
                             android:paddingEnd="10dp"
                             android:paddingBottom="4dp"
-                            android:text="قناة 1"
+                            android:text="@string/hc_channel_1"
                             android:textColor="@color/text"
                             android:textSize="11.5sp"
                             android:textStyle="bold" />
@@ -318,7 +318,7 @@
                             android:paddingTop="4dp"
                             android:paddingEnd="10dp"
                             android:paddingBottom="4dp"
-                            android:text="قناة 2"
+                            android:text="@string/hc_channel_2"
                             android:textColor="@color/text"
                             android:textSize="11.5sp"
                             android:textStyle="bold" />
@@ -477,7 +477,7 @@
                             android:paddingTop="4dp"
                             android:paddingEnd="10dp"
                             android:paddingBottom="4dp"
-                            android:text="قناة 3"
+                            android:text="@string/hc_channel_3"
                             android:textColor="@color/text"
                             android:textSize="11.5sp"
                             android:textStyle="bold" />
@@ -626,7 +626,7 @@
                             android:paddingTop="4dp"
                             android:paddingEnd="10dp"
                             android:paddingBottom="4dp"
-                            android:text="قناة 4"
+                            android:text="@string/hc_channel_4"
                             android:textColor="@color/text"
                             android:textSize="11.5sp"
                             android:textStyle="bold" />

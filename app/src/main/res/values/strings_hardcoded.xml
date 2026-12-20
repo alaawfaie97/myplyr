@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- UI text that used to be hardcoded in layout attributes -->
+    <string name="hc_diagnostics_title">Diagnostics</string>
+    <string name="hc_check_running">Checking…</string>
+    <string name="hc_refresh_check">Refresh check</string>
+    <string name="hc_copy_report">Copy report</string>
+    <string name="hc_send_crash_report">Send crash report</string>
+    <string name="hc_clear_crash_log">Clear crash log</string>
+    <string name="hc_tv_guide">TV guide</string>
+    <string name="hc_search">Search</string>
+    <string name="hc_search_channel_hint">Search for a channel</string>
+    <string name="hc_clear_search">Clear search</string>
+    <string name="hc_all_channels">All channels</string>
+    <string name="hc_with_guide_only">With guide only</string>
+    <string name="hc_loading_guide">Loading TV guide…</string>
+    <string name="hc_channel_1">Channel 1</string>
+    <string name="hc_channel_2">Channel 2</string>
+    <string name="hc_channel_3">Channel 3</string>
+    <string name="hc_channel_4">Channel 4</string>
+    <string name="hc_direct_link_extracted">Direct link extracted ✓</string>
+    <string name="hc_download_started_bg">Download started in background! 🚀</string>
+    <string name="hc_viewers_connected">Connected viewers: 1 👥</string>
+    <string name="hc_share_link_iphone">🌐 Share link to iPhone</string>
+    <string name="hc_copy_link">📋 Copy link</string>
+    <string name="hc_send_html_file">📁 Send as standalone HTML file (optional)</string>
+    <string name="hc_or">or</string>
+    <string name="hc_room_code_hint">Enter room code (e.g. WP-1234)</string>
+</resources>

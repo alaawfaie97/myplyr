@@ -19,7 +19,7 @@
         android:paddingEnd="8dp"
         app:navigationIcon="@drawable/ic_back"
         app:subtitleTextColor="@color/dim"
-        app:title="دليل البرامج"
+        app:title="@string/hc_tv_guide"
         app:titleTextAppearance="@style/TextAppearance.MyPlyr.Toolbar"
         app:titleTextColor="@color/text" />
 
@@ -47,7 +47,7 @@
             <ImageView
                 android:layout_width="18dp"
                 android:layout_height="18dp"
-                android:contentDescription="بحث"
+                android:contentDescription="@string/hc_search"
                 android:src="@drawable/ic_search"
                 app:tint="@color/text_secondary" />
 
@@ -59,7 +59,7 @@
                 android:layout_marginEnd="4dp"
                 android:layout_weight="1"
                 android:background="@null"
-                android:hint="ابحث عن قناة"
+                android:hint="@string/hc_search_channel_hint"
                 android:imeOptions="actionSearch"
                 android:inputType="text"
                 android:maxLines="1"
@@ -72,7 +72,7 @@
                 android:layout_width="32dp"
                 android:layout_height="32dp"
                 android:background="@drawable/bg_glass_circle"
-                android:contentDescription="مسح البحث"
+                android:contentDescription="@string/hc_clear_search"
                 android:padding="8dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/ic_close"
@@ -101,7 +101,7 @@
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
-            android:text="كل القنوات"
+            android:text="@string/hc_all_channels"
             android:textColor="?attr/colorPrimary"
             android:textSize="13sp"
             android:textStyle="bold" />
@@ -114,7 +114,7 @@
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
-            android:text="عليها دليل فقط"
+            android:text="@string/hc_with_guide_only"
             android:textColor="@color/text_secondary"
             android:textSize="13sp"
             android:textStyle="bold" />
@@ -146,7 +146,7 @@
             android:gravity="center"
             android:lineSpacingExtra="6dp"
             android:padding="28dp"
-            android:text="جارٍ تحميل دليل البرامج…"
+            android:text="@string/hc_loading_guide"
             android:textColor="@color/text_secondary"
             android:textSize="15sp"
             android:visibility="gone" />

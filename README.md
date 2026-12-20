@@ -19,6 +19,12 @@ Prebuilt APK (Android 7.0+, arm64-v8a) — [latest release](https://github.com/a
 - Windows: run the desktop app from source — see [`desktop/`](desktop/README.md).
 - Prefer building it yourself? See [Build](#build).
 
+## Screenshots
+
+| Home | IPTV | My Series | Add subscription |
+|---|---|---|---|
+| ![Home](docs/screenshots/home.png) | ![IPTV](docs/screenshots/iptv.png) | ![My Series](docs/screenshots/series.png) | ![Add subscription](docs/screenshots/add-subscription.png) |
+
 ---
 
 ## Features

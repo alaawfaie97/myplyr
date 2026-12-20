@@ -62,4 +62,27 @@
     <string name="player_sub_sync_lock_drift_btn">🔒 زابطة بالبداية؟ ثبّتها</string>
     <string name="player_sub_sync_merge_btn">🔗 دمج مع الحلقة</string>
     <string name="eq_boost_label">التعزيز</string>
+    <string name="subtitle_live_ai_start">ترجمة فورية للمدمج للعربية (DeepSeek AI)</string>
+    <string name="subtitle_live_ai_stop">إيقاف الترجمة الفورية (DeepSeek AI)</string>
+    <string name="subtitle_live_ai_enabled_toast">تم تفعيل الترجمة الفورية للعربية عبر DeepSeek ✨</string>
+    <string name="subtitle_live_ai_disabled_toast">تم إيقاف الترجمة الفورية</string>
+    <string name="subtitle_live_ai_no_embedded_track">لا توجد ترجمة نصية مدمجة داخل هذا الفيديو — جرّب البحث عبر 🔍</string>
+    <string name="subtitle_extract_embed_ai">استخراج الترجمة المدمجة وترجمتها كاملة (AI)</string>
+    <string name="subtitle_extracting_progress">جاري استخراج الترجمة المدمجة من الملف…</string>
+    <string name="subtitle_extract_not_local">الاستخراج الكامل متاح للملفات المحمّلة والمحلية فقط — استعمل الترجمة الفورية للبث</string>
+    <string name="subtitle_search_online_action">بحث تلقائي عبر OpenSubtitles 🔍</string>
+    <string name="multiview_title">شاشات متعددة (Multi-View)</string>
+    <string name="multiview_subtitle_hint">انقر على أي شاشة لتحويل الصوت إليها</string>
+    <string name="multiview_active_audio_fmt">الصوت النشط: %1$s</string>
+    <string name="multiview_screen_fallback_fmt">شاشة %1$d</string>
+    <string name="multiview_channel_fallback_fmt">قناة %1$d</string>
+    <string name="multiview_mode_quad">4 شاشات</string>
+    <string name="multiview_mode_dual">شاشتان</string>
+    <string name="multiview_pick_channel">+ اختر قناة</string>
+    <string name="multiview_change_channel">تغيير القناة</string>
+    <string name="multiview_fullscreen">تكبير</string>
+    <string name="multiview_empty_slot">فارغة</string>
+    <string name="multiview_no_channel_toast">لا توجد قناة في هذه الشاشة</string>
+    <string name="multiview_picker_title_fmt">اختر قناة للشاشة %1$d</string>
+    <string name="multiview_live_badge">مباشر</string>
 </resources>

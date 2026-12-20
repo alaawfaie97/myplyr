@@ -1,30 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Viewing Insights Banner -->
-    <string name="history_insights_title">ملخص المشاهدة</string>
-    <string name="history_insights_total_label">العناصر</string>
-    <string name="history_insights_in_progress_label">قيد المشاهدة</string>
-    <string name="history_insights_watch_time_label">وقت المشاهدة</string>
+    <string name="history_insights_title">Watch Summary</string>
+    <string name="history_insights_total_label">Items</string>
+    <string name="history_insights_in_progress_label">In Progress</string>
+    <string name="history_insights_watch_time_label">Watch Time</string>
 
     <!-- Clear Completed Action & Dialog -->
-    <string name="history_clear_completed_btn">مسح المكتمل</string>
-    <string name="history_clear_completed_pill">مسح المكتمل (%1$d)</string>
-    <string name="history_clear_completed_confirm_title">مسح العناصر المكتملة</string>
-    <string name="history_clear_completed_confirm_msg">هل تريد إزالة %1$d عنصر مكتمل (90%% فأكثر) من سجل المشاهدة؟ لن تتأثر العناصر قيد المشاهدة.</string>
-    <string name="history_clear_completed_done">تم مسح %1$d عنصر مكتمل</string>
+    <string name="history_clear_completed_btn">Clear Completed</string>
+    <string name="history_clear_completed_pill">Clear Completed (%1$d)</string>
+    <string name="history_clear_completed_confirm_title">Clear Completed Items</string>
+    <string name="history_clear_completed_confirm_msg">Remove %1$d completed items (90%% or more) from watch history? Items in progress are not affected.</string>
+    <string name="history_clear_completed_done">Cleared %1$d completed items</string>
 
     <!-- Filter Chips -->
-    <string name="history_chip_all">الكل</string>
-    <string name="history_chip_in_progress">قيد المشاهدة</string>
-    <string name="history_chip_completed">مكتمل</string>
-    <string name="history_chip_series">مسلسلات</string>
-    <string name="history_chip_movies">أفلام</string>
-    <string name="history_chip_live">مباشر</string>
+    <string name="history_chip_all">All</string>
+    <string name="history_chip_in_progress">In Progress</string>
+    <string name="history_chip_completed">Completed</string>
+    <string name="history_chip_series">Series</string>
+    <string name="history_chip_movies">Movies</string>
+    <string name="history_chip_live">Live</string>
     <string name="history_chip_stremio">Stremio</string>
-    <string name="history_chip_local">محلي</string>
+    <string name="history_chip_local">Local</string>
 
     <!-- Filtered Empty State -->
-    <string name="history_filter_empty_title">لا توجد عناصر مطابقة للفلتر</string>
-    <string name="history_filter_empty_sub">جرّب اختيار تصنيف آخر أو إعادة ضبط الفلاتر</string>
-    <string name="history_reset_filters_btn">عرض الكل</string>
+    <string name="history_filter_empty_title">No items match the filter</string>
+    <string name="history_filter_empty_sub">Try picking another category or resetting the filters</string>
+    <string name="history_reset_filters_btn">View All</string>
 </resources>

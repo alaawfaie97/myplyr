@@ -233,7 +233,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="8dp"
                             android:layout_weight="1"
-                            android:text="تم استخراج الرابط المباشر ✓"
+                            android:text="@string/hc_direct_link_extracted"
                             android:textColor="@color/status_ok_text"
                             android:textSize="12sp" />
 
@@ -324,7 +324,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="بدأ التحميل بنجاح في الخلفية! 🚀"
+                            android:text="@string/hc_download_started_bg"
                             android:textColor="@color/status_ok_text"
                             android:textSize="13sp" />
 
