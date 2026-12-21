@@ -724,7 +724,7 @@ public class SubtitleAndAiUpgradesTest {
 
         // 7) Position reset (rewind) clears state and replays cleanly
         stream.rewind();
-        renderer.resetPosition(baseUs);
+        renderer.resetPosition(baseUs, true);
         assertFalse(renderer.isEnded());
         renderer.render(baseUs + 100_000L, 0L);
         assertEquals(Collections.singletonList("A"), emittedHistory.get(emittedHistory.size() - 1));

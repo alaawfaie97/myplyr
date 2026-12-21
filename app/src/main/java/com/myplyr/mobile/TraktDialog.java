@@ -124,7 +124,7 @@ public final class TraktDialog {
             });
         }
         final int primaryColor = UiPolish.resolveThemeColor(
-                activity, com.google.android.material.R.attr.colorPrimary, 0xFFE65100);
+                activity, androidx.appcompat.R.attr.colorPrimary, 0xFFE65100);
 
         attachAutoDismiss(activity, dialog, this::cleanup);
 

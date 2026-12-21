@@ -47,7 +47,7 @@ public class IptvSeasonAdapter extends RecyclerView.Adapter<IptvSeasonAdapter.Vi
         if (isSelected) {
             holder.tvSeasonName.setBackgroundResource(R.drawable.bg_hold_indicator);
             int primaryColor = UiPolish.resolveThemeColor(holder.itemView.getContext(),
-                    com.google.android.material.R.attr.colorPrimary,
+                    androidx.appcompat.R.attr.colorPrimary,
                     ContextCompat.getColor(holder.itemView.getContext(), R.color.accent));
             holder.tvSeasonName.setTextColor(primaryColor);
         } else {

@@ -272,7 +272,7 @@ public class LinkAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
         // Apply theme gradient
         if (h.bgGradient != null) {
-            int accent = MaterialColors.getColor(h.itemView, com.google.android.material.R.attr.colorPrimary,
+            int accent = MaterialColors.getColor(h.itemView, androidx.appcompat.R.attr.colorPrimary,
                     ContextCompat.getColor(ctx, R.color.accent));
             int cardBase = UiPolish.resolveThemeColor(ctx,
                     com.google.android.material.R.attr.colorSurfaceContainerLow,
@@ -447,7 +447,7 @@ public class LinkAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         }
 
         // Apply theme gradient background & rounded accent indicator
-        int accent = MaterialColors.getColor(h.itemView, com.google.android.material.R.attr.colorPrimary,
+        int accent = MaterialColors.getColor(h.itemView, androidx.appcompat.R.attr.colorPrimary,
                 ContextCompat.getColor(ctx, R.color.accent));
         if (h.bgGradient != null) {
             int cardBase = UiPolish.resolveThemeColor(ctx,

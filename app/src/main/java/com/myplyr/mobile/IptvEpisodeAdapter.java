@@ -158,7 +158,7 @@ public class IptvEpisodeAdapter extends RecyclerView.Adapter<IptvEpisodeAdapter.
                 : ctx.getString(R.string.iptv_episode_number, ep.episodeNum, cleanEpLabel);
 
         int primaryColor = UiPolish.resolveThemeColor(ctx,
-                com.google.android.material.R.attr.colorPrimary,
+                androidx.appcompat.R.attr.colorPrimary,
                 ContextCompat.getColor(ctx, R.color.accent));
         int dimColor = ContextCompat.getColor(ctx, R.color.dim);
 

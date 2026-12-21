@@ -177,7 +177,7 @@ public final class StremioAddonsDialog {
             });
         }
         final int primaryColor = UiPolish.resolveThemeColor(
-                activity, com.google.android.material.R.attr.colorPrimary, 0xFFE65100);
+                activity, androidx.appcompat.R.attr.colorPrimary, 0xFFE65100);
 
         Runnable cleanup = () -> {
             dismissed = true;

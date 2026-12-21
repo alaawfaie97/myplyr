@@ -318,7 +318,7 @@ public class SubtitleAutoSyncAndEpisodeMergeTest {
         // بفضل الاستباق الديناميكي المرتكز على max(positionUs, queryPositionUs)، العينة المطلوبة (~252s) محفوظة مسبقاً!
         long jumpPosUs = 310_200_000L;
         stream.seekLikeSampleQueue(jumpPosUs);
-        renderer.resetPosition(jumpPosUs);
+        renderer.resetPosition(jumpPosUs, true);
         renderer.render(jumpPosUs, 0L);
 
         long expectedQueryUs = SubtitleOffsetRenderersFactory.scaledQueryPositionUs(
@@ -513,7 +513,7 @@ public class SubtitleAutoSyncAndEpisodeMergeTest {
         // المستخدم يقفز إلى 25:00 (1500s) فيتخطى العبارة الثانية عند 10:00 (600s) ثم يصل EOS!
         gappedStream.maxReadableIndex = gappedEntries.size();
         gappedStream.seekLikeSampleQueue(1_500_000_000L);
-        r2.resetPosition(1_500_000_000L);
+        r2.resetPosition(1_500_000_000L, true);
         r2.render(1_506_000_000L, 0L);
         assertFalse("Stream that skipped unbuffered middle cues on seek must NOT be marked complete at EOS",
                 gappedState.isBufferedTimelineComplete());
@@ -588,7 +588,7 @@ public class SubtitleAutoSyncAndEpisodeMergeTest {
         renderer.render(60_000_000L, 0L);
         long seekTargetUs = 1_500_000_000L;
         stream.seekLikeSampleQueue(seekTargetUs);
-        renderer.resetPosition(seekTargetUs);
+        renderer.resetPosition(seekTargetUs, true);
         renderer.render(seekTargetUs, 0L);
 
         long expectedQueryUs = SubtitleOffsetRenderersFactory.scaledQueryPositionUs(
@@ -1488,6 +1488,7 @@ public class SubtitleAutoSyncAndEpisodeMergeTest {
         @Override public PlaybackParameters getPlaybackParameters() { return PlaybackParameters.DEFAULT; }
         @Override public void setSkipSilenceEnabled(boolean skipSilenceEnabled) {}
         @Override public boolean getSkipSilenceEnabled() { return false; }
+        @Override public long getAudioTrackBufferSizeUs() { return C.TIME_UNSET; }
         @Override public void setAudioAttributes(AudioAttributes audioAttributes) {}
         @Override public AudioAttributes getAudioAttributes() { return AudioAttributes.DEFAULT; }
         @Override public void setAudioSessionId(int audioSessionId) {}

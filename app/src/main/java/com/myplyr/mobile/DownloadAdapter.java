@@ -104,7 +104,7 @@ public class DownloadAdapter extends RecyclerView.Adapter<DownloadAdapter.ViewHo
             // Running or pending
             String stage = item.optString("stage", "");
             int primaryColor = UiPolish.resolveThemeColor(ctx,
-                    com.google.android.material.R.attr.colorPrimary,
+                    androidx.appcompat.R.attr.colorPrimary,
                     ContextCompat.getColor(ctx, R.color.accent));
             if ("compressing".equals(stage)) {
                 int pct = Math.max(0, storedPct);

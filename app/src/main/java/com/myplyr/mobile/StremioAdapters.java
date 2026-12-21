@@ -572,7 +572,7 @@ public final class StremioAdapters {
             if (active) {
                 holder.tvLabel.setBackgroundResource(R.drawable.bg_hold_indicator);
                 int primary = UiPolish.resolveThemeColor(ctx,
-                        com.google.android.material.R.attr.colorPrimary,
+                        androidx.appcompat.R.attr.colorPrimary,
                         ContextCompat.getColor(ctx, R.color.accent));
                 holder.tvLabel.setTextColor(primary);
             } else {
@@ -801,7 +801,7 @@ public final class StremioAdapters {
             Context ctx = holder.itemView.getContext();
 
             int primaryColor = UiPolish.resolveThemeColor(ctx,
-                    com.google.android.material.R.attr.colorPrimary,
+                    androidx.appcompat.R.attr.colorPrimary,
                     ContextCompat.getColor(ctx, R.color.accent));
 
             if (stream.isDirectPlayable()) {
@@ -999,7 +999,7 @@ public final class StremioAdapters {
             }
 
             int primaryColor = UiPolish.resolveThemeColor(ctx,
-                    com.google.android.material.R.attr.colorPrimary,
+                    androidx.appcompat.R.attr.colorPrimary,
                     ContextCompat.getColor(ctx, R.color.accent));
 
             if (!addon.logo.isEmpty()) {
@@ -1141,7 +1141,7 @@ public final class StremioAdapters {
                 btnMoveDown = itemView.findViewById(R.id.btn_move_down);
                 btnDelete = itemView.findViewById(R.id.btn_delete_addon);
                 int primaryColor = UiPolish.resolveThemeColor(itemView.getContext(),
-                        com.google.android.material.R.attr.colorPrimary,
+                        androidx.appcompat.R.attr.colorPrimary,
                         ContextCompat.getColor(itemView.getContext(), R.color.accent));
                 UiPolish.enableTabularNums(tvVersion, tvHealth);
                 UiPolish.attachSpringTouch(btnMoveUp);
@@ -1225,7 +1225,7 @@ public final class StremioAdapters {
                 holder.btnInstall.setOnClickListener(null);
             } else {
                 int primaryColor = UiPolish.resolveThemeColor(ctx,
-                        com.google.android.material.R.attr.colorPrimary,
+                        androidx.appcompat.R.attr.colorPrimary,
                         ContextCompat.getColor(ctx, R.color.accent));
                 holder.btnInstall.setText(R.string.stremio_addon_install);
                 holder.btnInstall.setBackgroundResource(R.drawable.bg_hold_indicator);
@@ -1268,7 +1268,7 @@ public final class StremioAdapters {
                 tvDesc = itemView.findViewById(R.id.tv_preset_desc);
                 btnInstall = itemView.findViewById(R.id.btn_install_preset);
                 int primaryColor = UiPolish.resolveThemeColor(itemView.getContext(),
-                        com.google.android.material.R.attr.colorPrimary,
+                        androidx.appcompat.R.attr.colorPrimary,
                         ContextCompat.getColor(itemView.getContext(), R.color.accent));
                 UiPolish.attachSpringTouch(btnInstall);
                 UiPolish.attachFocusRing(btnInstall, primaryColor, 18f);

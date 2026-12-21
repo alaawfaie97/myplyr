@@ -98,7 +98,7 @@ public class ContinueWatchingAdapter extends RecyclerView.Adapter<ContinueWatchi
 
         // Apply theme gradient background
         if (h.bgView != null) {
-            int accent = MaterialColors.getColor(h.itemView, com.google.android.material.R.attr.colorPrimary,
+            int accent = MaterialColors.getColor(h.itemView, androidx.appcompat.R.attr.colorPrimary,
                     ContextCompat.getColor(ctx, R.color.accent));
             int cardBase = UiPolish.resolveThemeColor(ctx,
                     com.google.android.material.R.attr.colorSurfaceContainer,

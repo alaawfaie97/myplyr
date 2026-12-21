@@ -83,7 +83,7 @@ public final class ThemePickerSheet {
                         surfaceColor = UiPolish.resolveThemeColor(
                                 dynCtx, com.google.android.material.R.attr.colorSurfaceContainer, surfaceColor);
                         accentColor = UiPolish.resolveThemeColor(
-                                dynCtx, com.google.android.material.R.attr.colorPrimary, accentColor);
+                                dynCtx, androidx.appcompat.R.attr.colorPrimary, accentColor);
                     }
                 } catch (Throwable ignored) {
                 }

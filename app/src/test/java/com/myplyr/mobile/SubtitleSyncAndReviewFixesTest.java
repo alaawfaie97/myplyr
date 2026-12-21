@@ -93,13 +93,16 @@ public class SubtitleSyncAndReviewFixesTest {
         assertNull("DefaultAudioSink context must be null so OEM HDMI/Dolby passthrough never overrides PCM",
                 ctxField.get(sink));
 
-        java.lang.reflect.Field capsField = sink.getClass().getDeclaredField("audioCapabilities");
+        java.lang.reflect.Field providerField = sink.getClass().getDeclaredField("audioOutputProvider");
+        providerField.setAccessible(true);
+        Object audioOutputProvider = providerField.get(sink);
+        java.lang.reflect.Field capsField = audioOutputProvider.getClass().getDeclaredField("audioCapabilities");
         capsField.setAccessible(true);
         assertSame("AudioCapabilities must be locked to DEFAULT_AUDIO_CAPABILITIES (16-bit PCM)",
                 androidx.media3.exoplayer.audio.AudioCapabilities.DEFAULT_AUDIO_CAPABILITIES,
-                capsField.get(sink));
+                capsField.get(audioOutputProvider));
 
-        java.lang.reflect.Field preferParamsField = sink.getClass().getDeclaredField("preferAudioTrackPlaybackParams");
+        java.lang.reflect.Field preferParamsField = sink.getClass().getDeclaredField("preferAudioOutputPlaybackParameters");
         preferParamsField.setAccessible(true);
         assertFalse("SonicAudioProcessor must handle 0.5x–3.0x speed instead of OEM AudioTrack params",
                 preferParamsField.getBoolean(sink));
@@ -279,7 +282,7 @@ public class SubtitleSyncAndReviewFixesTest {
         // 3) Deep forward seek to Cue#5995 (near 3h20m mark, well past old 4096 truncation point!)
         long lateCuePosUs = streamOffsetUs + 5995L * 2_000_000L + 500_000L;
         stream.seekToIndex(5980); // Container demuxer seeks to preceding keyframe near Cue#5980
-        renderer.resetPosition(lateCuePosUs);
+        renderer.resetPosition(lateCuePosUs, true);
         renderer.render(lateCuePosUs, 0L);
         assertEquals("Immediate post-seek frame must render Cue#5995 with zero lag or truncation",
                 Collections.singletonList("Sub#5995"), emitted.get(emitted.size() - 1));
@@ -287,7 +290,7 @@ public class SubtitleSyncAndReviewFixesTest {
         // 4) Backward seek to Cue#120 (04:00.5) even when stream starts from 0 (worst-case unindexed SRT/VTT catch-up!)
         long backPosUs = streamOffsetUs + 120L * 2_000_000L + 500_000L;
         stream.rewind();
-        renderer.resetPosition(backPosUs);
+        renderer.resetPosition(backPosUs, true);
         renderer.render(backPosUs, 0L);
         assertEquals("Backward seek must catch up across 120 past cues in a single render tick",
                 Collections.singletonList("Sub#120"), emitted.get(emitted.size() - 1));
@@ -572,7 +575,7 @@ public class SubtitleSyncAndReviewFixesTest {
         // 1) In-buffer forward seek to 12.5s (still inside MID_CUE 10..16s!):
         //    Media3 SampleQueue.seekTo uses findSampleAfter(12.5s), skipping sample #1 at 10.0s!
         stream.seekLikeSampleQueue(12_500_000L);
-        renderer.resetPosition(streamOffsetUs + 12_500_000L);
+        renderer.resetPosition(streamOffsetUs + 12_500_000L, true);
         renderer.render(streamOffsetUs + 12_500_000L, 0L);
         assertEquals("Active embedded cue must not vanish after in-buffer seek when SampleQueue skips < seekTime",
                 Collections.singletonList("MID_CUE"), emitted.get(emitted.size() - 1));
@@ -581,7 +584,7 @@ public class SubtitleSyncAndReviewFixesTest {
         //    queryPositionUs = 18.0s (inside DELAYED_CUE 17..21s), while SampleQueue seeks to 30.0s!
         state.setOffsetMs(8_000L);
         stream.seekLikeSampleQueue(26_000_000L);
-        renderer.resetPosition(streamOffsetUs + 26_000_000L);
+        renderer.resetPosition(streamOffsetUs + 26_000_000L, true);
         renderer.render(streamOffsetUs + 26_000_000L, 0L);
         assertEquals("Delayed embedded cue must survive in-buffer seek when SampleQueue jumps past queryPositionUs",
                 Collections.singletonList("DELAYED_CUE"), emitted.get(emitted.size() - 1));
@@ -590,7 +593,7 @@ public class SubtitleSyncAndReviewFixesTest {
         //    CueTimelineResolver must deduplicate so MERGE mode never double-stacks ["MID_CUE", "MID_CUE"]!
         state.setOffsetMs(0L);
         stream.seekLikeSampleQueue(10_000_000L);
-        renderer.resetPosition(streamOffsetUs + 11_000_000L);
+        renderer.resetPosition(streamOffsetUs + 11_000_000L, true);
         renderer.render(streamOffsetUs + 11_000_000L, 0L);
         assertEquals("Backward seek re-reading buffered samples must never duplicate active MERGE cues",
                 Collections.singletonList("MID_CUE"), emitted.get(emitted.size() - 1));

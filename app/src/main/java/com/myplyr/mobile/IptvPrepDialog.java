@@ -87,7 +87,7 @@ public final class IptvPrepDialog {
         }
 
         final int primaryColor = UiPolish.resolveThemeColor(
-                context, com.google.android.material.R.attr.colorPrimary, 0xFFE65100);
+                context, androidx.appcompat.R.attr.colorPrimary, 0xFFE65100);
         final int textPrimary = UiPolish.resolveThemeColor(
                 context, android.R.attr.textColorPrimary, Color.WHITE);
         final int textSecondary = UiPolish.resolveThemeColor(

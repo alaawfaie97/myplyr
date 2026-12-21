@@ -1281,7 +1281,7 @@ public final class SubtitleOffsetRenderersFactory extends DefaultRenderersFactor
         }
 
         @Override
-        protected void onPositionReset(long positionUs, boolean joining) {
+        protected void onPositionReset(long positionUs, boolean joining, boolean sampleStreamIsResetToKeyFrame) {
             positionResetSinceLastRender = true;
             lastRendererPositionUs = positionUs;
             lastQueryPositionUs = C.TIME_UNSET;

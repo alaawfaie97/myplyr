@@ -135,7 +135,7 @@ public final class LanSyncDialog {
             });
         }
         final int primaryColor = UiPolish.resolveThemeColor(
-                activity, com.google.android.material.R.attr.colorPrimary,
+                activity, androidx.appcompat.R.attr.colorPrimary,
                 ContextCompat.getColor(activity, R.color.accent));
 
         attachAutoDismiss(activity, dialog, this::cleanup);
@@ -200,7 +200,7 @@ public final class LanSyncDialog {
 
     private void selectTab(boolean showHost) {
         int activeColor = UiPolish.resolveThemeColor(activity,
-                com.google.android.material.R.attr.colorPrimary,
+                androidx.appcompat.R.attr.colorPrimary,
                 ContextCompat.getColor(activity, R.color.accent));
         int inactiveColor = ContextCompat.getColor(activity, R.color.text_secondary);
 

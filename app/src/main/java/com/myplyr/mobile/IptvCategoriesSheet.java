@@ -96,7 +96,7 @@ public final class IptvCategoriesSheet {
         recycler.setAdapter(adapter);
 
         final int primaryColor = UiPolish.resolveThemeColor(
-                activity, com.google.android.material.R.attr.colorPrimary, 0xFFE65100);
+                activity, androidx.appcompat.R.attr.colorPrimary, 0xFFE65100);
         etSearch = content.findViewById(R.id.et_cat_search);
         UiPolish.attachFocusRing(etSearch, primaryColor, 14f);
         etSearch.addTextChangedListener(new android.text.TextWatcher() {
@@ -192,7 +192,7 @@ public final class IptvCategoriesSheet {
         if (tvPinsLabel != null) tvPinsLabel.setVisibility(View.VISIBLE);
 
         final int primaryColor = UiPolish.resolveThemeColor(
-                activity, com.google.android.material.R.attr.colorPrimary, 0xFFE65100);
+                activity, androidx.appcompat.R.attr.colorPrimary, 0xFFE65100);
         for (IptvModels.Category c : pinnedCats) {
             TextView chip = (TextView) LayoutInflater.from(activity)
                     .inflate(R.layout.item_iptv_category_chip, box, false);
@@ -419,7 +419,7 @@ public final class IptvCategoriesSheet {
         public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
             Object o = rows.get(position);
             int primaryColor = UiPolish.resolveThemeColor(
-                    activity, com.google.android.material.R.attr.colorPrimary, 0xFFE65100);
+                    activity, androidx.appcompat.R.attr.colorPrimary, 0xFFE65100);
             if (holder instanceof GroupHolder) {
                 IptvCategoryGrouper.Group g = (IptvCategoryGrouper.Group) o;
                 boolean open = expanded.contains(g.label);
@@ -521,7 +521,7 @@ public final class IptvCategoriesSheet {
             super(itemView);
             tv = itemView.findViewById(R.id.tv_group_label);
             int primaryColor = UiPolish.resolveThemeColor(
-                    itemView.getContext(), com.google.android.material.R.attr.colorPrimary, 0xFFE65100);
+                    itemView.getContext(), androidx.appcompat.R.attr.colorPrimary, 0xFFE65100);
             UiPolish.attachSpringTouch(itemView);
             UiPolish.attachFocusRing(itemView, primaryColor, 12f);
             UiPolish.enableTabularNums(tv);
@@ -535,7 +535,7 @@ public final class IptvCategoriesSheet {
             super(itemView);
             tv = itemView.findViewById(R.id.tv_cat_row);
             int primaryColor = UiPolish.resolveThemeColor(
-                    itemView.getContext(), com.google.android.material.R.attr.colorPrimary, 0xFFE65100);
+                    itemView.getContext(), androidx.appcompat.R.attr.colorPrimary, 0xFFE65100);
             UiPolish.attachSpringTouch(itemView);
             UiPolish.attachFocusRing(itemView, primaryColor, 10f);
             UiPolish.enableTabularNums(tv);

@@ -1777,7 +1777,7 @@ public final class StremioSubtitleSheet {
 
     private static int resolvePrimaryColor(@NonNull Context ctx) {
         int fallback = ContextCompat.getColor(ctx, R.color.accent);
-        return UiPolish.resolveThemeColor(ctx, com.google.android.material.R.attr.colorPrimary, fallback);
+        return UiPolish.resolveThemeColor(ctx, androidx.appcompat.R.attr.colorPrimary, fallback);
     }
 
     private static int withAlpha(int color, int alpha) {

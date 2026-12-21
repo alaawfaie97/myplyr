@@ -1009,7 +1009,7 @@ public final class StremioStreamSwitchSheet {
 
     private static int resolvePrimaryColor(@NonNull Context ctx) {
         TypedValue tv = new TypedValue();
-        if (ctx.getTheme().resolveAttribute(com.google.android.material.R.attr.colorPrimary, tv, true)) {
+        if (ctx.getTheme().resolveAttribute(androidx.appcompat.R.attr.colorPrimary, tv, true)) {
             return tv.data;
         }
         return ContextCompat.getColor(ctx, R.color.accent);
