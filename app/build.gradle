@@ -1,6 +1,5 @@
 plugins {
     id 'com.android.application'
-    id 'org.jetbrains.kotlin.android'
     id 'org.jetbrains.kotlin.plugin.compose'
 }
 
@@ -16,21 +15,18 @@ def keystoreProp(String name) {
 
 android {
     namespace 'com.myplyr.mobile'
-    // compileSdk 36 & targetSdk 36 (Android 16 + media3 1.9.0 + Compose BOM 2024.10.01)
-    // NOTE: Compose BOM / core-ktx / lifecycle / activity-compose / okhttp / cast-framework are
-    // pinned below the newest releases on purpose: Compose 1.13.x, material3 1.5.x, core 1.20.0,
-    // lifecycle 2.11.x, mediarouter 1.9.x (via cast 23.0.0) and okhttp-android 5.5.1 all declare
-    // minCompileSdk 37 + minAgpVersion 9.1.0 in their AAR metadata, which AGP 8.13.2 cannot satisfy.
-    // Bump them together with AGP 9.1.0 + compileSdk 37 + Gradle 9.
-    compileSdk 36
+    // AGP 9.1.1 + Gradle 9.3.1, built-in Kotlin, compileSdk/targetSdk 37 (Android 17) + media3 1.9.0
+    // Dependency floors: Compose 1.13.x / material3 1.5.x / core 1.20.0 / lifecycle 2.11.x /
+    // okhttp-android 5.5.1 / cast 23.0.0 require compileSdk 37 + AGP 9.1+ (satisfied here).
+    compileSdk 37
 
     defaultConfig {
         ndk { abiFilters 'arm64-v8a' }
         applicationId "com.myplyr.mobile"
         minSdk 24
-        targetSdk 36
-        versionCode 139
-        versionName "7.24.2"
+        targetSdk 37
+        versionCode 140
+        versionName "7.24.3"
     }
 
     /**
@@ -85,9 +81,6 @@ android {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
-    kotlinOptions {
-        jvmTarget = '17'
-    }
     packaging {
         jniLibs { useLegacyPackaging = true }
     }
@@ -118,17 +111,17 @@ dependencies {
     implementation 'androidx.media3:media3-exoplayer-dash:1.9.0'
     // v7.18.0: مفكّك صوت FFmpeg لـ AC3/E-AC3/DTS — أفلام MKV وقنوات IPTV التي كانت تُعرض بلا صوت.
     implementation 'org.jellyfin.media3:media3-ffmpeg-decoder:1.9.0+1'
-    implementation 'com.squareup.okhttp3:okhttp:5.4.0'
+    implementation 'com.squareup.okhttp3:okhttp:5.5.1'
     // yt-dlp runtime engine (same core as ytdlnis)
     implementation 'io.github.junkfood02.youtubedl-android:library:0.18.1'
     implementation 'io.github.junkfood02.youtubedl-android:ffmpeg:0.18.1'
     implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.5.0'
-    implementation 'androidx.core:core-ktx:1.18.0'
-    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.10.0'
+    implementation 'androidx.core:core-ktx:1.20.0'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.11.1'
     implementation 'androidx.activity:activity-compose:1.13.1'
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0'
 
-    def composeBom = platform('androidx.compose:compose-bom:2026.06.01')
+    def composeBom = platform('androidx.compose:compose-bom:2026.12.00')
     implementation composeBom
     implementation 'androidx.compose.ui:ui'
     implementation 'androidx.compose.ui:ui-graphics'
@@ -138,7 +131,7 @@ dependencies {
     debugImplementation 'androidx.compose.ui:ui-tooling'
     debugImplementation 'androidx.compose.ui:ui-test-manifest'
 
-    implementation 'com.google.android.gms:play-services-cast-framework:22.3.1'
+    implementation 'com.google.android.gms:play-services-cast-framework:23.0.0'
     // v7.20.0: محرك تورنت مدمج لتشغيل روابط Stremio P2P (arm64-v8a مطابق لـ abiFilters)
     implementation 'org.libtorrent4j:libtorrent4j:2.1.0-39'
     implementation 'org.libtorrent4j:libtorrent4j-android-arm64:2.1.0-39'
